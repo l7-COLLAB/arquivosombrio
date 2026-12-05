@@ -442,27 +442,6 @@
  },
  {
   "table": "casos_diarios",
-  "id": "15",
-  "asset_path": "assets/capas-reais/casos_diarios-15.webp",
-  "source_url": "https://commons.wikimedia.org/wiki/File%3AJonestown_pavilion.jpg",
-  "caption": "Pavilhão central de Jonestown, na Guiana, fotografado por agentes do FBI após 18 de novembro de 1978. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
-  "credit": "Federal Bureau of Investigation / Wikimedia Commons",
-  "license": "Public domain",
-  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
-  "commons_meta": {
-   "artist": "Federal Bureau of Investigation",
-   "date": "after 18 November 1978date QS:P,+1978-11",
-   "desc": "Photo taken by FBI agents in Jonestown following the Jonestown massacre of November 18, 1978."
-  },
-  "sha256": "54725c167221cffb41a750d0906539b4a9dae2085be55f655788142abb614f9b",
-  "dimensions": [
-   1200,
-   695
-  ]
- },
- {
-  "table": "casos_diarios",
   "id": "16",
   "asset_path": "assets/capas-reais/casos_diarios-16.webp",
   "source_url": "https://commons.wikimedia.org/wiki/File%3AUvalde_courthouse.jpg",

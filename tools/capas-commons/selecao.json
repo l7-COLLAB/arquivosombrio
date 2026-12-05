@@ -83,10 +83,6 @@
   "file": "File:Houston Heights WWII Memorial Plaza (panoramic, HDR).jpg",
   "caption": "Praça memorial no bairro Houston Heights, em Houston, Texas. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos."
  },
- "casos_diarios-15": {
-  "file": "File:Jonestown pavilion.jpg",
-  "caption": "Pavilhão central de Jonestown, na Guiana, fotografado por agentes do FBI após 18 de novembro de 1978. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos."
- },
  "casos_diarios-16": {
   "file": "File:Uvalde courthouse.jpg",
   "caption": "Tribunal do condado de Uvalde, no Texas. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos."
@@ -186,5 +182,21 @@
  "casos_diarios-66": {
   "file": "File:Bogotá, canal del Virrey, placa Colmenares.JPG",
   "caption": "Placa em memória de Luis Andrés Colmenares junto ao canal El Virrey, em Bogotá."
+ },
+ "casos_diarios-25": {
+  "file": "File:Haringey Council Civic Centre 2016.jpg",
+  "caption": "Centro Cívico de Haringey, sede da prefeitura do distrito no norte de Londres. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos."
+ },
+ "casos_diarios-15a": {
+  "file": "File:Jonestown cottages 2.jpg",
+  "caption": "PENDENTE"
+ },
+ "casos_diarios-15b": {
+  "file": "File:Jonestown medical office cottage.jpg",
+  "caption": "PENDENTE"
+ },
+ "casos_diarios-15c": {
+  "file": "File:Jonestown west of cottages 1.jpg",
+  "caption": "PENDENTE"
  }
 }
