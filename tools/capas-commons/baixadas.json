@@ -967,6 +967,27 @@
  },
  {
   "table": "casos_diarios",
+  "id": "25",
+  "asset_path": "assets/capas-reais/casos_diarios-25.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3AWood_Green_-_Haringey_Civic_Centre_%28geograph_6665628%29.jpg",
+  "caption": "Centro Cívico de Haringey, em Wood Green, sede da prefeitura do distrito no norte de Londres. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Julian Osley / Wikimedia Commons",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Julian Osley",
+   "date": "2020-11-06",
+   "desc": "Wood Green : Haringey Civic Centre"
+  },
+  "sha256": "0d4fa25b28821c17a1819f9ac8a2b1e5350f5a16332047b960e3699ed9992221",
+  "dimensions": [
+   1200,
+   601
+  ]
+ },
+ {
+  "table": "casos_diarios",
   "id": "15",
   "asset_path": "assets/capas-reais/casos_diarios-15.webp",
   "source_url": "https://commons.wikimedia.org/wiki/File%3AJonestown_cottages_2.jpg",
