@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Capa ilustrativa autoral de Ted the Caver: passagem estreita de caverna iluminada por uma lanterna">
+<defs>
+<radialGradient id="luz" cx="78%" cy="52%" r="38%"><stop offset="0" stop-color="#e8d9b4" stop-opacity=".55"/><stop offset=".45" stop-color="#9b745d" stop-opacity=".18"/><stop offset="1" stop-color="#0b0d0f" stop-opacity="0"/></radialGradient>
+<linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14181b"/><stop offset="1" stop-color="#07090a"/></linearGradient>
+<filter id="grao"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="1200" height="675" fill="url(#fundo)"/>
+<path d="M640 0H1200V675H640C700 600 660 520 720 470C770 430 760 380 735 345C700 300 760 240 745 190C730 130 690 70 640 0Z" fill="#1d2226"/>
+<path d="M700 675C760 610 760 560 800 520C850 470 905 470 950 430C1000 385 990 330 1040 300C1090 270 1150 280 1200 250V675Z" fill="#0d1012"/>
+<path d="M720 0C790 60 820 120 810 175C800 230 850 255 900 245C960 232 1010 180 1060 175C1110 170 1160 120 1200 80V0Z" fill="#0d1012"/>
+<ellipse cx="930" cy="352" rx="150" ry="34" fill="#050607"/>
+<ellipse cx="930" cy="350" rx="120" ry="22" fill="#000"/>
+<rect width="1200" height="675" fill="url(#luz)"/>
+<g stroke="#9b745d" stroke-width="2" opacity=".35" fill="none"><path d="M760 300C820 290 880 300 930 330"/><path d="M780 410C840 400 900 392 960 372"/><path d="M1010 260C1060 300 1080 330 1090 360"/></g>
+<path d="M0 9H1200" stroke="#9b745d" stroke-width="12"/>
+<text x="67" y="86" fill="#e4d4bc" font-family="Georgia,serif" font-size="21" letter-spacing="6">CREEPYPASTAS</text>
+<text x="67" y="158" fill="#9e9c92" font-family="Georgia,serif" font-size="23">DIÁRIO DE EXPLORAÇÃO / 2001</text>
+<text x="67" y="390" fill="#f1e7d6" font-family="Georgia,serif" font-weight="bold" font-size="74">TED THE CAVER</text>
+<text x="67" y="465" fill="#f1e7d6" font-family="Georgia,serif" font-size="40" font-style="italic">a passagem que não devia</text>
+<text x="67" y="512" fill="#f1e7d6" font-family="Georgia,serif" font-size="40" font-style="italic">ter sido aberta</text>
+<line x1="67" y1="548" x2="560" y2="548" stroke="#9b745d" stroke-width="5"/>
+<text x="67" y="622" fill="#c0b19e" font-family="Georgia,serif" font-size="27" letter-spacing="7">ARQUIVO SOMBRIO</text>
+<text x="1133" y="645" text-anchor="end" fill="#a09d94" font-family="monospace" font-size="16">ARTE ILUSTRATIVA · NÃO É FOTOGRAFIA</text>
+<rect width="1200" height="675" filter="url(#grao)"/>
+</svg>

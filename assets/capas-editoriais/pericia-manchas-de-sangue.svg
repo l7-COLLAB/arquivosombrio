@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Capa ilustrativa autoral sobre análise de padrões de manchas: gotas estilizadas, linhas de trajetória e régua de escala">
+<rect width="1200" height="675" fill="#101315"/>
+<rect x="620" y="60" width="520" height="520" fill="#e8e0d0"/>
+<g stroke="#5e5a52" stroke-width="1" opacity=".35"><path d="M620 112H1140M620 164H1140M620 216H1140M620 268H1140M620 320H1140M620 372H1140M620 424H1140M620 476H1140M620 528H1140"/><path d="M672 60V580M724 60V580M776 60V580M828 60V580M880 60V580M932 60V580M984 60V580M1036 60V580M1088 60V580"/></g>
+<g fill="#7a2328">
+<ellipse cx="760" cy="200" rx="9" ry="20" transform="rotate(-35 760 200)"/><ellipse cx="800" cy="250" rx="12" ry="26" transform="rotate(-38 800 250)"/>
+<ellipse cx="850" cy="300" rx="7" ry="15" transform="rotate(-30 850 300)"/><ellipse cx="900" cy="230" rx="10" ry="22" transform="rotate(20 900 230)"/>
+<ellipse cx="955" cy="190" rx="8" ry="17" transform="rotate(28 955 190)"/><ellipse cx="985" cy="330" rx="11" ry="11"/>
+<ellipse cx="1010" cy="260" rx="6" ry="13" transform="rotate(45 1010 260)"/><ellipse cx="720" cy="330" rx="6" ry="12" transform="rotate(-50 720 330)"/>
+</g>
+<g stroke="#2f5d7a" stroke-width="2" stroke-dasharray="8 6" fill="none"><path d="M760 200L880 420"/><path d="M800 250L880 420"/><path d="M900 230L880 420"/><path d="M955 190L880 420"/><path d="M720 330L880 420"/></g>
+<circle cx="880" cy="420" r="26" fill="none" stroke="#2f5d7a" stroke-width="3"/><circle cx="880" cy="420" r="4" fill="#2f5d7a"/>
+<g transform="translate(660 540)"><rect width="300" height="24" fill="#f6f1e6" stroke="#5e5a52"/><g stroke="#5e5a52"><path d="M30 0V12M60 0V18M90 0V12M120 0V18M150 0V12M180 0V18M210 0V12M240 0V18M270 0V12"/></g><text x="306" y="18" fill="#5e5a52" font-family="monospace" font-size="14">cm</text></g>
+<path d="M0 9H1200" stroke="#9b745d" stroke-width="12"/>
+<text x="67" y="86" fill="#e4d4bc" font-family="Georgia,serif" font-size="21" letter-spacing="6">PERÍCIA</text>
+<text x="67" y="158" fill="#9e9c92" font-family="Georgia,serif" font-size="23">ANÁLISE DE PADRÕES / CENA</text>
+<text x="67" y="350" fill="#f1e7d6" font-family="Georgia,serif" font-weight="bold" font-size="60">MANCHAS QUE</text>
+<text x="67" y="420" fill="#f1e7d6" font-family="Georgia,serif" font-weight="bold" font-size="60">CONTAM</text>
+<text x="67" y="488" fill="#f1e7d6" font-family="Georgia,serif" font-size="38" font-style="italic">o que a cena não diz</text>
+<line x1="67" y1="525" x2="470" y2="525" stroke="#9b745d" stroke-width="5"/>
+<text x="67" y="622" fill="#c0b19e" font-family="Georgia,serif" font-size="27" letter-spacing="7">ARQUIVO SOMBRIO</text>
+<text x="1133" y="652" text-anchor="end" fill="#a09d94" font-family="monospace" font-size="16">ARTE ILUSTRATIVA · NÃO É FOTOGRAFIA</text>
+</svg>
