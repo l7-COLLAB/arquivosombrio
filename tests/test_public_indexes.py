@@ -54,14 +54,14 @@ class IndexTests(TestCase):
  def test_az_index_has_every_published_item_once(self):
   source=(ROOT/"indices.html").read_text()
   html=indexes.render(source,fixture(),pages.PUBLIC_TABLES).decode()
-  az=html.split('id="indice-az"')[1].split('id="indice-pais"')[0]
+  az=html.split('id="indice-az"')[1].split('id="indice-periodo"')[0]
   self.assertEqual(az.count('class="index-item"'),9)
   self.assertEqual(az.count('href="/arquivo/'),9)
   self.assertEqual(html.count(indexes.START),1)
   self.assertIn('id="indice-periodo"',html)
-  self.assertIn('id="indice-pais"',html)
+  # Índice por país oculto do público (SHOW_COUNTRY_INDEX=False).
+  self.assertNotIn('id="indice-pais"',html)
   self.assertIn("9 registros públicos",html)
-  self.assertIn("1 de 9 registros possuem país",html)
  def test_follow_only_documented_dossier_and_garimpo(self):
   records=indexes.build_entries(fixture(),pages.PUBLIC_TABLES)
   follow={x["title"]:x["follow_type"] for x in records}
@@ -76,7 +76,10 @@ class IndexTests(TestCase):
   data=fixture()
   data["lendas"][0]["titulo"]='Título <img src=x onerror=alert(1)> & Terra'
   data["lendas"][0]["pais"]='<script>RUIM</script>'
-  html=indexes.render((ROOT/"indices.html").read_text(),data,pages.PUBLIC_TABLES).decode()
+  previous=indexes.SHOW_COUNTRY_INDEX
+  indexes.SHOW_COUNTRY_INDEX=True  # verifica o escape do país mesmo com o índice oculto
+  try: html=indexes.render((ROOT/"indices.html").read_text(),data,pages.PUBLIC_TABLES).decode()
+  finally: indexes.SHOW_COUNTRY_INDEX=previous
   self.assertNotIn('<img src=x',html)
   self.assertNotIn('<script>RUIM</script>',html)
   self.assertIn('&lt;script&gt;RUIM&lt;/script&gt;',html)

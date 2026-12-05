@@ -1,0 +1,69 @@
+/* Arquivo Sombrio | Unificação visual (05/12/2026)
+   Menu principal igual em todas as editorias, sem quebra de linha,
+   e o mesmo vinho da home nas páginas que ainda usavam o vermelho antigo.
+   Não altera o leitor, novels, Admin V2 nem a home. */
+
+/* Menu do cabeçalho: dez áreas numa linha, como na home. */
+body:not(.home-page) .main-header .nav-menu{
+  min-width:0;
+  gap:clamp(10px,1.05vw,19px);
+}
+body:not(.home-page) .main-header .nav-menu a{
+  flex:0 0 auto;
+  white-space:nowrap;
+  font-size:clamp(.6rem,.66vw,.7rem);
+  letter-spacing:.05em;
+}
+body:not(.home-page) .main-header .nav-menu a[aria-current="page"]{
+  color:var(--paper,#e7dcc6);
+}
+body:not(.home-page) .main-header .nav-menu a[aria-current="page"]::after{
+  width:100%;
+}
+@media(max-width:1180px){
+  body:not(.home-page) .main-header .nav-menu{display:none!important}
+  body:not(.home-page) .main-header .menu-toggle{display:block!important}
+}
+
+/* Menu lateral: destaca a página atual. */
+.sidebar-links a[aria-current="page"]{
+  color:var(--paper,#e7dcc6);
+  border-left-color:var(--as-accent,#5a1e25);
+}
+
+/* Fórum e Sugerir caso: mesma paleta vinho/bronze das demais editorias. */
+:where(.forum-page,.suggestion-page){
+  --bg:var(--as-bg,#12100f);
+  --bg-soft:var(--as-surface,#201917);
+  --bg-card:var(--as-surface,#201917);
+  --bg-card-2:var(--as-surface-raised,#2c2623);
+  --paper:var(--as-text-primary,#e7dcc6);
+  --paper-soft:var(--as-text-secondary,#b7a488);
+  --muted:var(--as-text-secondary,#b7a488);
+  --gold:var(--as-ornament-light,#a28758);
+  --gold-light:#c9ae82;
+  --red:var(--as-accent,#5a1e25);
+  --red-dark:#40191d;
+  --red-light:#ba817d;
+  --border:rgba(162,135,88,.33);
+  --border-strong:rgba(162,135,88,.68);
+  color:var(--as-text-primary,#e7dcc6);
+  background-color:var(--as-bg,#12100f);
+}
+:where(.forum-page,.suggestion-page) .main-header{
+  background-color:var(--as-bg,#12100f);
+  border-bottom-color:rgba(162,135,88,.33);
+}
+
+/* Títulos das editorias: Dossiês e Perícia passam a usar a mesma fonte
+   de Garimpo, Lendas, Creepypastas, Pesquisa e do destaque da home. */
+.archive-page .archive-list-heading h2,
+.forensic-page .forensic-editorial-header h2{
+  font-family:"Archivo Black",Impact,sans-serif;
+  font-weight:400;
+  text-transform:uppercase;
+  letter-spacing:-.025em;
+  line-height:1.08;
+  font-size:clamp(2.2rem,5.4vw,4.35rem);
+  text-wrap:balance;
+}

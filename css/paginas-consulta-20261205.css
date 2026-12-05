@@ -1,0 +1,91 @@
+/* Arquivo Sombrio | Páginas de consulta (Atualizações e Índices) — 05/12/2026
+   Traz estas páginas para a mesma identidade das editorias: carvão quente,
+   bronze, vinho, Cinzel no logotipo, Archivo Black nos títulos, DM Mono nos
+   rótulos e Libre Baskerville no texto. Carregado depois do estilo da página. */
+
+body{
+  background:#12100f;
+  color:#e7dcc6;
+  font-family:"Libre Baskerville",Georgia,serif;
+  font-size:15px;
+}
+a{color:#c9ae82}
+a:hover{color:#e7dcc6}
+
+header{
+  background:#12100f;
+  border-bottom:1px solid rgba(162,135,88,.33);
+}
+.brand{
+  font:600 18px/1.2 "Cinzel",Georgia,serif;
+  letter-spacing:.1em;
+  color:#e7dcc6;
+}
+.brand strong{color:#ba817d;font-weight:700}
+
+header nav{
+  font:500 11px/1.4 "DM Mono",monospace;
+  letter-spacing:.06em;
+  gap:10px 18px;
+}
+header nav a{color:#b7a488;text-decoration:none;white-space:nowrap}
+header nav a:hover,header nav a[aria-current="page"]{color:#e7dcc6}
+
+.kicker{
+  font-family:"DM Mono",monospace;
+  color:#c9ae82;
+}
+h1{
+  font-family:"Archivo Black",Impact,sans-serif;
+  font-weight:400;
+  text-transform:uppercase;
+  letter-spacing:-.02em;
+  line-height:1.12;
+  color:#e7dcc6;
+}
+h1 span{color:#b77866}
+.lead{color:#b7a488}
+
+.info,.note,.empty{
+  background:#201917;
+  border-left-color:#a28758;
+  color:#b7a488;
+}
+.entry,.index-group{
+  background:#201917;
+  border-color:rgba(162,135,88,.3);
+}
+.entry h2,.index h2{
+  font-family:"Oswald","Arial Narrow",sans-serif;
+  font-weight:600;
+  color:#e7dcc6;
+}
+.meta,.entry .read,.actions,.anchors a,.index-group summary,.index-item small,.watch-button,.status{
+  font-family:"DM Mono",monospace;
+}
+.meta{color:#c9ae82}
+.anchors a{border-color:rgba(162,135,88,.45);color:#c9ae82}
+.anchors a:hover{border-color:#a28758;color:#e7dcc6}
+.watch-button{border-color:rgba(162,135,88,.5);color:#c9ae82}
+section.index{border-top-color:rgba(162,135,88,.33)}
+.index-item{border-top-color:rgba(162,135,88,.18)}
+
+footer{
+  background:#0d0b0a;
+  border-top-color:rgba(162,135,88,.33);
+  color:#b7a488;
+  font-family:"DM Mono",monospace;
+}
+
+/* No celular, o menu vira uma faixa deslizante em vez de várias linhas. */
+@media(max-width:700px){
+  .head{flex-direction:column;align-items:flex-start;gap:12px}
+  header nav{
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    max-width:100%;
+    padding-bottom:4px;
+    scrollbar-width:none;
+  }
+  header nav::-webkit-scrollbar{display:none}
+}
