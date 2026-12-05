@@ -42,10 +42,13 @@ def search(mode):
 def fetch():
     from PIL import Image
     sel = json.load(open("tools/capas-commons/selecao.json")); manifest = []
+    erros = {}
     for key, s in sel.items():
+      try:
         d = get(dict(action="query", titles=s["file"], **IIP)); c = info(d["query"]["pages"])[0]
         assert c["free"], (key, c["license"])
-        req = urllib.request.Request(c["url"], headers={"User-Agent": UA})
+        url = urllib.parse.quote(c["url"], safe=":/%")
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
         raw = urllib.request.urlopen(req, timeout=90).read()
         im = Image.open(io.BytesIO(raw)).convert("RGB"); im.thumbnail((1200, 1200))
         buf = io.BytesIO(); im.save(buf, "WEBP", quality=82); data = buf.getvalue()
@@ -58,5 +61,8 @@ def fetch():
             commons_meta=dict(artist=c["artist"], date=c["date"], desc=c["desc"]),
             sha256=hashlib.sha256(data).hexdigest(), dimensions=list(im.size)))
         print(key, c["license"], im.size, flush=True); time.sleep(0.5)
+      except Exception as e:
+        erros[key] = repr(e); print("ERRO", key, e, flush=True)
+    json.dump(erros, open("tools/capas-commons/erros.json", "w"), ensure_ascii=False, indent=1)
     json.dump(manifest, open("tools/capas-commons/baixadas.json", "w"), ensure_ascii=False, indent=1)
 if __name__ == "__main__": {"search": search, "fetch": lambda _: fetch()}[sys.argv[1]](None)
