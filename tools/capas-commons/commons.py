@@ -1,5 +1,5 @@
 """Busca e baixa capas documentais no Wikimedia Commons com licença livre verificada."""
-import hashlib, io, json, re, sys, time, urllib.parse, urllib.request
+import hashlib, os, urllib.error, io, json, re, sys, time, urllib.parse, urllib.request
 API = "https://commons.wikimedia.org/w/api.php"
 UA = "ArquivoSombrioCoverBot/1.0 (https://arquivosombrio.net.br; contato via site)"
 FREE = re.compile(r"^(CC0|Public domain|PD|CC BY(-SA)? \d(\.\d)?( [A-Za-z\-]+)?|CC BY(-SA)?)", re.I)
@@ -41,15 +41,24 @@ def search(mode):
     json.dump(res, open("tools/capas-commons/candidatos.json", "w"), ensure_ascii=False, indent=1)
 def fetch():
     from PIL import Image
+    import os
     sel = json.load(open("tools/capas-commons/selecao.json")); manifest = []
+    feitos = {m["table"] + "-" + m["id"]: m for m in (json.load(open("tools/capas-commons/baixadas.json")) if os.path.exists("tools/capas-commons/baixadas.json") else [])}
     erros = {}
     for key, s in sel.items():
       try:
-        d = get(dict(action="query", titles=s["file"], **IIP)); c = info(d["query"]["pages"])[0]
+        if os.path.exists(f"assets/capas-reais/{key}.webp") and key in feitos:
+            manifest.append(feitos[key]); continue
+        d = get(dict(action="query", titles=s["file"], iiurlwidth=1280, **IIP)); pg = d["query"]["pages"]; c = info(pg)[0]
         assert c["free"], (key, c["license"])
-        url = urllib.parse.quote(c["url"], safe=":/%")
-        req = urllib.request.Request(url, headers={"User-Agent": UA})
-        raw = urllib.request.urlopen(req, timeout=90).read()
+        url = pg[0]["imageinfo"][0].get("thumburl") or c["url"]
+        raw = None
+        for tent in range(6):
+            try:
+                raw = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA, "Referer": "https://commons.wikimedia.org/"}), timeout=90).read(); break
+            except urllib.error.HTTPError as e:
+                if e.code != 429 or tent == 5: raise
+                time.sleep(20 * (tent + 1))
         im = Image.open(io.BytesIO(raw)).convert("RGB"); im.thumbnail((1200, 1200))
         buf = io.BytesIO(); im.save(buf, "WEBP", quality=82); data = buf.getvalue()
         path = f"assets/capas-reais/{key}.webp"; open(path, "wb").write(data)
@@ -60,7 +69,7 @@ def fetch():
             changes="Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
             commons_meta=dict(artist=c["artist"], date=c["date"], desc=c["desc"]),
             sha256=hashlib.sha256(data).hexdigest(), dimensions=list(im.size)))
-        print(key, c["license"], im.size, flush=True); time.sleep(0.5)
+        print(key, c["license"], im.size, flush=True); time.sleep(4)
       except Exception as e:
         erros[key] = repr(e); print("ERRO", key, e, flush=True)
     json.dump(erros, open("tools/capas-commons/erros.json", "w"), ensure_ascii=False, indent=1)
