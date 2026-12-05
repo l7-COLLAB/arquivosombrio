@@ -23,7 +23,8 @@ class SitemapTests(TestCase):
         locs = [x.text for x in doc.iter(module.tag("loc"))]
         static_count = len([x.text for x in ET.fromstring(BASE).iter(module.tag("loc")) if "?id=" not in (x.text or "")])
         self.assertEqual(len(locs), static_count + len(module.SOURCES))  # estáticas do sitemap atual + editorias
-        self.assertIn("https://arquivosombrio.net.br/atlas.html", locs)
+        # Atlas oculto do público até ficar pronto (docs/RECURSOS_OCULTOS.md).
+        self.assertNotIn("https://arquivosombrio.net.br/atlas.html", locs)
         self.assertIn("https://arquivosombrio.net.br/arquivo/caso-1.html", locs)
         self.assertNotIn("https://arquivosombrio.net.br/arquivo/caso-26.html", locs)
         self.assertEqual(len(locs), len(set(locs)))

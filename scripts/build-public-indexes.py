@@ -109,6 +109,11 @@ def render_groups(items, key):
                       '<ul>'+''.join(entry_html(item) for item in rows)+'</ul></details>')
     return ''.join(result)
 
+# Índice por país: oculto do público até que o campo de país esteja preenchido
+# na maior parte do acervo (hoje só as Lendas têm esse campo). Para reativar,
+# mude para True e reponha o atalho "Por país" em indices.html.
+SHOW_COUNTRY_INDEX = False
+
 def render(template, datasets, table_routes):
     if template.count(START)!=1 or template.count(END)!=1:
         raise ValueError("Marcadores do índice ausentes ou duplicados")
@@ -122,11 +127,13 @@ def render(template, datasets, table_routes):
         '<section class="index" id="indice-az" aria-labelledby="indice-az-titulo">',
         '<h2 id="indice-az-titulo">Índice A–Z</h2>',
         '<p class="index-intro">'+str(len(records))+' registros públicos em ordem alfabética.</p>',az,'</section>',
+        *([
         '<section class="index" id="indice-pais" aria-labelledby="indice-pais-titulo">',
         '<h2 id="indice-pais-titulo">Por país cadastrado</h2>',
         '<p class="index-intro">'+str(len(by_country))+' de '+str(len(records))+' registros possuem país explícito no cadastro. '
         'Ausência aqui não indica ausência de localização no conteúdo.</p>',
         render_groups(by_country,"country") if by_country else '<p>Nenhum país está cadastrado em um campo próprio.</p>','</section>',
+        ] if SHOW_COUNTRY_INDEX else []),
         '<section class="index" id="indice-periodo" aria-labelledby="indice-periodo-titulo">',
         '<h2 id="indice-periodo-titulo">Por período registrado</h2>',
         '<p class="index-intro">'+str(len(by_period))+' de '+str(len(records))+' registros têm ano ou período editorial identificado. '

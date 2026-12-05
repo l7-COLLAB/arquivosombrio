@@ -63,11 +63,13 @@ jobs:
           assert all(x in v.ids for x in required), 'Faltam elementos essenciais do atlas'
           assert any(link.startswith('/css/atlas-criminal.css?v=') for link in v.links)
           assert any(link.startswith('/css/identity-tokens-v1.css?v=') for link in v.links)
-          assert 'href="atlas.html"' in nav, 'Sem acesso pelo menu inicial'
+          # Atlas oculto do público até ficar pronto (docs/RECURSOS_OCULTOS.md).
+          assert 'href="atlas.html"' not in nav, 'Atlas ainda oculto: não deve aparecer no menu'
+          assert 'noindex' in page, 'Atlas oculto deve ficar fora do Google'
           assert 'case_atlas_public' in script and 'event_year' in script
           root=ET.parse('sitemap.xml').getroot()
           ns='{http://www.sitemaps.org/schemas/sitemap/0.9}'
           urls=[node.text for node in root.iter(ns+'loc')]
-          assert urls.count('https://arquivosombrio.net.br/atlas.html')==1
-          print('Atlas: HTML, rota, sitemap e campos OK')
+          assert urls.count('https://arquivosombrio.net.br/atlas.html')==0
+          print('Atlas (oculto): HTML, campos e ausência no menu e sitemap OK')
           PY
