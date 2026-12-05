@@ -964,5 +964,89 @@
    1200,
    900
   ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "25",
+  "asset_path": "assets/capas-reais/casos_diarios-25.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3AHaringey_Council_Civic_Centre_2016.jpg",
+  "caption": "Centro Cívico de Haringey, sede da prefeitura do distrito no norte de Londres. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Philafrenzy / Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Philafrenzy",
+   "date": "2016-09-28 16:50:00",
+   "desc": "Haringey Council Civic Centre 2016"
+  },
+  "sha256": "e8d9313313da9e81dba0dd7676c6a63a26099fdc96952e517c2116a25cafb8a8",
+  "dimensions": [
+   1200,
+   900
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "15a",
+  "asset_path": "assets/capas-reais/casos_diarios-15a.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3AJonestown_cottages_2.jpg",
+  "caption": "PENDENTE",
+  "credit": "Federal Bureau of Investigation / Wikimedia Commons",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Federal Bureau of Investigation",
+   "date": "after 18 November 1978date QS:P,+1978-11",
+   "desc": "Photo taken by FBI agents in Jonestown following the Jonestown massacre of November 18, 1978."
+  },
+  "sha256": "02d1d765919aee71cada5eb51b0adeb2e4c4d94a2923307e9c6859bf8564f411",
+  "dimensions": [
+   1200,
+   794
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "15b",
+  "asset_path": "assets/capas-reais/casos_diarios-15b.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3AJonestown_medical_office_cottage.jpg",
+  "caption": "PENDENTE",
+  "credit": "Federal Bureau of Investigation / Wikimedia Commons",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Federal Bureau of Investigation",
+   "date": "after 18 November 1978date QS:P,+1978-11",
+   "desc": "Photo taken by FBI agents in Jonestown following the Jonestown massacre of November 18, 1978."
+  },
+  "sha256": "e601cd76b5d227012a45afa958824dc9b36550a8711ca807945da8d0238a756a",
+  "dimensions": [
+   1200,
+   792
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "15c",
+  "asset_path": "assets/capas-reais/casos_diarios-15c.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3AJonestown_west_of_cottages_1.jpg",
+  "caption": "PENDENTE",
+  "credit": "Federal Bureau of Investigation / Wikimedia Commons",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Federal Bureau of Investigation",
+   "date": "after 18 November 1978date QS:P,+1978-11",
+   "desc": "Photo taken by FBI agents in Jonestown following the Jonestown massacre of November 18, 1978."
+  },
+  "sha256": "0c5e5257217f56897e01d320cf89faaf5d053092e086a68290be9212948f27fb",
+  "dimensions": [
+   1200,
+   792
+  ]
  }
 ]
