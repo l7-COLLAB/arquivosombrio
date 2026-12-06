@@ -1,0 +1,43 @@
+/* Vitrine MIANI: formatos (on-line / impresso) e resgate por código. */
+.formats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0 14px}
+.format{display:flex;flex-direction:column;gap:6px;padding:18px 18px 16px;background:#1d171bf4;border:1px solid #5b4048}
+.format-online{border-color:var(--red-light);box-shadow:inset 0 3px 0 var(--red)}
+.format-tag{color:#dc9ba9;font:600 11px/1.5 system-ui;letter-spacing:.2em}
+.format-price{margin:0;font:500 2rem/1.15 Georgia,serif;color:var(--paper)}
+.format-price small{font-size:1rem;margin-right:2px}
+.format-price-ext{font-size:1.35rem;color:var(--muted)}
+.format-note{margin:0;color:var(--muted);font-size:.92rem;line-height:1.55;flex:1}
+.format-small{margin:6px 0 0;color:#a9999a;font-size:.8rem;line-height:1.45}
+.format-buy,.format-link,.redeem-open,.redeem-submit{display:block;width:100%;margin-top:8px;padding:13px 14px;border:1px solid var(--red);background:var(--red);color:#fff;font:700 .95rem/1.2 system-ui;letter-spacing:.03em;text-align:center;text-decoration:none;cursor:pointer}
+.format-buy:hover,.redeem-open:hover,.redeem-submit:hover{background:#8d2537}
+.format-link{background:transparent;color:var(--paper)}
+.format-link:hover{background:#ffffff10}
+.preview-line{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+.preview-line a{color:var(--paper);font-weight:600}
+
+.redeem{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(250px,.8fr);gap:28px;align-items:center;margin:64px 0 0;padding:30px 34px;background:#1d171bf4;border:1px solid #5b4048;border-left:4px solid var(--red);scroll-margin-top:22px}
+.redeem h2{font:500 clamp(1.6rem,3vw,2.2rem)/1.2 Georgia,serif;margin:6px 0 12px}
+.redeem-text>p:not(.eyebrow){margin:0 0 12px;color:var(--muted);max-width:60ch}
+.redeem-rules{margin:0;padding-left:18px;color:var(--muted);font-size:.92rem}
+.redeem-rules li{margin:3px 0}
+.redeem-rules a,.redeem-box a,.redeem-form a{color:var(--paper)}
+.redeem-box{text-align:center}
+.redeem-open{font-size:1rem;padding:16px}
+
+.redeem-dialog{width:min(440px,calc(100vw - 32px));padding:0;border:1px solid #916574;background:#1a1518;color:var(--paper);box-shadow:0 20px 60px #000c}
+.redeem-dialog::backdrop{background:#0b090bcc}
+.redeem-form{display:flex;flex-direction:column;gap:8px;padding:26px 24px 22px}
+.redeem-form h2{font:500 1.6rem/1.2 Georgia,serif;margin:2px 0 10px}
+.redeem-form label{font-size:.85rem;color:var(--muted)}
+.redeem-form input{width:100%;padding:13px 12px;background:#0f0c0e;border:1px solid #70515c;color:var(--paper);font:600 1.15rem/1.2 ui-monospace,"Courier New",monospace;letter-spacing:.12em;text-transform:uppercase}
+.redeem-form input:focus{outline:2px solid var(--red-light);outline-offset:1px}
+.redeem-status{min-height:1.4em;margin:2px 0;font-size:.88rem;color:#f0c674}
+.redeem-status.ok{color:#9fd59f}.redeem-status.err{color:#f19aa8}
+.redeem-actions{display:flex;gap:10px}
+.redeem-actions button{flex:1;margin-top:0}
+.redeem-cancel{padding:13px 14px;border:1px solid #70515c;background:transparent;color:var(--paper);font:600 .95rem/1.2 system-ui;cursor:pointer}
+
+@media(max-width:800px){
+  .formats{grid-template-columns:1fr}
+  .redeem{grid-template-columns:1fr;padding:24px 20px}
+}
