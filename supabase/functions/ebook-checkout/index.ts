@@ -45,26 +45,36 @@ Deno.serve(async (req: Request) => {
     const mpToken = Deno.env.get("MP_ACCESS_TOKEN");
     if (!mpToken) return reply({ error: "Pagamento indisponível no momento." }, 503);
 
-    const pref = await fetch("https://api.mercadopago.com/checkout/preferences", {
+    // API de Orders (Checkout Pro). O valor é texto com duas casas e igual à soma dos itens.
+    const amount = (product.data.price_cents / 100).toFixed(2);
+    const mp = await fetch("https://api.mercadopago.com/v1/orders", {
       method: "POST",
       headers: { "Authorization": "Bearer " + mpToken, "Content-Type": "application/json", "X-Idempotency-Key": order.data.id },
       body: JSON.stringify({
-        items: [{ id: slug, title: product.data.title, quantity: 1, currency_id: "BRL", unit_price: product.data.price_cents / 100 }],
+        type: "online",
+        processing_mode: "manual",
+        total_amount: amount,
         external_reference: order.data.id,
-        notification_url: Deno.env.get("SUPABASE_URL") + "/functions/v1/ebook-mp-webhook",
-        back_urls: { success: SITE + "/meu-arquivo.html?livro=pago", pending: SITE + "/meu-arquivo.html?livro=pendente", failure: SITE + "/helena-ward.html?pagamento=falhou" },
-        auto_return: "approved",
-        statement_descriptor: "MIANI EDITORA",
         payer: { email: user.data.user.email },
+        items: [{ title: product.data.title, unit_price: amount, quantity: 1 }],
+        config: {
+          statement_descriptor: "MIANI EDITORA",
+          online: {
+            success_url: SITE + "/meu-arquivo.html?livro=pago",
+            pending_url: SITE + "/meu-arquivo.html?livro=pendente",
+            failure_url: SITE + "/helena-ward.html?pagamento=falhou",
+            auto_return: "approved",
+          },
+        },
       }),
     });
-    const prefData = await pref.json().catch(() => null);
-    if (!pref.ok || !prefData?.init_point) {
-      console.error("mp preference", pref.status);
+    const mpData = await mp.json().catch(() => null);
+    if (!mp.ok || !mpData?.checkout_url || !mpData?.id) {
+      console.error("mp order", mp.status);
       return reply({ error: "Não foi possível iniciar o pagamento." }, 502);
     }
-    await db.from("ebook_orders").update({ mp_preference_id: prefData.id }).eq("id", order.data.id);
-    return reply({ ok: true, url: prefData.init_point });
+    await db.from("ebook_orders").update({ mp_order_id: String(mpData.id) }).eq("id", order.data.id);
+    return reply({ ok: true, url: mpData.checkout_url });
   } catch {
     return reply({ error: "Dados inválidos." }, 400);
   }

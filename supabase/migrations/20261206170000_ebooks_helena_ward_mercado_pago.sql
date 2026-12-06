@@ -17,8 +17,7 @@ create table if not exists public.ebook_orders (
   product_slug text not null references public.ebook_products(slug),
   amount_cents integer not null check (amount_cents > 0),
   status text not null default 'pending' check (status in ('pending','approved','rejected','refunded')),
-  mp_preference_id text,
-  mp_payment_id text unique,
+  mp_order_id text unique,
   created_at timestamptz not null default now(),
   paid_at timestamptz
 );

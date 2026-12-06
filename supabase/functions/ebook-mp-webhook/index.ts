@@ -24,46 +24,48 @@ Deno.serve(async (req: Request) => {
     const body = await req.json().catch(() => ({}));
     const dataId = String(url.searchParams.get("data.id") || body?.data?.id || "");
     const type = String(url.searchParams.get("type") || body?.type || "");
-    if (type !== "payment" || !/^\d{3,20}$/.test(dataId)) return ok();
+    if (type !== "order" || !/^[A-Za-z0-9]{10,40}$/.test(dataId)) return ok();
 
     // Assinatura oficial do Mercado Pago: manifesto id;request-id;ts assinado com o segredo do webhook.
+    // Para ids alfanuméricos o manifesto usa o id em minúsculas.
     const sig = req.headers.get("x-signature") || "";
     const ts = sig.match(/ts=(\d+)/)?.[1];
     const v1 = sig.match(/v1=([a-f0-9]+)/)?.[1];
     const requestId = req.headers.get("x-request-id") || "";
     if (!ts || !v1) return ok(401);
-    const expected = await hmac(secret, `id:${dataId};request-id:${requestId};ts:${ts};`);
+    const expected = await hmac(secret, `id:${dataId.toLowerCase()};request-id:${requestId};ts:${ts};`);
     if (!same(expected, v1)) return ok(401);
 
-    // Nunca confiamos no corpo do aviso: consultamos o pagamento direto no Mercado Pago.
-    const res = await fetch("https://api.mercadopago.com/v1/payments/" + dataId, { headers: { Authorization: "Bearer " + mpToken } });
+    // Nunca confiamos no corpo do aviso: consultamos a order direto no Mercado Pago.
+    const res = await fetch("https://api.mercadopago.com/v1/orders/" + dataId, { headers: { Authorization: "Bearer " + mpToken } });
     if (!res.ok) return ok(res.status === 404 ? 200 : 502);
-    const pay = await res.json();
-    const orderId = String(pay.external_reference || "");
+    const mpo = await res.json();
+    const orderId = String(mpo.external_reference || "");
     if (!/^[0-9a-f-]{36}$/.test(orderId)) return ok();
 
     const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false, autoRefreshToken: false } });
-    const order = await db.from("ebook_orders").select("id,user_id,product_slug,amount_cents,status").eq("id", orderId).maybeSingle();
+    const order = await db.from("ebook_orders").select("id,user_id,product_slug,amount_cents,status,mp_order_id").eq("id", orderId).maybeSingle();
     if (order.error) return ok(503);
     if (!order.data) return ok();
     const o = order.data;
+    // A order do Mercado Pago precisa ser a mesma que o servidor criou para este pedido.
+    if (o.mp_order_id !== String(mpo.id)) { console.error("ebook order id mismatch", orderId); return ok(); }
 
-    if (pay.status === "approved") {
-      // Valor e moeda precisam bater com o pedido criado pelo servidor.
-      if (pay.currency_id !== "BRL" || Math.round(Number(pay.transaction_amount) * 100) !== o.amount_cents) {
+    if (mpo.status === "processed" && mpo.status_detail === "accredited") {
+      // Valor pago e moeda precisam bater com o pedido criado pelo servidor.
+      const paid = Math.round(Number(mpo.total_paid_amount) * 100);
+      if (mpo.currency && mpo.currency !== "BRL" || paid !== o.amount_cents) {
         console.error("ebook amount mismatch", orderId);
         return ok();
       }
-      const up = await db.from("ebook_orders").update({ status: "approved", mp_payment_id: String(pay.id), paid_at: new Date().toISOString() }).eq("id", o.id).neq("status", "refunded");
+      const up = await db.from("ebook_orders").update({ status: "approved", paid_at: new Date().toISOString() }).eq("id", o.id).neq("status", "refunded");
       if (up.error) return ok(503);
       const ent = await db.from("ebook_entitlements").upsert({ user_id: o.user_id, product_slug: o.product_slug, order_id: o.id }, { onConflict: "user_id,product_slug", ignoreDuplicates: true });
       if (ent.error) return ok(503);
-    } else if (pay.status === "refunded" || pay.status === "charged_back" || pay.status === "cancelled") {
-      if (pay.status !== "cancelled") {
-        await db.from("ebook_orders").update({ status: "refunded", mp_payment_id: String(pay.id) }).eq("id", o.id);
-        await db.from("ebook_entitlements").delete().eq("order_id", o.id);
-      }
-    } else if (pay.status === "rejected") {
+    } else if (mpo.status === "refunded") {
+      await db.from("ebook_orders").update({ status: "refunded" }).eq("id", o.id);
+      await db.from("ebook_entitlements").delete().eq("order_id", o.id);
+    } else if (mpo.status === "failed" || mpo.status === "canceled" || mpo.status === "expired") {
       await db.from("ebook_orders").update({ status: "rejected" }).eq("id", o.id).eq("status", "pending");
     }
     return ok();
