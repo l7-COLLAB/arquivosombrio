@@ -200,15 +200,15 @@ def render_page(table, row, related=None, cross_editorial=None):
                            '<p>Leituras de outras categorias do acervo. Estas indicações não representam '
                            'vínculo factual entre os assuntos.</p>'
                            '<ul>' + "".join(items) + '</ul></aside>')
-    style = """*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#0b0d10;color:#e7dcc6;font:17px/1.85 Georgia,"Times New Roman",serif}
-main,header,footer{width:min(100% - 36px,840px);margin:auto}header{padding:24px 0;border-bottom:1px solid #a28758}main{padding:35px 0 65px}footer{padding:22px 0 38px;border-top:1px solid #60503c}
+    style = """*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#12100f;color:#e7dcc6;font:17px/1.85 "Libre Baskerville",Georgia,"Times New Roman",serif}
+main,header,footer{width:min(100% - 36px,840px);margin:auto}header{padding:20px 0;border-bottom:1px solid rgba(162,135,88,.45);display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap}.brand{font:600 17px/1.2 "Cinzel",Georgia,serif;letter-spacing:.1em;color:#e7dcc6;text-decoration:none}.brand strong{color:#ba817d}header nav{font:500 11px/1.5 "DM Mono",monospace;letter-spacing:.06em;text-transform:uppercase;gap:8px 16px}header nav a{color:#b7a488;text-decoration:none}header nav a:hover{color:#e7dcc6}main{padding:35px 0 65px}footer{padding:22px 0 38px;border-top:1px solid #60503c}
 h1{font:700 clamp(2rem,5vw,3.1rem)/1.22 Georgia,serif;margin:13px 0 20px}a{color:#d9b77d;text-underline-offset:3px}nav{display:flex;gap:18px;flex-wrap:wrap}nav a{margin:0}
 small,.article-kicker{color:#bca882;letter-spacing:.08em;font:12px/1.6 "DM Mono",monospace;text-transform:uppercase}
 .article-summary{font-size:1.09rem;color:#dcccb1;line-height:1.75;max-width:72ch}.article-original-link{display:inline-block;padding:11px 0}
 article{overflow-wrap:anywhere;margin-top:34px}article p{margin:0 0 1.35em;max-width:76ch}article h2{color:#eed7ae;font:700 clamp(1.3rem,3vw,1.65rem)/1.35 Georgia,serif;margin:2.1em 0 .7em;border-left:2px solid #a28758;padding-left:16px}article h3{color:#e9d8bd;font-size:1.2rem;margin:1.7em 0 .6em}article ul{padding-left:25px;margin:0 0 1.5em}article li{margin:.45em 0}
-.article-cover{margin:32px 0 20px}.article-cover img{display:block;width:100%;height:auto;max-height:550px;object-fit:contain;background:#171a1e}.article-cover figcaption{padding:10px 0;color:#bca882;font-size:.85rem}
+.article-cover{margin:32px 0 20px}.article-cover img{display:block;width:100%;height:auto;max-height:550px;object-fit:contain;background:#201917}.article-cover figcaption{padding:10px 0;color:#bca882;font-size:.85rem}
 .article-references,.related-documents,.cross-editorial{border-top:1px solid #a28758;margin:42px 0 0;padding:22px 0}.article-references h2,.related-documents h2,.cross-editorial h2{color:#eed7ae;font-size:1.35rem}.article-references ol,.related-documents ul,.cross-editorial ul{padding-left:24px}.article-references li,.related-documents li,.cross-editorial li{margin:13px 0;overflow-wrap:anywhere}.article-references p,.related-documents p,.cross-editorial p{color:#bca882;font-size:.91rem}.cross-editorial span{color:#bca882;font:12px "DM Mono",monospace}
-.watch-action{margin:20px 0;padding:14px 0}.watch-button{cursor:pointer;background:#181b20;border:1px solid #a28758;color:#eed4ab;padding:11px 15px;font:600 13px Arial,sans-serif}.watch-button[disabled]{opacity:.7;cursor:wait}.watch-feedback{font:12px Arial,sans-serif;color:#c5aa80;min-height:1.1em}a:focus-visible,.watch-button:focus-visible{outline:2px solid #e7dcc6;outline-offset:3px}@media(max-width:600px){body{font-size:16px}main,header,footer{width:min(100% - 30px,840px)}main{padding-top:25px}.article-cover{margin:22px 0}}"""
+.watch-action{margin:20px 0;padding:14px 0}.watch-button{cursor:pointer;background:#201917;border:1px solid #a28758;color:#eed4ab;padding:11px 15px;font:600 13px Arial,sans-serif}.watch-button[disabled]{opacity:.7;cursor:wait}.watch-feedback{font:12px Arial,sans-serif;color:#c5aa80;min-height:1.1em}a:focus-visible,.watch-button:focus-visible{outline:2px solid #e7dcc6;outline-offset:3px}@media(max-width:600px){body{font-size:16px}main,header,footer{width:min(100% - 30px,840px)}main{padding-top:25px}.article-cover{margin:22px 0}}"""
     html = f"""<!doctype html>
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -229,9 +229,11 @@ article{overflow-wrap:anywhere;margin-top:34px}article p{margin:0 0 1.35em;max-w
 <meta name="twitter:image" content="{e(social_cover)}">
 <meta name="twitter:image:alt" content="{e(title)}">
 <script type="application/ld+json">{json_ld}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=DM+Mono:wght@500&family=Libre+Baskerville:wght@400;700&display=swap">
 <style>{style}</style>
 </head><body>
-<header><nav aria-label="Navegação do acervo">
+<header><a class="brand" href="/index.html">ARQUIVO <strong>SOMBRIO</strong></a><nav aria-label="Navegação do acervo">
 <a href="/index.html">Início</a><a href="/pesquisa.html">Pesquisar</a>
 <a href="/{e(page)}">{e(label)}</a><a href="/indices.html">Índices A–Z</a><a href="/atualizacoes.html">Atualizações</a></nav></header>
 <main id="conteudo-principal">
