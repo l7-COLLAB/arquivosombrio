@@ -43,3 +43,12 @@ verify_jwt = false # availability is public; playback requires a verified user J
 
 [functions.public-contribution-submit]
 verify_jwt = false # bounded public suggestion/metric ingestion with atomic rate limits
+
+[functions.ebook-checkout]
+verify_jwt = false # handler validates user JWT; price always read from the database
+
+[functions.ebook-download]
+verify_jwt = false # handler validates user JWT and the ebook_entitlements row
+
+[functions.ebook-mp-webhook]
+verify_jwt = false # Mercado Pago cannot send a JWT; handler verifies x-signature and re-reads the payment
