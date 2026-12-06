@@ -1,0 +1,56 @@
+/* ARQUIVO SOMBRIO — paleta da home alinhada ao "Meu Arquivo".
+   Exclusivo da home. Preto quente + papel + vermelho sangue.
+   Para reverter: remover o <link> deste arquivo no index.html. */
+.home-page{
+  --as-bg:#080706;--as-surface:#12100e;--as-surface-raised:#181512;
+  --as-document:#d8d0bd;--as-text-primary:#e8e1d3;--as-text-secondary:#aaa294;
+  --as-accent:#7f1717;--as-accent-hover:#a92a25;--as-rust:#7f1717;
+  --as-ornament:#b9ae96;--as-ornament-light:#b9ae96;--as-focus:#e8e1d3;
+  --bg:#080706;--bg-soft:#0d0b0a;--bg-card:#12100e;--bg-card-2:#181512;
+  --paper:#e8e1d3;--paper-soft:#aaa294;--muted:#aaa294;
+  --red:#7f1717;--red-dark:#4b0c0c;--red-light:#a92a25;
+  --gold:#b9ae96;--gold-light:#d8d0bd;
+  --border:rgba(216,208,189,.14);--border-strong:rgba(216,208,189,.28);
+  --mp-red-text:#d03a30;
+  --gab-bronze:#b9ae96;--gab-outline:rgba(127,23,23,.55);
+}
+/* Cabeçalho */
+.home-page .gabinete-header-rule{color:#aaa294;border-bottom-color:rgba(216,208,189,.14)}
+.home-page .main-header{border-bottom:1px solid rgba(127,23,23,.55)}
+.home-page .logo-texto strong,.home-page .logo-texto span{color:var(--mp-red-text)}
+/* Hero */
+.home-page .hero-section{
+  background:radial-gradient(ellipse at 90% 15%,rgba(127,23,23,.30),transparent 45%),
+             linear-gradient(120deg,#080706,#12100e);
+  border-bottom:1px solid rgba(127,23,23,.6)}
+.home-page .hero-section:after{border-color:rgba(216,208,189,.10)}
+.home-page .hero-background-decoration{background:radial-gradient(circle,rgba(169,42,37,.22),transparent 65%)}
+.home-page .hero-classification{border-bottom-color:rgba(216,208,189,.16)}
+.home-page .hero-classification span,.home-page .hero-eyebrow,
+.home-page .hero-content .hero-eyebrow{color:#b9ae96}
+.home-page .hero-content .hero-rotating-title .hero-title-line{color:#eee8dc}
+.home-page .hero-content .hero-rotating-title .hero-title-accent{color:#b3302a!important}
+.home-page .hero-content .hero-description{color:#aaa294}
+.home-page .gabinete-action-primary{background:#7f1717;border-color:#a92a25;color:#eee8dc}
+.home-page .gabinete-action-primary:hover{background:#a92a25;border-color:#c0392f}
+.home-page .gabinete-action-secondary{border-color:rgba(216,208,189,.42);color:#e8e1d3}
+.home-page .gabinete-action-secondary:hover{background:rgba(216,208,189,.08);color:#fff}
+.home-page .hero-content .gabinete-manifesto{border-top-color:rgba(216,208,189,.18);color:#b9ae96}
+.home-page .hero-content .gabinete-manifesto i{color:var(--mp-red-text)}
+.home-page .hero-warning{border-color:rgba(216,208,189,.16)}
+.home-page .home-editorial-notice{background:#0d0b0a;border-bottom-color:rgba(216,208,189,.12)}
+.home-page .home-editorial-notice strong{color:var(--mp-red-text)}
+.home-page .home-editorial-notice span{color:#aaa294}
+/* Seções */
+.home-page .home-featured{background:linear-gradient(180deg,#181512,#080706);border-bottom-color:rgba(216,208,189,.14)}
+.home-page .home-featured-heading{border-bottom-color:rgba(216,208,189,.16)}
+.home-page .home-featured .hero-editorial-frame,
+.home-page .home-featured .hero-editorial-feature,
+.home-page .home-featured .hero-editorial-strip,
+.home-page :is(.hero-editorial-feature,.hero-editorial-strip,.case-card,.home-daily-card){border-color:rgba(216,208,189,.18)}
+.home-page .forensic-section{background:linear-gradient(120deg,rgba(127,23,23,.14),transparent 65%),#080706}
+.home-page .books-section{background-color:#12100e}
+.home-page :is(.home-featured-heading h2,.cases-section .section-header h2,.forensic-section .section-header h2,.books-section .section-header h2,.forum-section .section-header h2,.suggestion-section h2,.home-compact-heading h2,#home-novels h2,.home-literary-archives h2){color:#eee8dc}
+.home-page :is(.home-featured-heading span,.section-eyebrow,.section-number,.home-directory-label){color:var(--mp-red-text)!important}
+.home-page :is(.section-header,.archive-header){border-color:rgba(216,208,189,.14)}
+.home-page :is(a,button,input,select,textarea,summary):focus-visible{outline-color:#e8e1d3}
