@@ -1,0 +1,1010 @@
+[
+ {
+  "table": "Casos",
+  "id": "5",
+  "asset_path": "assets/capas-reais/Casos-5.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3ATopeka_skyline_and_Kansas_River.jpg",
+  "caption": "Vista de Topeka e do rio Kansas, no Kansas. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Mike Linksvayer / Wikimedia Commons",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Mike Linksvayer",
+   "date": "2014-11-26 13:02:39",
+   "desc": "Topeka skyline and Kansas River"
+  },
+  "sha256": "d1d2aa00cc592c5e2e62c9471bcf28d0b0b660b52a226862f845bf6a9586b10d",
+  "dimensions": [
+   1200,
+   900
+  ]
+ },
+ {
+  "table": "Casos",
+  "id": "10",
+  "asset_path": "assets/capas-reais/Casos-10.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3AEmory_University_-_Administration_Building.JPG",
+  "caption": "Prédio da administração da Universidade Emory, em Druid Hills, na Geórgia, onde Barbara Mackle estudava. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Daniel Mayer / Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Daniel Mayer",
+   "date": "2011-04-24",
+   "desc": "Emory University - Administration Building"
+  },
+  "sha256": "43867699906d9a87a5027bb6aa500cfd0837dbf648d634f2c0e680ede646f7b8",
+  "dimensions": [
+   1200,
+   900
+  ]
+ },
+ {
+  "table": "Casos",
+  "id": "13",
+  "asset_path": "assets/capas-reais/Casos-13.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3ABeverly_Hills_welcome_sign.jpg",
+  "caption": "Placa de boas-vindas de Beverly Hills, na Califórnia. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Ii2nmd / Wikimedia Commons",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Ii2nmd",
+   "date": "2024-07-25 09:05:56",
+   "desc": "Beverly Hills welcome sign"
+  },
+  "sha256": "7af3e282332a4936e505516d2bca74447a233a753019d240f512c597cebe3b62",
+  "dimensions": [
+   1200,
+   900
+  ]
+ },
+ {
+  "table": "Casos",
+  "id": "17",
+  "asset_path": "assets/capas-reais/Casos-17.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3APerris_city_hall_1.jpg",
+  "caption": "Prefeitura de Perris, na Califórnia, fotografada em 2019. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Seauton, 4 March 2019 / Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Seauton, 4 March 2019",
+   "date": "1932",
+   "desc": "Perris City Hall (originally Perris High School), 101 North D Street, Perris, California, USA"
+  },
+  "sha256": "9abe068932f7f8ef4791993be6bb399211683f8565b9c02aee22dfc49b670349",
+  "dimensions": [
+   800,
+   1200
+  ]
+ },
+ {
+  "table": "Casos",
+  "id": "19",
+  "asset_path": "assets/capas-reais/Casos-19.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3AHotel_Empress_and_Phoenix_Hotel_in_Vancouver%27s_Downtown_Eastside.jpg",
+  "caption": "Hotéis Empress e Phoenix no Downtown Eastside de Vancouver, no Canadá. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "hds / Wikimedia Commons",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "hds",
+   "date": "2 August 2014, 00:10",
+   "desc": "Hotel Empress and Phoenix Hotel in Vancouver's Downtown Eastside"
+  },
+  "sha256": "16d5cb73358f02b81a463003fecddfd1861956cabe703aa6d71e7922918985a7",
+  "dimensions": [
+   976,
+   1200
+  ]
+ },
+ {
+  "table": "Casos",
+  "id": "21",
+  "asset_path": "assets/capas-reais/Casos-21.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3AKnox-county-courthouse-tn3.jpg",
+  "caption": "Tribunal do condado de Knox, no centro de Knoxville, Tennessee. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Brian Stansberry / Wikimedia Commons",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Brian Stansberry",
+   "date": "2008-02-16",
+   "desc": "Knox County Courthouse at the junction of Main Street and Gay Street in downtown Knoxville, Tennessee, in the southeastern United States. The courthouse, the fourth for Knox County, was built in the late 1880s by architects Stephenson &amp; Getaz. It was added to the U.S. National Register of Histor"
+  },
+  "sha256": "b7e968c7531740f70941fcd4f1f30d96321cbe4f94ec2069977be0be7356cbb9",
+  "dimensions": [
+   1200,
+   860
+  ]
+ },
+ {
+  "table": "Casos",
+  "id": "25",
+  "asset_path": "assets/capas-reais/Casos-25.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3ALooking_down_the_Napa_River_from_the_Vallejo_Waterfront.jpg",
+  "caption": "Rio Napa visto da orla de Vallejo, na Califórnia. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Kiddo27 / Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Kiddo27",
+   "date": "2016-02-16 12:33:28",
+   "desc": "Looking down the Napa River from the Vallejo Waterfront"
+  },
+  "sha256": "d6578e3b61f8e30624ac9899b54fba67a762516525f92cbf1b3315a598b9e644",
+  "dimensions": [
+   1200,
+   896
+  ]
+ },
+ {
+  "table": "Casos",
+  "id": "26",
+  "asset_path": "assets/capas-reais/Casos-26.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3ACity_of_Omaha%2C_Nebraska_Skyline_on_the_Missouri_River_%2830899969517%29_%28cropped%29.jpg",
+  "caption": "Centro de Omaha, Nebraska, visto de Council Bluffs, Iowa, do outro lado do rio Missouri. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Tony Webster from Minneapolis, Minnesota, United States / Wikimedia Commons",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Tony Webster from Minneapolis, Minnesota, United States",
+   "date": "2018-09-22 14:59",
+   "desc": "The downtown skyline in Omaha, Nebraska, as seen from across the Missouri River in Council Bluffs, Iowa. /sim"
+  },
+  "sha256": "69db34cd738ca9c04fd44d07675b8f0d17633defb827af77bebcf9c944a054e5",
+  "dimensions": [
+   1200,
+   910
+  ]
+ },
+ {
+  "table": "Casos",
+  "id": "28",
+  "asset_path": "assets/capas-reais/Casos-28.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3AParque_da_Aclima%C3%A7%C3%A3o%2C_S%C3%A3o_Paulo_-_SP.jpg",
+  "caption": "Parque da Aclimação, no bairro onde funcionava a Escola Base, em São Paulo. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Adriano Makoto Suzuki / Wikimedia Commons",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Adriano Makoto Suzuki",
+   "date": "2013-05-19 11:43:03",
+   "desc": "Parque da Aclimação"
+  },
+  "sha256": "5f715ac80f7347ad2ef60039903b58e9beb54f57cb170ea949c1a2ed8e8100d0",
+  "dimensions": [
+   1200,
+   900
+  ]
+ },
+ {
+  "table": "Casos",
+  "id": "100",
+  "asset_path": "assets/capas-reais/Casos-100.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3AMarkham-suburbs_id.jpg",
+  "caption": "Vista aérea de loteamentos residenciais em Markham, Ontário, em 2005. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "IDuke / Wikimedia Commons",
+  "license": "CC BY-SA 2.5",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "IDuke",
+   "date": "2005-11-12",
+   "desc": "An aerial view of housing developments near Markham, Ontario. Photo by IDuke, November 2005."
+  },
+  "sha256": "c4f19acfff0f90f7a245380072b1ff9aec1c36eec549e87b3476f4cd6aae6aac",
+  "dimensions": [
+   1200,
+   894
+  ]
+ },
+ {
+  "table": "Casos",
+  "id": "101",
+  "asset_path": "assets/capas-reais/Casos-101.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3AWest_Valley_City_aerial.jpg",
+  "caption": "Vista aérea de West Valley City, em Utah. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Supercarwaar / Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Supercarwaar",
+   "date": "Taken on 5 August 2015, 17:08:11",
+   "desc": "An aerial photograph of West Valley City in Utah, seen from an aircraft. The view is toward the southeast and the road on the right is South 5600 West (Utah State Route 172)."
+  },
+  "sha256": "8ef9fd405ed0a3eda351f0af27a51805db647c35e183b275c6e998316719a840",
+  "dimensions": [
+   1200,
+   798
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "2",
+  "asset_path": "assets/capas-reais/casos_diarios-2.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3APolk_County_Courthouse.jpg",
+  "caption": "Tribunal do condado de Polk, em Des Moines, Iowa. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "McGhiever / Wikimedia Commons",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "McGhiever",
+   "date": "2025-11-16 08:44:24",
+   "desc": "Polk County Courthouse, 500 Mulberry Street, Des Moines, Iowa, United States. Viewed from the east-northeast. This is an image of a place or building that is listed on the National Register of Historic Places in the United States of America. Its reference number is 79000925 (Wikidata)."
+  },
+  "sha256": "19cab51c30c760625f64bc73f1a4819f4d10559a22f2a40004236805721cd451",
+  "dimensions": [
+   1200,
+   838
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "3",
+  "asset_path": "assets/capas-reais/casos_diarios-3.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3ACleveland%2C_Ohio_Skyline_at_Sunrise_at_Edgewater_Park_%288668169719%29.jpg",
+  "caption": "Horizonte de Cleveland, Ohio, ao amanhecer, visto do Edgewater Park. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Erik Drost / Wikimedia Commons",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Erik Drost",
+   "date": "2013-04-21 06:04",
+   "desc": "Cleveland, Ohio Skyline at Sunrise at Edgewater Park"
+  },
+  "sha256": "3a19c637ac6145fa805af7f5fcd55085604ec756a3d78a77f2673adc28d64ac2",
+  "dimensions": [
+   1200,
+   690
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "5",
+  "asset_path": "assets/capas-reais/casos_diarios-5.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3AWilson_County_NC_courthouse_from_SSW_1.JPG",
+  "caption": "Tribunal do condado de Wilson, na Carolina do Norte. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Ammodramus / Wikimedia Commons",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Ammodramus",
+   "date": "2014-12-20 14:15:56",
+   "desc": "Wilson County courthouse, located at northern corner of Nash and Goldsboro Streets in Wilson, North Carolina; seen from the south-southwest."
+  },
+  "sha256": "34abe6450e6efca3213af744313443b2be520596979ebf2b867e176f2e0f462c",
+  "dimensions": [
+   1200,
+   689
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "8",
+  "asset_path": "assets/capas-reais/casos_diarios-8.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3AHickory_Southwest_Downtown_Historic_District_Hickory_NC.jpg",
+  "caption": "Centro histórico de Hickory, na Carolina do Norte. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Tylerg / Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Tylerg",
+   "date": "Taken on 12 September 2012, 19:09:36",
+   "desc": "Hickory Southwest Downtown Historic District"
+  },
+  "sha256": "b5f272967358153c6dbb8df8fa729ba661d8d19979f61cb3528080565569c05d",
+  "dimensions": [
+   1200,
+   796
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "9",
+  "asset_path": "assets/capas-reais/casos_diarios-9.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3AClermont_County%2C_Ohio_Courthouse.JPG",
+  "caption": "Tribunal do condado de Clermont, em Batavia, Ohio. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Aesopposea / Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Aesopposea",
+   "date": "2012-12-01 15:38:28",
+   "desc": "Clermont County Courthouse in Batavia, Ohio."
+  },
+  "sha256": "3a9e4e25d0b726bd12ca20269952486363b51656fb10b864539cd04a90cb7f6c",
+  "dimensions": [
+   1200,
+   900
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "10",
+  "asset_path": "assets/capas-reais/casos_diarios-10.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3ARowan_County_Courthouse.jpg",
+  "caption": "Tribunal do condado de Rowan, em Salisbury, Carolina do Norte. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "AlexiusHoratius / Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "AlexiusHoratius",
+   "date": "2011-07-04",
+   "desc": "Rowan County Courthouse in Salisbury, North Carolina, USA."
+  },
+  "sha256": "b2e8ab21c4a7744b76f5552bb83d9a595858286d64a8406b08e32b9dc67b4ca7",
+  "dimensions": [
+   1200,
+   697
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "11",
+  "asset_path": "assets/capas-reais/casos_diarios-11.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3ADickinson_Bayou_at_Sunset.jpg",
+  "caption": "Dickinson Bayou ao pôr do sol, em Dickinson, Texas. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Johndouganhtx / Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Johndouganhtx",
+   "date": "2019-02-23",
+   "desc": "Dickinson Bayou at sunset. Dickinson, Texas"
+  },
+  "sha256": "0c700cee727f3e55ba7694fe22bbf746b0cbe320bf345166ac3c4c00974aed0b",
+  "dimensions": [
+   1200,
+   677
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "12",
+  "asset_path": "assets/capas-reais/casos_diarios-12.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3ASkagit_County_Courthouse_01.jpg",
+  "caption": "Tribunal do condado de Skagit, em Mount Vernon, Washington. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Joe Mabel / Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Joe Mabel",
+   "date": "2010-01-30",
+   "desc": "Skagit County Courthouse, Mount Vernon, Washington."
+  },
+  "sha256": "605fbd35b35ad6c8d6de2a678a12cf3b538b1410682fcded873aa0ab7d755b55",
+  "dimensions": [
+   1200,
+   797
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "13",
+  "asset_path": "assets/capas-reais/casos_diarios-13.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3APenn_St._in_Indianapolis.jpg",
+  "caption": "Rua Penn, no centro de Indianápolis, Indiana. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Paul Sableman / Wikimedia Commons",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Paul Sableman",
+   "date": "2011-02-17 13:36:46",
+   "desc": "Penn St. in Indianapolis"
+  },
+  "sha256": "6c7d7e42a75a9d1e42f745822ad49ee78c40bf5ec863c9bc936a09fa37e7a1a4",
+  "dimensions": [
+   1200,
+   900
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "14",
+  "asset_path": "assets/capas-reais/casos_diarios-14.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3AHouston_Heights_WWII_Memorial_Plaza_%28panoramic%2C_HDR%29.jpg",
+  "caption": "Praça memorial no bairro Houston Heights, em Houston, Texas. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Ed Uthman, Houston, Texas, USA / Wikimedia Commons",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Ed Uthman, Houston, Texas, USA",
+   "date": "2010-11-21",
+   "desc": "The Houston Heights World War II Memorial is on the plaza of the same name on the Heights Avenue esplanade at 11th Street (Houston, Texas, USA)."
+  },
+  "sha256": "10c2fc8c715e6eac29a13d18950ae172230dda854129e62ee503f979ca4004d2",
+  "dimensions": [
+   1200,
+   716
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "16",
+  "asset_path": "assets/capas-reais/casos_diarios-16.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3AUvalde_courthouse.jpg",
+  "caption": "Tribunal do condado de Uvalde, no Texas. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Larry D. Moore / Wikimedia Commons",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Larry D. Moore",
+   "date": "Taken on 10 March 2007",
+   "desc": "The Uvalde County, Texas Courthouse in Uvalde, Texas, United States. The Neoclassical style structure was built in 1928 and is the fifth building to serve as the Uvalde County Courthouse. The building was designated a Recorded Texas Historic Landmark in 1983."
+  },
+  "sha256": "c2b2f2a993113e443dd300b2b2a8f9dd1980aafc0c8557a13bbb77e6e62eb247",
+  "dimensions": [
+   1200,
+   809
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "17",
+  "asset_path": "assets/capas-reais/casos_diarios-17.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3APalmdale%2C_CA.jpg",
+  "caption": "Vista de Palmdale, na Califórnia, a partir de um mirante da rodovia 14. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "G-BDXH / Wikimedia Commons",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "G-BDXH",
+   "date": "2026-01-30 14:33:05",
+   "desc": "A photo of Palmdale, ca from the Lamont Odett Vista Point, 14 freeway north"
+  },
+  "sha256": "01ec556bcab110f435093d4526daf30f9738c113f2ef6d356fb4e51fec9c2f2d",
+  "dimensions": [
+   1200,
+   900
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "18",
+  "asset_path": "assets/capas-reais/casos_diarios-18.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3ACromwell_Street%2C_Gloucester_-_geograph.org.uk_-_2657851.jpg",
+  "caption": "Cromwell Street, em Gloucester, Inglaterra. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Chris Whippet / Wikimedia Commons",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Chris Whippet",
+   "date": "2011-08-04",
+   "desc": "Cromwell Street, Gloucester"
+  },
+  "sha256": "53654ec64b273e484564fbcdc7a62d2e39f05f9e3547d9b3b5a59763f5adc5f5",
+  "dimensions": [
+   1200,
+   900
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "19",
+  "asset_path": "assets/capas-reais/casos_diarios-19.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3ABurnt_River.png",
+  "caption": "O rio Burnt em Kinmount, Ontário, região onde a comuna se instalou. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Floydian (talk) / Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Floydian (talk)",
+   "date": "2010-08-01",
+   "desc": "The Burnt River through Kinmount, Ontario"
+  },
+  "sha256": "815145abd96db19da91eaf97b9c2e9b8c3e4c4caeab554f1c853f3f0ec1e4e7c",
+  "dimensions": [
+   1200,
+   900
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "20",
+  "asset_path": "assets/capas-reais/casos_diarios-20.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3ASandy_Hook_Memorial.jpg",
+  "caption": "Memorial permanente de Sandy Hook, em Newtown, Connecticut, ao anoitecer. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Liam Enea / Wikimedia Commons",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Liam Enea",
+   "date": "2022-11-17 06:22:29",
+   "desc": "The permanent Sandy Hook Memorial in Sandy Hook, Newtown, CT, after sundown on Thursday, November 17, 2022."
+  },
+  "sha256": "ce71be409b67cfb1fb11e186469285757ab292da998403a4fdbc6f9e7e1cb14a",
+  "dimensions": [
+   1200,
+   800
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "21",
+  "asset_path": "assets/capas-reais/casos_diarios-21.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3A2016WIKI_DowntownJeffersonville_June13.jpg",
+  "caption": "Centro de Jeffersonville, Indiana, visto da ponte Big Four. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Censusdata / Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Censusdata",
+   "date": "Taken on 13 June 2016",
+   "desc": "Downtown Jeffersonville Indiana viewed from the Big 4 Bridge"
+  },
+  "sha256": "1c6918fe2956b904ff49e0562014228e24fa2bb86c619366eab0e6f155787207",
+  "dimensions": [
+   1200,
+   675
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "22",
+  "asset_path": "assets/capas-reais/casos_diarios-22.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3AChurch-Wellesley_Village_Sign_-_Toronto_Ontario.jpg",
+  "caption": "Placa do Church-Wellesley Village, em Toronto, Ontário. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Circa24 / Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Circa24",
+   "date": "2009-08-09",
+   "desc": "Church-Wellesley Village in Toronto Ontario has many gay and lesbian businesses. Although already an important LGBT area in the 1970's, Toronto's LGBT social life was then centered more on Younge Street. Since that time, this area has become a more prominent LGBT business centre."
+  },
+  "sha256": "8caeb45c0e79dadbe86da46de3ab4568f9b274c1adbbb76adcd865417b225f89",
+  "dimensions": [
+   1200,
+   900
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "23",
+  "asset_path": "assets/capas-reais/casos_diarios-23.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3ACheiry2012.JPG",
+  "caption": "Vista de Cheiry, no cantão de Friburgo, na Suíça. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Christophe Badoux / Wikimedia Commons",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Christophe Badoux",
+   "date": "2012-07-10",
+   "desc": "Vue de Cheiry"
+  },
+  "sha256": "7b3d3de7680974f9aa69b8763cc15561fd3f1c52944753131e4e409bcc0bf3cd",
+  "dimensions": [
+   1200,
+   630
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "26",
+  "asset_path": "assets/capas-reais/casos_diarios-26.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3AHyde_Park%2C_Kansas_City%2C_Missouri_%2833078666522%29.jpg",
+  "caption": "Bairro Hyde Park, em Kansas City, Missouri, em 2016. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "David Wilson from Oak Park, Illinois, USA / Wikimedia Commons",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "David Wilson from Oak Park, Illinois, USA",
+   "date": "2016-07-11 07:20",
+   "desc": "20160711 01 Hyde Park, Kansas City, Missouri"
+  },
+  "sha256": "d0325f1b9bef7566485ccab72e2b8c310d3688d4a23b69ebe3398eaff72c4f87",
+  "dimensions": [
+   1200,
+   762
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "27",
+  "asset_path": "assets/capas-reais/casos_diarios-27.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3AVista_Panor%C3%A2mica_de_S%C3%A3o_Paulo_Noite.jpg",
+  "caption": "Vista panorâmica noturna de São Paulo. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Wilfredo Rodríguez (Wilfredor) / Wikimedia Commons",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Wilfredo Rodríguez (Wilfredor)",
+   "date": "2014-06-15 19:05:41",
+   "desc": "Vista panorâmica de São Paulo à noite, sobre a Ponte Eusébio Matoso e com o Rio Pinheiros ao centro."
+  },
+  "sha256": "47bd72260436ecc9dc1aa73f339e606f7c512bee66440ec7a1fa289dfc40451a",
+  "dimensions": [
+   1200,
+   754
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "28",
+  "asset_path": "assets/capas-reais/casos_diarios-28.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3AAlamance_County_Courthouse%2C_Graham%2C_NC.jpg",
+  "caption": "Tribunal do condado de Alamance, em Graham, Carolina do Norte. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Warren LeMay / Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Warren LeMay",
+   "date": "2019-09-02 14:30:50",
+   "desc": "The Alamance County Courthouse is a Classical Revival-style structure located at the center of the downtown business district in Graham, North Carolina, and was constructed in 1924 to replace an earlier courthouse."
+  },
+  "sha256": "57afef6ba8db08ae19833a55fbe2c1f2146bfc688b24186e219bb2d31fdbff0b",
+  "dimensions": [
+   1200,
+   900
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "29",
+  "asset_path": "assets/capas-reais/casos_diarios-29.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3ARedding%2C_California_6959156824_o.jpg",
+  "caption": "Vista de Redding, na Califórnia. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Tony Webster / Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Tony Webster",
+   "date": "2012-04-22 11:34:42",
+   "desc": "Redding, California 6959156824 o"
+  },
+  "sha256": "084773e233823d3b04180151019869dd4d60532e4a6258c083d976a59e93e446",
+  "dimensions": [
+   1200,
+   800
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "30",
+  "asset_path": "assets/capas-reais/casos_diarios-30.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3ADowntown_Sacramento_from_the_Waterfront_Wheel-1.jpg",
+  "caption": "Centro de Sacramento, na Califórnia. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Roc0ast3r / Wikimedia Commons",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Roc0ast3r",
+   "date": "2021-06-22 14:06:31",
+   "desc": "Taken while on the Waterfront Wheel, this is a view of Downtown Sacramento from the wheel."
+  },
+  "sha256": "6d2021829b5743e39eb64ff78269555cc06cd9dc3848a2654902947c92bc17b9",
+  "dimensions": [
+   1200,
+   902
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "31",
+  "asset_path": "assets/capas-reais/casos_diarios-31.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3ASan_Antonio_Texas_June_1993_-_01.jpg",
+  "caption": "San Antonio, Texas, em junho de 1993. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Infrogmation / Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Infrogmation",
+   "date": "1993-06",
+   "desc": "San Antonio, Texas, June, 1993"
+  },
+  "sha256": "0c946e9c0f5eef4f2553c261ba4617ee00fe964472199720fbc7e05108c1bb57",
+  "dimensions": [
+   1200,
+   836
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "32",
+  "asset_path": "assets/capas-reais/casos_diarios-32.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3ANorthwest_Providence_Channel_View_From_Gold_Rock_Beach_The_Lucayan_National_Park_of_the_Bahamas_in_East_Grand_Bahama.jpg",
+  "caption": "Canal Northwest Providence, nas Bahamas. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "EgorovaSvetlana / Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "EgorovaSvetlana",
+   "date": "2012-04-10 07:09:02",
+   "desc": "Northwest Providence Channel and Little Bahama Bank includes Narrow Fringe of Shallow Water along the South Shore of Grand Bahama Island View From Gold Rock Beach The Lucayan National Park of the Bahamas in East Grand Bahama"
+  },
+  "sha256": "a84506fd966ba03070cc2d778d6c5d521fbb271b797724ba6c65d00b67d524f6",
+  "dimensions": [
+   1200,
+   900
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "34",
+  "asset_path": "assets/capas-reais/casos_diarios-34.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3AMooers_Lake_%28Mississippi_River%29%2C_Cottage_Grove%2C_Minnesota_-_Hazen_P_Mooers_Park%2C_Grey_Cloud_Island_%2840718111060%29.jpg",
+  "caption": "Lago Mooers, no rio Mississippi, em Cottage Grove, Minnesota. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Tony Webster from Minneapolis, Minnesota, United States / Wikimedia Commons",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Tony Webster from Minneapolis, Minnesota, United States",
+   "date": "2018-05-22 15:37",
+   "desc": "Mooers Lake, as seen from Hazen P. Mooers Park on Grey Cloud Trail. Mooers Lake is connected to the Mississippi River, and on the left is Grey Cloud Dunes Scientific and Natural Area, and on the right is Lower Grey Cloud Island."
+  },
+  "sha256": "c103f3b9b315afb941c412e70690935d47033ea57fbcdf77984280b1084935cb",
+  "dimensions": [
+   1200,
+   801
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "35",
+  "asset_path": "assets/capas-reais/casos_diarios-35.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3ADowntown_Westfield_%28January_2026%29.jpg",
+  "caption": "Centro de Westfield, Nova Jersey, em janeiro de 2026. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Freeholdman12 / Wikimedia Commons",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Freeholdman12",
+   "date": "2026-01-04 13:44:05",
+   "desc": "Downtown Westfield"
+  },
+  "sha256": "009436e22fbe3defe052fbe3b75ffc4deacb7c52ef9a48e25af6ec2bb563f2ea",
+  "dimensions": [
+   1200,
+   800
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "36",
+  "asset_path": "assets/capas-reais/casos_diarios-36.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3ADowntown_Springfield%2C_MO_and_Hammons_Field.jpg",
+  "caption": "Vista aérea do centro de Springfield, Missouri, em 2021. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Raschmidt87 / Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Raschmidt87",
+   "date": "2021-08-22 13:01:37",
+   "desc": "A drone shot of downtown Springfield in 2021"
+  },
+  "sha256": "81ac33897d93995bba5d74057fac7f8d7d9a76ed756aa0b4523c7f1237f636c1",
+  "dimensions": [
+   1200,
+   675
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "38",
+  "asset_path": "assets/capas-reais/casos_diarios-38.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3AIsdalen.JPG",
+  "caption": "O vale de Isdalen, em Bergen, na Noruega. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Reinhardheydt / Wikimedia Commons",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Reinhardheydt",
+   "date": "",
+   "desc": "Isdalen in Bergen, Norway"
+  },
+  "sha256": "9e68904f1e4cdb763a39bee0b78b1213ca77a2a4c79defee0df7953e9c4684e6",
+  "dimensions": [
+   1200,
+   900
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "39",
+  "asset_path": "assets/capas-reais/casos_diarios-39.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3A%E7%A5%96%E5%B8%AB%E8%B0%B7%E5%85%AC%E5%9C%92_-_panoramio.jpg",
+  "caption": "Parque Soshigaya, em Setagaya, Tóquio. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "珈琲牛乳 / Wikimedia Commons",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "珈琲牛乳",
+   "date": "Taken on 21 December 2011",
+   "desc": "Soshigaya Park"
+  },
+  "sha256": "eed90f225289f3d29201344e15708e9ffe1a236df30cf4796fb4fb53c06eb7f9",
+  "dimensions": [
+   1200,
+   800
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "40",
+  "asset_path": "assets/capas-reais/casos_diarios-40.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3ALincoln_County_MO_Courthouse_20141022_A.jpg",
+  "caption": "Tribunal do condado de Lincoln, em Troy, Missouri. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Kbh3rd / Wikimedia Commons",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Kbh3rd",
+   "date": "2014-10-22 10:46:59",
+   "desc": "Lincoln County, Missouri Courthouse, located at 201 Main Street, was constructed in 1869-1870. The building was designed by Gustave Bachmann, and the contractor was Edwards &amp; Griffith."
+  },
+  "sha256": "ef83bc5092ee430119f05a34834d19b86db5864b815c01238f045e24cd1514d6",
+  "dimensions": [
+   1200,
+   1094
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "48",
+  "asset_path": "assets/capas-reais/casos_diarios-48.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3AWimbledon_Common_-_geograph.org.uk_-_2015937.jpg",
+  "caption": "Wimbledon Common, em Londres. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Bill Boaden / Wikimedia Commons",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Bill Boaden",
+   "date": "2010-08-14",
+   "desc": "Wimbledon Common"
+  },
+  "sha256": "4a29ab5e5a4f67bdadebf51644cbec63299082cd843b8226ea3cf5a220dc5fac",
+  "dimensions": [
+   1200,
+   803
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "61",
+  "asset_path": "assets/capas-reais/casos_diarios-61.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3AMonroeMIcourthouse.jpg",
+  "caption": "Tribunal do condado de Monroe, em Monroe, Michigan. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "User:Notorious4life / Wikimedia Commons",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "User:Notorious4life",
+   "date": "Unknown date",
+   "desc": "Front of the Monroe County Courthouse, located at 106 E. First Street in downtown Monroe, Michigan, United States."
+  },
+  "sha256": "c01265cd4c3167ecf1f51effc85eba22c6c06b34c638450b0f610b57f79f3ecf",
+  "dimensions": [
+   1200,
+   675
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "64",
+  "asset_path": "assets/capas-reais/casos_diarios-64.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3ANapa_River_Napa_California.jpg",
+  "caption": "O rio Napa, em Napa, Califórnia. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Allen Lew (w:Flickr user enlewof) / Wikimedia Commons",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Allen Lew (w:Flickr user enlewof)",
+   "date": "2006-08-04",
+   "desc": "The w:Napa River in w:Napa, California, as viewed from w:COPIA"
+  },
+  "sha256": "2cd855ba8f3b32ba93be56ba6819280403745ade777dd96026ce4ff127a1209d",
+  "dimensions": [
+   1024,
+   768
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "66",
+  "asset_path": "assets/capas-reais/casos_diarios-66.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3ABogot%C3%A1%2C_canal_del_Virrey%2C_placa_Colmenares.JPG",
+  "caption": "Placa em memória de Luis Andrés Colmenares junto ao canal El Virrey, em Bogotá.",
+  "credit": "Felipe Restrepo Acosta / Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Felipe Restrepo Acosta",
+   "date": "2014-03-02 16:11:06",
+   "desc": ":Bogotá, Colombia. Costado sur del canal del Virrey con carrera 15. Placa conmemorativa en honor a Luis Andrés Colmenares, que falleció en ese lugar el 31 de octubre de 2010."
+  },
+  "sha256": "3300bf27865588d9373a5deef856b9b48f6538ccecc77487833fec6f3d7ee6b4",
+  "dimensions": [
+   1200,
+   900
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "25",
+  "asset_path": "assets/capas-reais/casos_diarios-25.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3AWood_Green_-_Haringey_Civic_Centre_%28geograph_6665628%29.jpg",
+  "caption": "Centro Cívico de Haringey, em Wood Green, sede da prefeitura do distrito no norte de Londres. Fotografia contextual; não registra o crime, as vítimas nem o momento dos fatos.",
+  "credit": "Julian Osley / Wikimedia Commons",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Julian Osley",
+   "date": "2020-11-06",
+   "desc": "Wood Green : Haringey Civic Centre"
+  },
+  "sha256": "0d4fa25b28821c17a1819f9ac8a2b1e5350f5a16332047b960e3699ed9992221",
+  "dimensions": [
+   1200,
+   601
+  ]
+ },
+ {
+  "table": "casos_diarios",
+  "id": "15",
+  "asset_path": "assets/capas-reais/casos_diarios-15.webp",
+  "source_url": "https://commons.wikimedia.org/wiki/File%3AJonestown_cottages_2.jpg",
+  "caption": "Vista aérea dos chalés do assentamento de Jonestown, na Guiana, feita por agentes do FBI em novembro de 1978. Fotografia documental de domínio público; não mostra vítimas.",
+  "credit": "Federal Bureau of Investigation / Wikimedia Commons",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "changes": "Redimensionamento proporcional e conversão para WebP; sem recorte ou alteração de conteúdo.",
+  "commons_meta": {
+   "artist": "Federal Bureau of Investigation",
+   "date": "after 18 November 1978date QS:P,+1978-11",
+   "desc": "Photo taken by FBI agents in Jonestown following the Jonestown massacre of November 18, 1978."
+  },
+  "sha256": "02d1d765919aee71cada5eb51b0adeb2e4c4d94a2923307e9c6859bf8564f411",
+  "dimensions": [
+   1200,
+   794
+  ]
+ }
+]

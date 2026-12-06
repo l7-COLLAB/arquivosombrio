@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Capa ilustrativa autoral de perícia de solo: camadas de terra em corte e amostras rotuladas">
+<defs><filter id="grao"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="3"/><feColorMatrix values="0 0 0 0 .6  0 0 0 0 .5  0 0 0 0 .4  0 0 0 .10 0"/></filter></defs>
+<rect width="1200" height="675" fill="#101315"/>
+<g transform="translate(640 70)">
+<path d="M0 0H500V95C420 110 330 82 250 98C160 116 80 90 0 104Z" fill="#3b2f26"/>
+<path d="M0 104C80 90 160 116 250 98C330 82 420 110 500 95V230C410 250 330 214 240 232C150 250 70 222 0 238Z" fill="#5a4535"/>
+<path d="M0 238C70 222 150 250 240 232C330 214 410 250 500 230V380C400 396 320 362 230 382C140 402 70 372 0 390Z" fill="#7a5d43"/>
+<path d="M0 390C70 372 140 402 230 382C320 362 400 396 500 380V535H0Z" fill="#8f7a5f"/>
+<rect width="500" height="535" fill="none" stroke="#9b745d" stroke-width="3"/>
+<g fill="#f1e7d6" font-family="monospace" font-size="15" opacity=".85"><text x="14" y="52">A · 0–10 cm</text><text x="14" y="170">B · 10–35 cm</text><text x="14" y="312">C · 35–60 cm</text><text x="14" y="462">R · rocha</text></g>
+</g>
+<g transform="translate(1040 470)" font-family="monospace" font-size="14">
+<g><rect x="0" y="0" width="70" height="90" rx="8" fill="#1d2226" stroke="#c0b19e" stroke-width="2"/><rect x="8" y="34" width="54" height="48" rx="4" fill="#5a4535"/><text x="35" y="22" fill="#c0b19e" text-anchor="middle">AM-1</text></g>
+</g>
+<g fill="none" stroke="#c0b19e" stroke-width="2" opacity=".55"><circle cx="1010" cy="270" r="62"/><path d="M1054 314L1110 370" stroke-width="8"/></g>
+<path d="M0 9H1200" stroke="#9b745d" stroke-width="12"/>
+<text x="67" y="86" fill="#e4d4bc" font-family="Georgia,serif" font-size="21" letter-spacing="6">PERÍCIA</text>
+<text x="67" y="158" fill="#9e9c92" font-family="Georgia,serif" font-size="23">GEOLOGIA FORENSE / VESTÍGIOS</text>
+<text x="67" y="360" fill="#f1e7d6" font-family="Georgia,serif" font-weight="bold" font-size="66">O SOLO QUE</text>
+<text x="67" y="436" fill="#f1e7d6" font-family="Georgia,serif" font-weight="bold" font-size="66">DENUNCIA</text>
+<text x="67" y="505" fill="#f1e7d6" font-family="Georgia,serif" font-size="40" font-style="italic">um caminho</text>
+<line x1="67" y1="540" x2="470" y2="540" stroke="#9b745d" stroke-width="5"/>
+<text x="67" y="622" fill="#c0b19e" font-family="Georgia,serif" font-size="27" letter-spacing="7">ARQUIVO SOMBRIO</text>
+<text x="1133" y="652" text-anchor="end" fill="#a09d94" font-family="monospace" font-size="16">ARTE ILUSTRATIVA · NÃO É FOTOGRAFIA</text>
+</svg>
