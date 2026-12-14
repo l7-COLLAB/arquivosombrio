@@ -15,7 +15,6 @@
     "sb_publishable_bpAZ5EhYLIuVoE4Q97s_-A_XQwwRxUj",
     { auth: { storageKey: "arquivo-sombrio-admin-auth-v2" } }
   );
-  const files = client.storage.from("miani-edicoes-digitais");
   const titles = new Map();
 
   function field(form, text, options) {
@@ -35,46 +34,13 @@
     return button;
   }
 
-  function addBook(book, presentFiles) {
+  function addBook(book) {
     titles.set(book.slug, book.title);
     const group = document.createElement("section");
     const title = document.createElement("h3");
     title.textContent = book.title;
     const fileState = document.createElement("p");
-    const path = book.slug + ".pdf";
-    fileState.textContent = presentFiles.has(path) ? "PDF privado disponível." : "Aguardando o PDF integral aprovado.";
-
-    const upload = document.createElement("form");
-    const fileInput = field(upload, "PDF integral da edição", {
-      type: "file", accept: "application/pdf,.pdf", required: true
-    });
-    const send = control("Salvar PDF privado", "submit");
-    const fileFeedback = document.createElement("p");
-    fileFeedback.setAttribute("role", "status");
-    upload.append(send, fileFeedback);
-    upload.addEventListener("submit", async event => {
-      event.preventDefault();
-      const file = fileInput.files[0];
-      if (!file || file.size > 20 * 1024 * 1024 || (await file.slice(0, 5).text()) !== "%PDF-") {
-        fileFeedback.textContent = "Selecione um PDF válido de até 20 MB.";
-        return;
-      }
-      send.disabled = true;
-      try {
-        const { error } = await files.upload(path, file, {
-          upsert: true, contentType: "application/pdf", cacheControl: "0"
-        });
-        if (error) throw error;
-        fileState.textContent = "PDF privado disponível.";
-        fileFeedback.textContent = "Arquivo salvo.";
-        upload.reset();
-      } catch {
-        fileFeedback.textContent = "Não foi possível salvar o PDF. Tente novamente.";
-      } finally {
-        send.disabled = false;
-      }
-    });
-
+    fileState.textContent = book.slug==="combo-helena-ward" ? "Libera os dois livros da série." : "Leitura por capítulos no site.";
     const form = document.createElement("form");
     const price = field(form, "Preço em reais", {
       type: "number", min: "0.01", max: "10000", step: "0.01",
@@ -110,15 +76,15 @@
         book.on_sale = data.on_sale;
         feedback.textContent = data.on_sale ? "Venda disponível." : "Configuração salva. Venda pausada.";
       } catch (error) {
-        feedback.textContent = error.message?.includes("Envie o PDF")
-          ? "Envie o PDF privado antes de ativar a venda."
+        feedback.textContent = error.message?.includes("Edição incompleta")
+          ? "Confira os capítulos antes de ativar a venda."
           : "Não foi possível salvar. Confira os dados e tente novamente.";
       } finally {
         save.disabled = false;
       }
     });
 
-    group.append(title, fileState, upload, form);
+    group.append(title, fileState, form);
     offers.append(group);
   }
 
@@ -181,13 +147,9 @@
       return;
     }
 
-    const [books, listing] = await Promise.all([
-      client.from("miani_digital_books").select("*").order("title", { ascending: false }),
-      files.list()
-    ]);
-    if (books.error || listing.error) throw books.error || listing.error;
-    const presentFiles = new Set(listing.data.map(file => file.name));
-    for (const book of books.data) addBook(book, presentFiles);
+    const books=await client.from("miani_digital_books").select("*").order("title",{ascending:false});
+    if(books.error) throw books.error;
+    for(const book of books.data) addBook(book);
     notice.textContent = "";
     document.querySelector("#digital-workspace").hidden = false;
     document.querySelector("#digital-refresh").addEventListener("click", loadOrders);

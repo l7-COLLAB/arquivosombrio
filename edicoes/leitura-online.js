@@ -3,10 +3,9 @@
   const notice = document.querySelector("#digital-notice");
   const cards = [...document.querySelectorAll(".digital-book")];
   const reader = document.querySelector("#digital-reader");
-  const openLink = document.querySelector("#digital-open-tab");
   const formatPrice = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
-  let objectUrl, activeUser;
-  let requestForReader = 0;
+  let activeUser;
+
   let refreshVersion = 0;
 
   const el = id => document.getElementById(id);
@@ -15,7 +14,7 @@
   const read = key => { try { return JSON.parse(localStorage.getItem(key)); } catch {} };
   const save = (key,value) => { try { localStorage.setItem(key,JSON.stringify(value)); } catch {} };
   const prose = el("prose"), sheet = el("sheet"), page = el("page");
-  let pdf, task, current, progressKey, renderId = 0;
+  let currentBook, current, progressKey, renderId = 0;
   function applySettings() {
     const prefs = Object.fromEntries(Object.keys(defaults).map(k => [k,el(k).value]));
     reader.dataset.theme = prefs.theme;
@@ -39,92 +38,46 @@
   reader.oncancel = e => { e.preventDefault(); closeReader(); };
   el("prev").onclick = () => show(current-1);
   el("next").onclick = () => show(current+1);
-  page.onchange = () => show(page.valueAsNumber || current);
-  page.onkeydown = e => { if(e.key === "Enter") page.blur(); };
+  page.onchange = () => show(Number(page.value));
+  const combo = "combo-helena-ward";
+  const count = slug => slug === "fora-da-planta" ? 34 : 33;
+  const label = (slug,n) => n===1 ? "Prólogo" : n===count(slug) ? "Epílogo" : "Capítulo "+(n-1);
 
-  async function show(number, offset=0) {
-    if (!pdf) return;
-    const id = ++renderId;
-    const n = Math.max(1,Math.min(pdf.numPages,Math.round(number)));
-    page.value = current = n;
-    el("prev").disabled = n === 1;
-    el("next").disabled = n === pdf.numPages;
-    reader.querySelector("progress").value = n/pdf.numPages;
-    sheet.onscroll = null;
-    prose.textContent = "Carregando…";
+  async function show(number,offset=0) {
+    if (!reader.open) return;
+    const id=++renderId;
+    const total=count(currentBook);
+    current=Math.max(1,Math.min(total,Math.round(number)));
+    page.value=current;
+    el("prev").disabled=current===1;
+    el("next").disabled=current===total;
+    reader.querySelector("progress").value=current/total;
+    sheet.onscroll=null;
+    prose.textContent="Carregando…";
     try {
-      const source = await pdf.getPage(n);
-      const {items} = await source.getTextContent();
-      if (id !== renderId) return;
-      const fragment = document.createDocumentFragment();
-      const lines = [];
-      let line;
-      for (const item of items) {
-        if (!item.str?.trim()) continue;
-        const x = item.transform[4], y = item.transform[5];
-        if (!line || Math.abs(y-line.y)>Math.max(3,item.height*.45)) {
-          line = {x,y,h:item.height,text:"",end:x};
-          lines.push(line);
-        }
-        if (x-line.end>item.height*.15 && line.text) line.text+=" ";
-        line.text+=item.str;
-        line.end=x+item.width;
-      }
-      if (lines.reduce((sum,l)=>sum+l.text.length,0)<15) {
-        const canvas = document.createElement("canvas");
-        const viewport = source.getViewport({scale:Math.min(2,1600/source.getViewport({scale:1}).width)});
-        canvas.width=viewport.width;
-        canvas.height=viewport.height;
-        await source.render({canvasContext:canvas.getContext("2d"),viewport}).promise;
-        fragment.append(canvas);
-      } else {
-        let p, last;
-        const left = Math.min(...lines.map(l=>l.x));
-        for (const l of lines) {
-          const text = l.text.trim();
-          if (!p || last.y-l.y>1.85*l.h || l.x-left>l.h*.7 || /^—|^capítulo\b/i.test(text) || Math.abs(last.h-l.h)>2) {
-            p=document.createElement("p");
-            fragment.append(p);
-          }
-          p.append((p.textContent && !p.textContent.endsWith("-") ? " " : "")+text);
-          last=l;
-        }
-      }
-      source.cleanup();
-      if (id !== renderId) return;
-      prose.replaceChildren(fragment);
-      sheet.scrollTop = offset;
-      sheet.onscroll = () => save(progressKey,{n,offset:sheet.scrollTop});
+      const {data,error}=await client.rpc("miani_read_section",{p_book:currentBook,p_section:current});
+      if (id!==renderId) return;
+      if (error || !data?.paragraphs?.length) throw Error();
+      const heading=document.createElement("h2");
+      heading.textContent=label(currentBook,current);
+      prose.replaceChildren(heading,...data.paragraphs.map(text=>{
+        const p=document.createElement("p");
+        p.textContent=text;
+        if(text==="⁂") p.style.textAlign="center";
+        return p;
+      }));
+      sheet.scrollTop=offset;
+      sheet.onscroll=()=>save(progressKey,{n:current,offset:sheet.scrollTop});
       sheet.onscroll();
     } catch {
-      if(id===renderId) prose.textContent="Não foi possível exibir esta página. Abra o PDF original em Ajustes.";
+      if(id!==renderId) return;
+      prose.textContent="Não foi possível abrir esta seção. Confira seu acesso. ";
+      prose.append(button("Tentar novamente",()=>show(current,offset)));
     }
   }
 
-  async function display(data,request) {
-    const base = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/";
-    const lib = await import(base+"pdf.min.mjs");
-    const bytes = await data.arrayBuffer();
-    if(request!==requestForReader) return;
-    lib.GlobalWorkerOptions.workerSrc=base+"pdf.worker.min.mjs";
-    task=lib.getDocument({data:bytes,isEvalSupported:false});
-    const doc=await task.promise;
-    if(request!==requestForReader) return;
-    pdf=doc;
-    page.max=doc.numPages;
-    el("total").textContent="de "+doc.numPages;
-    const saved=read(progressKey);
-    await show(Number(saved?.n)||1,Number(saved?.offset)||0);
-  }
-
   function closeReader() {
-    requestForReader++;
-    if (objectUrl) URL.revokeObjectURL(objectUrl);
-    objectUrl = undefined;
-    openLink.removeAttribute("href");
     renderId++;
-    task?.destroy().catch(()=>{});
-    task=pdf=null;
     sheet.onscroll=null;
     prose.replaceChildren();
     reader.close();
@@ -159,39 +112,15 @@
     return control;
   }
 
-  async function prepareReader(control, slug, title, key) {
-    closeReader();
-    const request = requestForReader;
-    control.disabled = true;
-    notice.textContent = "Preparando o livro…";
-    try {
-      const { data, error } = await client.storage.from("miani-edicoes-digitais").download(slug + ".pdf");
-      if (request !== requestForReader) return;
-      if (error) throw error;
-      objectUrl = URL.createObjectURL(data);
-      openLink.href = objectUrl;
-      document.querySelector("#digital-reader-title").textContent = title;
-      progressKey=key;
-      settings(read(prefKey) || read("as-novel-reader-v1"));
-      reader.showModal();
-      prose.textContent="Preparando páginas…";
-      display(data,request).catch(()=>{
-        if(request===requestForReader) {
-          reader.classList.remove("focus");
-          el("focus-mode").textContent="Modo foco";
-          reader.querySelector("details").open=true;
-          prose.textContent="Abra o PDF original em Ajustes para continuar.";
-        }
-      });
-      notice.textContent = "";
-      document.querySelector("#digital-reader-title").focus();
-    } catch {
-      if (request === requestForReader) {
-        notice.textContent = "Não foi possível abrir esta edição. Confira seu acesso e tente novamente.";
-      }
-    } finally {
-      control.disabled = false;
-    }
+  function prepareReader(slug,title,key) {
+    currentBook=slug;
+    progressKey=key;
+    page.replaceChildren(...Array.from({length:count(slug)},(_,i)=>new Option(label(slug,i+1),i+1)));
+    el("digital-reader-title").textContent=title;
+    settings(read(prefKey)||read("as-novel-reader-v1"));
+    reader.showModal();
+    const saved=read(key);
+    show(Number(saved?.n)||1,Number(saved?.offset)||0);
   }
 
   function paymentForm(order) {
@@ -262,10 +191,11 @@
       const user = session?.user?.is_anonymous ? null : session?.user;
       if (version !== refreshVersion) return;
       activeUser=user?.id;
-      const [catalog, orders] = await Promise.all([
+      const [catalog, orders, admin] = await Promise.all([
         client.from("miani_digital_books").select("slug,price_cents,pix_key,pix_recipient").eq("on_sale", true),
         user ? client.from("miani_pix_orders").select("id,book_slug,status,amount_cents,pix_key,pix_recipient").eq("buyer_id", user.id)
-          .neq("status", "cancelled").order("created_at", { ascending: false }) : { data: [] }
+          .neq("status", "cancelled").order("created_at", { ascending: false }) : { data: [] },
+        user?.app_metadata?.role==="admin" ? client.rpc("is_arquivo_sombrio_admin") : {data:false}
       ]);
       if (version !== refreshVersion) return;
       if (catalog.error || orders.error) throw catalog.error || orders.error;
@@ -279,11 +209,15 @@
         const order = orders.data.find(item => item.book_slug === slug && item.status !== "rejected");
         const rejected = orders.data.some(item => item.book_slug === slug && item.status === "rejected");
         actions.replaceChildren();
-        if (order?.status === "approved") {
-          state.textContent = "Disponível na sua conta.";
-          const key="miani-page:"+user.id+":"+slug;
+        const bundle=orders.data.find(o=>o.book_slug===combo && o.status==="approved");
+        const individual=orders.data.some(o=>o.book_slug!==combo && o.status==="approved");
+        if(slug===combo && (bundle||individual)) {
+          state.textContent=bundle ? "Os dois livros estão disponíveis acima." : "Você já tem um título da série. Confira os livros acima.";
+        } else if (slug!==combo && (order?.status==="approved" || bundle || admin.data===true)) {
+          state.textContent = admin.data===true ? "Revisão editorial" : "Disponível na sua conta.";
+          const key="miani-section:"+user.id+":"+slug;
           const saved=read(key);
-          actions.append(button(saved?.n ? "Continuar · pág. "+saved.n : "Ler online", event => prepareReader(event.currentTarget, slug, title, key)));
+          actions.append(button(saved?.n ? "Continuar · "+label(slug,saved.n) : "Ler online", event => prepareReader(slug, title, key)));
         } else if (order?.status === "pending") {
           state.textContent = "Pagamento informado. Aguardando conferência do Pix.";
           actions.append(button("Atualizar situação", refresh));
@@ -325,7 +259,7 @@
             actions.append(signIn, button("Já entrei", refresh));
           }
         } else {
-          state.textContent = "A edição digital ainda está indisponível.";
+          state.textContent = "Vendas digitais em breve.";
         }
       }
     } catch {
