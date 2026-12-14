@@ -40,6 +40,6 @@ test("SVG previews use a JPEG social card; article image remains the illustratio
 });
 test("public readers and SEO generated pages invalidate previous script cache",()=>{
  for(const p of ["caso.html","garimpo.html","pericia.html","lendas.html","creepypastas.html","scripts/build-seo-pages.py"]){
-  assert.ok(read(p).includes("cover-credits.js?v=20261103-2"),p);
+  assert.ok(read(p).includes("cover-credits.js?v=20261213"),p);
  }
 });

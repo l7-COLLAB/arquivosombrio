@@ -109,15 +109,23 @@ def render_page(table, row, related=None, cross_editorial=None):
     article_body = article_format.render_narrative(narrative)
     image_value = row.get("imagem" if table in ("Casos", "pericias") else "imagem_capa")
     cover = article_format.cover_url(image_value)
-    illustrated = cover.lower().split("?", 1)[0].endswith(".svg") and "/assets/capas-alternativas-direitos/" in cover
+    cover_path = cover.lower().split("?", 1)[0]
+    generated_cover = bool(re.search(r"/assets/capas-ilustradas/[a-z_-]+-\d+\.webp$", cover_path))
+    illustrated = generated_cover or (
+        cover_path.endswith(".svg") and "/assets/capas-alternativas-direitos/" in cover_path
+    )
     social_cover = sitemap.BASE + "imagem-compartilhamento.jpg" if illustrated else cover
     image_figure = ""
     if image_value and cover != article_format.FALLBACK_COVER:
         caption = ("Capa ilustrativa original do Arquivo Sombrio. Não é fotografia nem evidência do caso."
                    if illustrated else (row.get("legenda_imagem") if table == "pericias" else None))
+        if generated_cover:
+            caption = "Ilustração editorial do Arquivo Sombrio, criada com IA. Não é uma fotografia ou evidência do caso."
         caption_html = "<figcaption>" + escape(str(caption), quote=True) + "</figcaption>" if caption else ""
         image_alt = ("Capa ilustrativa de " if illustrated else "Capa do arquivo: ") + title
         image_dimensions = ' width="900" height="1200"' if illustrated else ' width="1200" height="700"'
+        if generated_cover:
+            image_dimensions = ' width="384" height="384"'
         image_figure = ('<figure class="article-cover"><img src="' + escape(cover, quote=True) + '" alt="'
                         + escape(image_alt, quote=True) + '"' + image_dimensions + ' decoding="async">'
                         + caption_html + '</figure>')
@@ -248,7 +256,7 @@ article{overflow-wrap:anywhere;margin-top:34px}article p{margin:0 0 1.35em;max-w
 <p><a href="{e(original)}">Consultar versão interativa, evidências e referências →</a></p>
 </main><footer><a href="/pesquisa.html">Pesquisar outros arquivos</a></footer>
 <script src="/js/watchlist-public.js?v=1" defer></script>
-<script src="/js/cover-credits.js?v=20261103-2" defer></script>
+<script src="/js/cover-credits.js?v=20261213" defer></script>
 </body></html>
 """
     return html.encode("utf-8")

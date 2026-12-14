@@ -66,6 +66,14 @@
         var path;
         try { path = new URL(img.src, document.baseURI).pathname; } catch (_) { return; }
         if (img.dataset.coverCredit === path) return;
+        if (/\/assets\/capas-ilustradas\/[a-z_-]+-\d+\.webp$/.test(path)) {
+          var generatedCaption = captionFor(img);
+          generatedCaption.replaceChildren(document.createTextNode(
+            'Ilustração editorial do Arquivo Sombrio, criada com IA. Não é uma fotografia ou evidência do caso.'
+          ));
+          img.dataset.coverCredit = path;
+          return;
+        }
         var illustration = illustrations.get(path);
         if (illustration) {
           var caption = captionFor(img);

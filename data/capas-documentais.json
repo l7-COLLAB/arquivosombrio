@@ -592,5 +592,41 @@
       960,
       521
     ]
+  },
+  {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Krampusmaske,_St._Johann_im_Ponsgau.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "caption": "Máscara de Krampus de St. Johann im Pongau, fotografada em uma exposição do Fastnachtsmuseum Speyer em 2008.",
+    "credit": "Claus Ableiter / Wikimedia Commons",
+    "id": "14",
+    "table": "lendas",
+    "asset_path": "assets/capas-reais/lendas-14.webp",
+    "changes": "Redimensionamento proporcional e conversão para WebP, sem recorte.",
+    "previous_cover": "https://raw.githubusercontent.com/l7-COLLAB/arquivosombrio/main/assets/capas-editoriais/krampus.svg",
+    "previous_status": "publicado",
+    "sha256": "d119681abb2fe757a5439c8856bfa0c9afc2822350225bc5ec439852b088c462",
+    "dimensions": [
+      605,
+      900
+    ]
+  },
+  {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Jonestown_Houses.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "caption": "Casas de Jonestown, na Guiana, fotografadas em 1979.",
+    "credit": "Fielding McGehee e Rebecca Moore / The Jonestown Report / Wikimedia Commons",
+    "id": "15",
+    "table": "casos_diarios",
+    "asset_path": "assets/capas-reais/casos_diarios-15.webp",
+    "changes": "Redimensionamento proporcional e conversão para WebP, sem recorte.",
+    "previous_cover": "https://arquivosombrio.net.br/assets/capas-alternativas-direitos/upload-casos-diarios-15.svg",
+    "previous_status": "publicado",
+    "sha256": "87d80df0c1e1efbf3c67d2586fcd8770ce9ac79f5dd28f994635584872e3b36d",
+    "dimensions": [
+      350,
+      239
+    ]
   }
 ]
