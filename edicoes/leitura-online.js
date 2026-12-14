@@ -5,19 +5,133 @@
   const reader = document.querySelector("#digital-reader");
   const openLink = document.querySelector("#digital-open-tab");
   const formatPrice = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
-  let objectUrl;
+  let objectUrl, activeUser;
   let requestForReader = 0;
   let refreshVersion = 0;
+
+  const el = id => document.getElementById(id);
+  const defaults = {theme:"archive", font:"Georgia", size:1.16, spacing:"comfortable"};
+  const prefKey = "miani-reader-v1";
+  const read = key => { try { return JSON.parse(localStorage.getItem(key)); } catch {} };
+  const save = (key,value) => { try { localStorage.setItem(key,JSON.stringify(value)); } catch {} };
+  const prose = el("prose"), sheet = el("sheet"), page = el("page");
+  let pdf, task, current, progressKey, renderId = 0;
+  function applySettings() {
+    const prefs = Object.fromEntries(Object.keys(defaults).map(k => [k,el(k).value]));
+    reader.dataset.theme = prefs.theme;
+    prose.style.fontFamily = prefs.font + ", serif";
+    prose.style.fontSize = prefs.size + "rem";
+    prose.style.lineHeight = {compact:1.4,comfortable:1.75,wide:2.1}[prefs.spacing];
+    save(prefKey,prefs);
+  }
+  function settings(values) {
+    for (const k of Object.keys(defaults)) {
+      el(k).value = values?.[k] || defaults[k];
+      if (!el(k).value) el(k).value = defaults[k];
+      el(k).oninput = applySettings;
+    }
+    applySettings();
+  }
+  el("reset").onclick = () => settings(defaults);
+  el("focus-mode").onclick = e => {
+    e.target.textContent = reader.classList.toggle("focus") ? "Sair do foco" : "Modo foco";
+  };
+  reader.oncancel = e => { e.preventDefault(); closeReader(); };
+  el("prev").onclick = () => show(current-1);
+  el("next").onclick = () => show(current+1);
+  page.onchange = () => show(page.valueAsNumber || current);
+  page.onkeydown = e => { if(e.key === "Enter") page.blur(); };
+
+  async function show(number, offset=0) {
+    if (!pdf) return;
+    const id = ++renderId;
+    const n = Math.max(1,Math.min(pdf.numPages,Math.round(number)));
+    page.value = current = n;
+    el("prev").disabled = n === 1;
+    el("next").disabled = n === pdf.numPages;
+    reader.querySelector("progress").value = n/pdf.numPages;
+    sheet.onscroll = null;
+    prose.textContent = "Carregando…";
+    try {
+      const source = await pdf.getPage(n);
+      const {items} = await source.getTextContent();
+      if (id !== renderId) return;
+      const fragment = document.createDocumentFragment();
+      const lines = [];
+      let line;
+      for (const item of items) {
+        if (!item.str?.trim()) continue;
+        const x = item.transform[4], y = item.transform[5];
+        if (!line || Math.abs(y-line.y)>Math.max(3,item.height*.45)) {
+          line = {x,y,h:item.height,text:"",end:x};
+          lines.push(line);
+        }
+        if (x-line.end>item.height*.15 && line.text) line.text+=" ";
+        line.text+=item.str;
+        line.end=x+item.width;
+      }
+      if (lines.reduce((sum,l)=>sum+l.text.length,0)<15) {
+        const canvas = document.createElement("canvas");
+        const viewport = source.getViewport({scale:Math.min(2,1600/source.getViewport({scale:1}).width)});
+        canvas.width=viewport.width;
+        canvas.height=viewport.height;
+        await source.render({canvasContext:canvas.getContext("2d"),viewport}).promise;
+        fragment.append(canvas);
+      } else {
+        let p, last;
+        const left = Math.min(...lines.map(l=>l.x));
+        for (const l of lines) {
+          const text = l.text.trim();
+          if (!p || last.y-l.y>1.85*l.h || l.x-left>l.h*.7 || /^—|^capítulo\b/i.test(text) || Math.abs(last.h-l.h)>2) {
+            p=document.createElement("p");
+            fragment.append(p);
+          }
+          p.append((p.textContent && !p.textContent.endsWith("-") ? " " : "")+text);
+          last=l;
+        }
+      }
+      source.cleanup();
+      if (id !== renderId) return;
+      prose.replaceChildren(fragment);
+      sheet.scrollTop = offset;
+      sheet.onscroll = () => save(progressKey,{n,offset:sheet.scrollTop});
+      sheet.onscroll();
+    } catch {
+      if(id===renderId) prose.textContent="Não foi possível exibir esta página. Abra o PDF original em Ajustes.";
+    }
+  }
+
+  async function display(data,request) {
+    const base = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/";
+    const lib = await import(base+"pdf.min.mjs");
+    const bytes = await data.arrayBuffer();
+    if(request!==requestForReader) return;
+    lib.GlobalWorkerOptions.workerSrc=base+"pdf.worker.min.mjs";
+    task=lib.getDocument({data:bytes,isEvalSupported:false});
+    const doc=await task.promise;
+    if(request!==requestForReader) return;
+    pdf=doc;
+    page.max=doc.numPages;
+    el("total").textContent="de "+doc.numPages;
+    const saved=read(progressKey);
+    await show(Number(saved?.n)||1,Number(saved?.offset)||0);
+  }
 
   function closeReader() {
     requestForReader++;
     if (objectUrl) URL.revokeObjectURL(objectUrl);
     objectUrl = undefined;
     openLink.removeAttribute("href");
-    reader.hidden = true;
+    renderId++;
+    task?.destroy().catch(()=>{});
+    task=pdf=null;
+    sheet.onscroll=null;
+    prose.replaceChildren();
+    reader.close();
+    reader.querySelector("details").open=false;
   }
 
-  document.querySelector("#digital-close").addEventListener("click", closeReader);
+  document.querySelector("#digital-close").addEventListener("click", () => { closeReader(); refresh(); });
   window.addEventListener("pagehide", () => {
     closeReader();
     refreshVersion++;
@@ -45,7 +159,7 @@
     return control;
   }
 
-  async function prepareReader(control, slug, title) {
+  async function prepareReader(control, slug, title, key) {
     closeReader();
     const request = requestForReader;
     control.disabled = true;
@@ -57,7 +171,18 @@
       objectUrl = URL.createObjectURL(data);
       openLink.href = objectUrl;
       document.querySelector("#digital-reader-title").textContent = title;
-      reader.hidden = false;
+      progressKey=key;
+      settings(read(prefKey) || read("as-novel-reader-v1"));
+      reader.showModal();
+      prose.textContent="Preparando páginas…";
+      display(data,request).catch(()=>{
+        if(request===requestForReader) {
+          reader.classList.remove("focus");
+          el("focus-mode").textContent="Modo foco";
+          reader.querySelector("details").open=true;
+          prose.textContent="Abra o PDF original em Ajustes para continuar.";
+        }
+      });
       notice.textContent = "";
       document.querySelector("#digital-reader-title").focus();
     } catch {
@@ -135,6 +260,8 @@
     try {
       const { data: { session } } = await client.auth.getSession();
       const user = session?.user?.is_anonymous ? null : session?.user;
+      if (version !== refreshVersion) return;
+      activeUser=user?.id;
       const [catalog, orders] = await Promise.all([
         client.from("miani_digital_books").select("slug,price_cents,pix_key,pix_recipient").eq("on_sale", true),
         user ? client.from("miani_pix_orders").select("id,book_slug,status,amount_cents,pix_key,pix_recipient").eq("buyer_id", user.id)
@@ -154,7 +281,9 @@
         actions.replaceChildren();
         if (order?.status === "approved") {
           state.textContent = "Disponível na sua conta.";
-          actions.append(button("Preparar leitura", event => prepareReader(event.currentTarget, slug, title)));
+          const key="miani-page:"+user.id+":"+slug;
+          const saved=read(key);
+          actions.append(button(saved?.n ? "Continuar · pág. "+saved.n : "Ler online", event => prepareReader(event.currentTarget, slug, title, key)));
         } else if (order?.status === "pending") {
           state.textContent = "Pagamento informado. Aguardando conferência do Pix.";
           actions.append(button("Atualizar situação", refresh));
@@ -206,9 +335,11 @@
     }
   }
 
-  client.auth.onAuthStateChange(event => {
-    if (event === "SIGNED_OUT" || event === "SIGNED_IN") {
+  client.auth.onAuthStateChange((event,session) => {
+    if (event === "SIGNED_OUT" || (event === "SIGNED_IN" && session?.user?.id !== activeUser)) {
       closeReader();
+      refreshVersion++;
+      cards.forEach(card=>card.querySelector("[data-actions]").replaceChildren());
       setTimeout(refresh, 0);
     }
   });
