@@ -228,3 +228,33 @@ main,
     display: grid;
   }
 }
+
+.series-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 20px;
+}
+.series-nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  font: 1.125rem Georgia, serif;
+}
+.series-nav span {color: var(--focus); font: 600 .8rem system-ui}
+.series-nav a:hover {border-color: var(--focus)}
+.book-cover-wrap a {display:block}
+.book-cover-wrap a:hover img {border-color:var(--focus)}
+.book-detail, .miani-brand h1 {overflow-wrap:anywhere}
+@media (max-width:710px) {
+  .book-cover-wrap {width:min(65%,230px)}
+  .featured-book {gap:20px}
+  .series-nav {display:grid;gap:0}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .book-cover-image {transition:transform .2s ease}
+  .book-cover-wrap a:hover img {transform:translateY(-4px)}
+}
