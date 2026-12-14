@@ -7,7 +7,7 @@ from html import escape, unescape
 from pathlib import Path
 import json
 import re
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urljoin, urlsplit
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
@@ -68,6 +68,23 @@ def plain(value, limit=360):
     clipped = text[:limit].rsplit(" ", 1)[0] or text[:limit]
     return clipped.rstrip(".,;:") + "…"
 
+def update_cover(value):
+    value = str(value or "").strip()
+    if not value or len(value) > 2048 or value.startswith("//") or "\\" in value:
+        return ""
+    if any(ord(c) < 33 or ord(c) == 127 for c in value):
+        return ""
+    try:
+        url = urljoin(BASE, value) if value.startswith("/") else value
+        parts = urlsplit(url)
+        if parts.scheme != "https" or not parts.hostname or parts.username or parts.password:
+            return ""
+        if parts.path == "/imagem-compartilhamento.jpg":
+            return ""
+        return url
+    except ValueError:
+        return ""
+
 def is_garimpo(row):
     # Do not reclassify the independent Especial editorial route as Garimpo.
     value = str(row.get("categoria") or "").strip().casefold()
@@ -101,7 +118,7 @@ def collect(datasets, updates, routes, now=None):
                 "title": str(row.get("titulo") or "").strip(),
                 "description": plain(row.get("resumo") or row.get(narrative) or row.get("titulo")),
                 "url": url, "reader": url, "timestamp": published,
-                "editorial_date": None, "parent": "",
+                "editorial_date": None, "parent": "", "cover": update_cover(row.get(_image)),
             })
     seen = set()
     for item in updates:
@@ -143,6 +160,7 @@ def collect(datasets, updates, routes, now=None):
             "url": HUB_URL+"#atualizacao-"+uid, "reader": reader,
             "timestamp": timestamp, "editorial_date": editorial,
             "parent": str(row.get("titulo") or ""),
+            "cover": update_cover(row.get(routes[table][3])),
         })
     if not events:
         raise RuntimeError("Nenhuma publicação pública verificada")
@@ -163,7 +181,9 @@ def render_hub(template, events):
                      +e(ev["editorial_date"].isoformat())+'">'+e(ev["editorial_date"].strftime("%d/%m/%Y"))
                      +'</time></p>') if ev["editorial_date"] else ""
         label = "Abrir caso e atualizações" if ev["kind"] == "atualizacao" else "Ler arquivo completo"
-        cards.append('<article class="entry" id="'+e(ev["anchor"])+'">'
+        cover = update_cover(ev.get("cover"))
+        image = ('<img class="entry-cover" src="'+e(cover)+'" alt="" loading="lazy" decoding="async" width="640" height="360">' if cover else "")
+        cards.append('<article class="entry" id="'+e(ev["anchor"])+'">'+image+
             '<div class="meta"><span>'+e(ev["type"])+'</span><span>'+e(ev["section"])
             +'</span>'+date_line+'</div><h2>'+e(ev["title"])+'</h2>'+context+editorial
             +'<p class="summary">'+e(ev["description"])+'</p>'
