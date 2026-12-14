@@ -57,7 +57,14 @@
     try {
       const {data,error}=await client.rpc("miani_read_section",{p_book:currentBook,p_section:current});
       if (id!==renderId) return;
-      if (error || !data?.paragraphs?.length) throw Error();
+      if (error) throw error;
+      if (!data?.paragraphs?.length) {
+        closeReader();
+        cards.forEach(card=>card.querySelector("[data-actions]").replaceChildren());
+        await refresh();
+        notice.textContent="A leitura integral exige uma compra aprovada nesta conta.";
+        return;
+      }
       const heading=document.createElement("h2");
       heading.textContent=label(currentBook,current);
       prose.replaceChildren(heading,...data.paragraphs.map(text=>{
@@ -191,11 +198,10 @@
       const user = session?.user?.is_anonymous ? null : session?.user;
       if (version !== refreshVersion) return;
       activeUser=user?.id;
-      const [catalog, orders, admin] = await Promise.all([
+      const [catalog, orders] = await Promise.all([
         client.from("miani_digital_books").select("slug,price_cents,pix_key,pix_recipient").eq("on_sale", true),
         user ? client.from("miani_pix_orders").select("id,book_slug,status,amount_cents,pix_key,pix_recipient").eq("buyer_id", user.id)
-          .neq("status", "cancelled").order("created_at", { ascending: false }) : { data: [] },
-        user?.app_metadata?.role==="admin" ? client.rpc("is_arquivo_sombrio_admin") : {data:false}
+          .neq("status", "cancelled").order("created_at", { ascending: false }) : { data: [] }
       ]);
       if (version !== refreshVersion) return;
       if (catalog.error || orders.error) throw catalog.error || orders.error;
@@ -213,8 +219,8 @@
         const individual=orders.data.some(o=>o.book_slug!==combo && o.status==="approved");
         if(slug===combo && (bundle||individual)) {
           state.textContent=bundle ? "Os dois livros estão disponíveis acima." : "Você já tem um título da série. Confira os livros acima.";
-        } else if (slug!==combo && (order?.status==="approved" || bundle || admin.data===true)) {
-          state.textContent = admin.data===true ? "Revisão editorial" : "Disponível na sua conta.";
+        } else if (slug!==combo && (order?.status==="approved" || bundle)) {
+          state.textContent = "Disponível na sua conta.";
           const key="miani-section:"+user.id+":"+slug;
           const saved=read(key);
           actions.append(button(saved?.n ? "Continuar · "+label(slug,saved.n) : "Ler online", event => prepareReader(slug, title, key)));
@@ -259,7 +265,7 @@
             actions.append(signIn, button("Já entrei", refresh));
           }
         } else {
-          state.textContent = "Vendas digitais em breve.";
+          state.textContent = "Leitura integral exclusiva para contas com compra aprovada. Vendas em breve.";
         }
       }
     } catch {
