@@ -60,7 +60,7 @@
       if (error) throw error;
       if (!data?.paragraphs?.length) {
         closeReader();
-        cards.forEach(card=>card.querySelector("[data-actions]").replaceChildren());
+        cards.forEach(card=>{card.querySelector("[data-actions]").replaceChildren();card.querySelector("[data-state]").textContent="";});
         await refresh();
         notice.textContent="A leitura integral exige uma compra aprovada nesta conta.";
         return;
@@ -132,12 +132,12 @@
 
   function checkout(book,state,actions,resume=false){
     const owner=activeUser;
-    const start=button(resume?"Consultar Pix":"Gerar Pix",async()=>{
+    const start=button(resume?"Consultar Pix":book.trial?"Gerar Pix de R$ 1,00":"Gerar Pix",async()=>{
       start.disabled=true;
       state.textContent="Consultando o Mercado Pago…";
       try{
         const {data,error}=await client.functions.invoke("miani-pix",{body:{
-          slug:book.slug,amount:book.price_cents,action:resume?"check":"create"
+          slug:book.slug,amount:book.price_cents,action:resume?"check":book.trial?"private_trial":"create"
         }});
         if(owner!==activeUser||!start.isConnected) return;
         if(error) throw error;
@@ -199,10 +199,13 @@
       const user = session?.user?.is_anonymous ? null : session?.user;
       if (version !== refreshVersion) return;
       activeUser=user?.id;
-      const [catalog, orders] = await Promise.all([
+      const trialLink=new URLSearchParams(location.search).get("oferta")==="teste-pix";
+      const [catalog, orders, trial] = await Promise.all([
         client.from("miani_digital_books").select("slug,price_cents").eq("on_sale", true),
         user ? client.from("miani_pix_orders").select("id,book_slug,status,amount_cents").eq("buyer_id", user.id)
-          .neq("status", "cancelled").order("created_at", { ascending: false }) : { data: [] }
+          .neq("status", "cancelled").order("created_at", { ascending: false }) : { data: [] },
+        trialLink && user?.app_metadata?.role==="admin" ?
+          client.from("miani_private_trial").select("expires_at").eq("buyer_id",user.id) : {data:[]}
       ]);
       if (version !== refreshVersion) return;
       if (catalog.error || orders.error) throw catalog.error || orders.error;
@@ -212,6 +215,10 @@
         const title = card.querySelector("h2").textContent;
         const state = card.querySelector("[data-state]");
         const actions = card.querySelector("[data-actions]");
+        const trialCard=trialLink && slug==="os-dias-de-outubro";
+        const trialAllowed=trialCard && user?.app_metadata?.role==="admin" && trial.data?.length===1;
+        const price=card.querySelector("strong");
+        if(trialCard && price) price.textContent=trialAllowed?"Teste privado · R$ 1,00":"Digital · R$ 25,89";
         const book = catalog.data.find(item => item.slug === slug);
         const order = orders.data.find(item => item.book_slug === slug && item.status !== "rejected");
         actions.replaceChildren();
@@ -229,7 +236,22 @@
           actions.append(button("Atualizar situação", refresh));
         } else if (order?.status === "awaiting_payment") {
           state.textContent = "Pix iniciado · "+formatPrice.format(order.amount_cents/100);
-          checkout({slug,price_cents:order.amount_cents},state,actions,true);
+          checkout({slug,price_cents:order.amount_cents,trial:trialAllowed && order.amount_cents===100},state,actions,true);
+        } else if (trialCard) {
+          if(trialAllowed){
+            state.textContent="Pagamento real único. Após a aprovação, o Livro I será liberado nesta conta. Oferta válida até "+new Date(Date.parse(trial.data[0].expires_at)-1).toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo"})+".";
+            checkout({slug,price_cents:100,trial:true},state,actions);
+          } else if(!user){
+            state.textContent="Entre com a conta autorizada para consultar a oferta privada.";
+            const login=document.createElement("a");
+            login.href="../index.html#forum-auth-area";
+            login.target="_blank";
+            login.rel="noopener";
+            login.textContent="Entrar no Arquivo Sombrio ↗";
+            actions.append(login,button("Já entrei",refresh));
+          } else {
+            state.textContent="Oferta privada indisponível para esta conta ou fora do prazo.";
+          }
         } else if (book) {
           state.textContent = formatPrice.format(book.price_cents / 100) + " via Pix";
           if (user) {
