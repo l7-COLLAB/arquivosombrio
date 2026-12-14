@@ -8,8 +8,28 @@
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="./miani-public.css?v=20261214">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0" defer></script>
-  <script src="./leitura-online.js?v=1" defer></script>
+  <script src="./leitura-online.js?v=20261214b" defer></script>
   <title>Leitura online | MIANI Editora</title>
+<style>
+body:has(#digital-reader[open]){overflow:hidden}
+#digital-reader[open]{--bg:#252120;--ink:#f6eddd;position:fixed;inset:0;margin:auto;width:100%;height:100dvh;max-width:100%;max-height:100%;padding:0;border:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;color:var(--ink);background:var(--bg);font:16px/1.5 system-ui}
+#digital-reader[data-theme=paper]{--bg:#f6ecd6;--ink:#352518}
+#digital-reader[data-theme=night]{--bg:#101013;--ink:#dddce4}
+#digital-reader :is(header,footer){display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;padding:.55rem;background:transparent;color:inherit;margin:0;position:relative;border:0}
+#digital-reader footer{padding-bottom:max(.7rem,env(safe-area-inset-bottom))}
+#digital-reader :is(input,button,select,summary,a){font:inherit;color:inherit;background:var(--bg);border:1px solid #908479;border-radius:.45rem;padding:.45rem;cursor:pointer;accent-color:#bb4943}
+#digital-reader button:disabled{opacity:.4}
+#digital-reader details[open]{position:absolute;top:.4rem;right:.5rem;background:var(--bg);padding:1rem;z-index:2;box-shadow:0 8px 30px #0006;max-height:80dvh;overflow:auto}
+#digital-reader details>*{display:block;margin:.5rem auto}
+#digital-reader.focus :is(strong,details){display:none}
+#sheet{overflow:auto;overscroll-behavior:contain;padding:3vh 6vw}
+#prose{max-width:62ch;margin:auto;overflow-wrap:anywhere}
+#prose p{margin:0 0 .85em;font:inherit;color:inherit}
+#prose canvas{display:block;max-width:100%;margin:auto}
+#digital-reader progress{position:absolute;top:0;width:100%;height:3px;accent-color:#bd4945}
+#digital-reader #page{width:5em}
+@media(max-width:600px){#digital-reader strong{width:100%;text-align:center}#digital-reader[open]{font-size:14px}}
+</style>
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -22,7 +42,7 @@
   <main id="conteudo">
     <section class="introduction">
       <h1>Leitura online</h1>
-      <p>Série Helena Ward, de Letícia Sandri. As edições digitais são adquiridas por Pix e ficam disponíveis na sua conta do Arquivo Sombrio.</p>
+      <p>Série Helena Ward, de Letícia Sandri. A compra do impresso na UICLAP é separada. Para ler online, entre na sua conta e pague por Pix. Após a conferência, volte aqui para abrir o livro. Sua página fica salva neste navegador.</p>
     </section>
     <p id="digital-notice" role="status"></p>
     <section class="digital-books" aria-label="Edições digitais">
@@ -33,6 +53,7 @@
           <h2>Os Dias de Outubro</h2>
           <p data-state>A edição digital ainda está indisponível.</p>
           <a href="./ler-os-dias-de-outubro.html">Ler prévia gratuita</a>
+          <p><a href="https://loja.uiclap.com/titulo/ua220883/" target="_blank" rel="noopener noreferrer">Comprar impresso na UICLAP ↗</a></p>
           <div data-actions></div>
         </div>
       </article>
@@ -43,17 +64,32 @@
           <h2>Fora da Planta</h2>
           <p data-state>A edição digital ainda está indisponível.</p>
           <a href="./ler-fora-da-planta.html">Ler prévia gratuita</a>
+          <p><a href="https://loja.uiclap.com/titulo/ua226879" target="_blank" rel="noopener noreferrer">Comprar impresso na UICLAP ↗</a></p>
           <div data-actions></div>
         </div>
       </article>
     </section>
-    <section id="digital-reader" class="digital-reader" aria-labelledby="digital-reader-title" hidden>
-      <h2 id="digital-reader-title" tabindex="-1"></h2>
-      <div class="book-actions">
-        <a class="buy-link" id="digital-open-tab" target="_blank" rel="noopener noreferrer">Abrir livro no navegador ↗</a>
-        <button type="button" class="preview-link" id="digital-close">Fechar leitura</button>
-      </div>
-    </section>
+    <dialog id="digital-reader" aria-labelledby="digital-reader-title">
+      <header>
+        <strong id="digital-reader-title" tabindex="-1"></strong>
+        <button id="focus-mode">Modo foco</button>
+        <details><summary>Aa · Ajustes</summary>
+          <label>Tema <select id="theme"><option value="archive">Arquivo</option><option value="paper">Papel antigo</option><option value="night">Noturno</option></select></label>
+          <label>Fonte <select id="font"><option>Georgia</option><option>Verdana</option><option>Arial</option></select></label>
+          <label>Tamanho <input type="range" id="size" min=".9" max="2" step=".02"></label>
+          <label>Espaçamento <select id="spacing"><option value="compact">Compacto</option><option value="comfortable">Confortável</option><option value="wide">Amplo</option></select></label>
+          <button id="reset">Restaurar padrão</button>
+          <a id="digital-open-tab" target="_blank" rel="noopener noreferrer">PDF original ↗</a>
+        </details>
+        <button id="digital-close">Fechar</button>
+      </header>
+      <div id="sheet" tabindex="0"><div id="prose"></div></div>
+      <footer><button id="prev" aria-label="Página anterior">←</button>
+        <label>Pág. <input type="number" min="1" id="page"> <span id="total"></span></label>
+        <button id="next" aria-label="Próxima página">→</button>
+        <progress aria-label="Progresso"></progress>
+      </footer>
+    </dialog>
   </main>
 </body>
 </html>
