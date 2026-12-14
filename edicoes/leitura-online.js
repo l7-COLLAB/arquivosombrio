@@ -130,65 +130,66 @@
     show(Number(saved?.n)||1,Number(saved?.offset)||0);
   }
 
-  function paymentForm(order) {
-    const form = document.createElement("form");
-    form.className = "digital-payment";
-
-    const instructions = document.createElement("p");
-    instructions.textContent = "No aplicativo do seu banco, pague " + formatPrice.format(order.amount_cents / 100) + " para " + order.pix_recipient + " usando a chave Pix abaixo. Depois, informe o identificador EndToEnd do comprovante para conferência.";
-    const key = document.createElement("input");
-    key.readOnly = true;
-    key.value = order.pix_key;
-    key.setAttribute("aria-label", "Chave Pix");
-    key.addEventListener("focus", () => key.select());
-
-    const label = document.createElement("label");
-    label.textContent = "Identificador EndToEnd do Pix";
-    const reference = document.createElement("input");
-    reference.autocomplete = "off";
-    reference.spellcheck = false;
-    reference.required = true;
-    reference.maxLength = 32;
-    reference.pattern = "E[0-9]{16}[A-Za-z0-9]{15}";
-    reference.title = "Copie o identificador de 32 caracteres do comprovante, começando pela letra E.";
-    label.append(reference);
-
-    const submit = document.createElement("button");
-    submit.className = "preview-link";
-    submit.textContent = "Enviar pagamento para conferência";
-    const feedback = document.createElement("p");
-    feedback.setAttribute("role", "status");
-    const cancel = button("Cancelar pedido sem pagar", async () => {
-      if (!window.confirm("Cancele apenas se você ainda não fez o Pix. Cancelar pedido?")) return;
-      cancel.disabled = true;
-      try {
-        const { error } = await client.from("miani_pix_orders").update({ status: "cancelled" })
-          .eq("id", order.id).eq("status", "awaiting_payment").select("id").single();
-        if (error) throw error;
-        await refresh();
-      } catch {
-        cancel.disabled = false;
-        feedback.textContent = "Não foi possível cancelar o pedido. Atualize a página.";
-      }
+  function checkout(book,state,actions,resume=false){
+    const owner=activeUser;
+    const start=button(resume?"Consultar Pix":"Gerar Pix",async()=>{
+      start.disabled=true;
+      state.textContent="Consultando o Mercado Pago…";
+      try{
+        const {data,error}=await client.functions.invoke("miani-pix",{body:{
+          slug:book.slug,amount:book.price_cents,action:resume?"check":"create"
+        }});
+        if(owner!==activeUser||!start.isConnected) return;
+        if(error) throw error;
+        if(["approved","cancelled"].includes(data.status)) return refresh();
+        if(data.status==="retry"){
+          state.textContent="Retome o pedido para recuperar o código Pix.";
+          actions.replaceChildren();
+          checkout(book,state,actions);
+          return;
+        }
+        actions.replaceChildren();
+        state.textContent="Aguardando confirmação do Mercado Pago. Se já pagou, não repita o Pix.";
+        if(data.code){
+          const label=document.createElement("p");
+          label.textContent="Pix · "+formatPrice.format(data.amount/100);
+          const input=document.createElement("textarea");
+          input.readOnly=true;
+          input.value=data.code;
+          input.style.width="100%";
+          input.setAttribute("aria-label","Pix Copia e Cola");
+          actions.append(label);
+          if(data.image){
+            const qr=document.createElement("img");
+            qr.src="data:image/png;base64,"+data.image;
+            qr.alt="QR Code do Pix";
+            qr.style.maxWidth="240px";
+            actions.append(qr);
+          }
+          const copy=button("Copiar código Pix",async()=>{
+            try{await navigator.clipboard.writeText(input.value);copy.textContent="Código copiado";}
+            catch{input.focus();input.select();copy.textContent="Copie o código selecionado";}
+          });
+          actions.append(input,copy);
+        }
+        const check=button("Atualizar pagamento",refresh);
+        actions.append(check);
+        let tries=0;
+        const poll=async()=>{
+          if(!check.isConnected||owner!==activeUser||++tries>120) return;
+          if(!document.hidden){
+            const {data:rows}=await client.from("miani_pix_orders").select("status")
+              .eq("buyer_id",owner).eq("book_slug",book.slug).eq("status","approved");
+            if(rows?.length&&check.isConnected) return refresh();
+          }
+          setTimeout(poll,6000);
+        };
+        setTimeout(poll,6000);
+      }catch{
+        if(start.isConnected) state.textContent="Não foi possível consultar o Pix. Confira seu pedido antes de tentar novamente. Se pagou, não repita o pagamento.";
+      }finally{ start.disabled=false; }
     });
-    form.append(instructions, key, label, submit, cancel, feedback);
-
-    form.addEventListener("submit", async event => {
-      event.preventDefault();
-      submit.disabled = true;
-      try {
-        const { error } = await client.from("miani_pix_orders")
-          .update({ pix_reference: reference.value.trim(), status: "pending" })
-          .eq("id", order.id).eq("status", "awaiting_payment").select("id").single();
-        if (error) throw error;
-      } catch {
-        submit.disabled = false;
-        feedback.textContent = "O pagamento não pôde ser registrado. Confira o identificador e atualize a página antes de tentar novamente. Se você já pagou, não repita o Pix.";
-        return;
-      }
-      await refresh();
-    });
-    return form;
+    actions.append(start);
   }
 
   async function refresh() {
@@ -199,8 +200,8 @@
       if (version !== refreshVersion) return;
       activeUser=user?.id;
       const [catalog, orders] = await Promise.all([
-        client.from("miani_digital_books").select("slug,price_cents,pix_key,pix_recipient").eq("on_sale", true),
-        user ? client.from("miani_pix_orders").select("id,book_slug,status,amount_cents,pix_key,pix_recipient").eq("buyer_id", user.id)
+        client.from("miani_digital_books").select("slug,price_cents").eq("on_sale", true),
+        user ? client.from("miani_pix_orders").select("id,book_slug,status,amount_cents").eq("buyer_id", user.id)
           .neq("status", "cancelled").order("created_at", { ascending: false }) : { data: [] }
       ]);
       if (version !== refreshVersion) return;
@@ -213,7 +214,6 @@
         const actions = card.querySelector("[data-actions]");
         const book = catalog.data.find(item => item.slug === slug);
         const order = orders.data.find(item => item.book_slug === slug && item.status !== "rejected");
-        const rejected = orders.data.some(item => item.book_slug === slug && item.status === "rejected");
         actions.replaceChildren();
         const bundle=orders.data.find(o=>o.book_slug===combo && o.status==="approved");
         const individual=orders.data.some(o=>o.book_slug!==combo && o.status==="approved");
@@ -228,33 +228,12 @@
           state.textContent = "Pagamento informado. Aguardando conferência do Pix.";
           actions.append(button("Atualizar situação", refresh));
         } else if (order?.status === "awaiting_payment") {
-          state.textContent = "Pedido aguardando pagamento.";
-          actions.append(paymentForm(order));
+          state.textContent = "Pix iniciado · "+formatPrice.format(order.amount_cents/100);
+          checkout({slug,price_cents:order.amount_cents},state,actions,true);
         } else if (book) {
-          state.textContent = rejected
-            ? "O último Pix informado foi recusado. Se você já pagou, confira o identificador antes de enviar outro pedido."
-            : formatPrice.format(book.price_cents / 100) + " via Pix";
+          state.textContent = formatPrice.format(book.price_cents / 100) + " via Pix";
           if (user) {
-            actions.append(button("Pagar com Pix", async event => {
-              const control = event.currentTarget;
-              control.disabled = true;
-              try {
-                const { error } = await client.from("miani_pix_orders").insert({
-                  buyer_id: user.id,
-                  book_slug: book.slug,
-                  amount_cents: book.price_cents,
-                  pix_key: book.pix_key,
-                  pix_recipient: book.pix_recipient
-                });
-                if (error) throw error;
-                await refresh();
-              } catch {
-                await refresh();
-                notice.textContent = "Confira o valor e a situação do pedido antes de prosseguir.";
-              } finally {
-                control.disabled = false;
-              }
-            }));
+            checkout(book,state,actions);
           } else {
             const signIn = document.createElement("a");
             signIn.href = "../index.html#forum-auth-area";
