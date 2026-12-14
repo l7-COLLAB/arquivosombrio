@@ -29,8 +29,9 @@ test("MIANI possui vitrine pública e protege os manuscritos", () => {
   assert.ok(page.includes('content="index,follow'));
   assert.ok(!page.includes("editorial_chapters"));
   assert.ok(!page.includes("supabase-js"));
-  assert.ok(css.includes("miani-identidade.webp"));
-  assert.ok(css.includes("miani-moldura.webp"));
+  assert.ok(css.includes(".book-cover-image"));
+  assert.ok(page.includes("./assets/fora-da-planta-capa-original.jpg"));
+  assert.ok(page.includes("./leitura-online.html"));
   assert.ok(studio.includes("noindex,nofollow"));
   assert.ok(!studio.includes('href="../../edicoes/"'));
   assert.ok(read("sitemap.xml").includes("https://arquivosombrio.net.br/edicoes/"));
