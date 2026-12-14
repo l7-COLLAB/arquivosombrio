@@ -350,3 +350,55 @@ main,
 .digital-book [data-actions] > a + button {
   margin-left: 8px;
 }
+
+
+/* MIANI — identidade cinematográfica exclusiva da editora */
+:root {
+  --background:#050608;
+  --paper:#f5f5f5;
+  --muted:#c9cdd2;
+  --line:#38434b;
+  --red:#c00012;
+  --red-hover:#e00016;
+  --focus:#ffda00;
+  --miani-blue:#006ca6;
+}
+body {
+  background-color:var(--background);
+  background-image:radial-gradient(ellipse at 0% 12%, #a50012a6 0%, transparent 42%),radial-gradient(ellipse at 100% 26%, #006ca680 0%, transparent 44%),radial-gradient(ellipse at 0% 68%, #78000e66 0%, transparent 45%);
+  background-size:100% 1100px;
+  background-repeat:repeat-y;
+}
+.masthead {background:#050608b8;border-bottom:1px solid #ffda0060}
+.topline a {font-family:Georgia,serif;font-size:1rem;text-decoration-color:var(--focus)}
+.introduction {position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(40px,6vw,80px) clamp(32px,5vw,56px);border-bottom:1px solid var(--focus)}
+.introduction::before {content:"";position:absolute;z-index:-1;inset:0 0 0 52%;pointer-events:none;background:linear-gradient(90deg,#050608 0%,transparent 65%),repeating-linear-gradient(34deg,transparent 0 35px,#408eb326 36px 37px,transparent 38px 67px),repeating-linear-gradient(113deg,transparent 0 50px,#408eb326 51px 52px,transparent 53px 91px);opacity:.65;mask-image:linear-gradient(90deg,transparent,#000)}
+.introduction::after {content:"";position:absolute;bottom:0;right:0;width:clamp(45px,12vw,130px);height:8px;background:repeating-linear-gradient(125deg,var(--focus) 0 9px,transparent 9px 17px);pointer-events:none}
+.miani-brand img {width:clamp(70px,9vw,116px)}
+.introduction h1 {font-size:clamp(2.15rem,5.7vw,4.5rem)}
+.introduction p {font-family:Georgia,serif;font-size:clamp(1rem,1.5vw,1.25rem);color:var(--paper);max-width:65ch}
+.series-nav {margin-top:30px;gap:12px 26px}
+.series-nav a {border-bottom:2px solid #ffffff40;padding-inline:4px;min-height:50px}
+.series-nav a:first-child,.series-nav a:hover,.series-nav a:focus-visible {border-bottom-color:var(--focus)}
+.series-nav span,.eyebrow {color:var(--focus)}
+.featured-book {grid-template-columns:minmax(220px,380px) minmax(0,1fr);align-items:start}
+.book-cover-wrap {width:min(100%,380px)}
+.book-cover-image {border-color:#a40016;box-shadow:0 0 32px #b9001738,0 16px 40px #0009}
+.book-detail {padding-top:clamp(0px,2vw,30px)}
+.book-detail h2 {font-size:clamp(2.25rem,5vw,4rem)}
+.book-description {color:var(--paper)}
+.book-description:first-of-type {border-left:2px solid var(--focus);padding-left:14px}
+.featured-book + .featured-book {border-top:1px solid #ffda0055}
+.buy-link {background:#b60013;border-color:#e00016}
+.preview-link {border-color:#ffda0099;background:#0506089c}
+.preview-link:hover {background:#ffda00;color:#050608}
+.digital-book {background:linear-gradient(125deg,#14070b,#071720);border-color:#ffda0055}
+.site-footer {border-color:#ffda0055}
+@media(max-width:710px){
+  .featured-book {grid-template-columns:1fr;gap:24px}
+  .book-cover-wrap {width:min(75%,300px)}
+  .introduction::before {inset:0 0 0 30%;opacity:.25}
+  .series-nav {display:grid;gap:4px}
+  .book-detail {padding-top:0}
+}
+@media(forced-colors:active){.introduction::before,.introduction::after{display:none}}
