@@ -46,13 +46,6 @@
       type: "number", min: "0.01", max: "10000", step: "0.01",
       value: book.price_cents == null ? "" : (book.price_cents / 100).toFixed(2)
     });
-    const recipient = field(form, "Nome exibido do recebedor", {
-      maxLength: 100, value: book.pix_recipient || ""
-    });
-    const key = field(form, "Chave Pix aleatória (EVP)", {
-      maxLength: 36, value: book.pix_key || "",
-      pattern: "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
-    });
     const sale = field(form, "Venda disponível", { type: "checkbox", checked: book.on_sale });
     const save = control("Salvar configuração", "submit");
     const feedback = document.createElement("p");
@@ -61,16 +54,15 @@
     form.addEventListener("submit", async event => {
       event.preventDefault();
       const amount = price.value === "" ? null : Math.round(price.valueAsNumber * 100);
-      if (sale.checked && (!amount || !key.value || recipient.value.trim().length < 3)) {
-        feedback.textContent = "Informe o preço, a chave Pix e o nome do recebedor antes de ativar.";
+      if (sale.checked && !amount) {
+        feedback.textContent = "Informe o preço antes de ativar.";
         return;
       }
-      if (sale.checked && !book.on_sale && !window.confirm("Disponibilizar esta edição pelo valor e pela chave Pix informados?")) return;
+      if (sale.checked && !book.on_sale && !window.confirm("Disponibilizar esta edição via Mercado Pago pelo valor informado?")) return;
       save.disabled = true;
       try {
         const { data, error } = await client.from("miani_digital_books").update({
-          price_cents: amount, pix_key: key.value || null,
-          pix_recipient: recipient.value.trim() || null, on_sale: sale.checked
+          price_cents: amount, on_sale: sale.checked
         }).eq("slug", book.slug).select("on_sale").single();
         if (error) throw error;
         book.on_sale = data.on_sale;
@@ -93,41 +85,20 @@
     refresh.disabled = true;
     try {
       const { data, error } = await client.from("miani_pix_orders")
-        .select("id,book_slug,amount_cents,pix_reference,created_at")
-        .eq("status", "pending").order("created_at").limit(100);
+        .select("id,book_slug,amount_cents,status,mp_order_id,created_at")
+        .order("created_at",{ascending:false}).limit(100);
       if (error) throw error;
       const items = data.map(order => {
         const row = document.createElement("li");
         const summary = document.createElement("p");
         summary.textContent = (titles.get(order.book_slug) || order.book_slug) + " · "
-          + money.format(order.amount_cents / 100) + " · Pix " + order.pix_reference;
+          + money.format(order.amount_cents / 100) + " · " + ({approved:"Aprovado",awaiting_payment:"Aguardando Pix",cancelled:"Encerrado"}[order.status]||order.status) + " · " + (order.mp_order_id||order.id);
         row.append(summary);
-        const approve = control("Confirmar recebimento e liberar");
-        const reject = control("Recusar pedido");
-        for (const [button, status] of [[approve, "approved"], [reject, "rejected"]]) {
-          button.addEventListener("click", async () => {
-            if (!window.confirm(status === "approved"
-              ? "O identificador e o valor conferem com o Pix recebido no extrato?"
-              : "Recusar este pedido sem liberar a leitura?")) return;
-            approve.disabled = reject.disabled = true;
-            try {
-              const { error: updateError } = await client.from("miani_pix_orders").update({ status })
-                .eq("id", order.id).eq("status", "pending").select("id").single();
-              if (updateError) throw updateError;
-              notice.textContent = status === "approved" ? "Pagamento confirmado e livro liberado." : "Pedido recusado.";
-              await loadOrders();
-            } catch {
-              notice.textContent = "Não foi possível revisar este pedido. Atualize a lista e confira sua situação.";
-              approve.disabled = reject.disabled = false;
-            }
-          });
-          row.append(button);
-        }
         return row;
       });
       if (items.length === 0) {
         const empty = document.createElement("li");
-        empty.textContent = "Nenhum Pix aguardando conferência.";
+        empty.textContent = "Nenhum pedido registrado.";
         items.push(empty);
       }
       orderList.replaceChildren(...items);

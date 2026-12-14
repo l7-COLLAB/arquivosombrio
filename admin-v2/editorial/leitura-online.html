@@ -7,7 +7,7 @@
   <link rel="icon" href="../../favicon.ico">
   <link rel="stylesheet" href="../../edicoes/miani-public.css?v=20261214">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0" defer></script>
-  <script src="./leitura-online.js?v=sections-1412" defer></script>
+  <script src="./leitura-online.js?v=mp-orders-1" defer></script>
   <title>Edições digitais | Painel MIANI</title>
 </head>
 <body>
@@ -21,7 +21,7 @@
   <main id="conteudo" class="digital-admin">
     <header class="introduction">
       <h1>Edições digitais</h1>
-      <p>Gerencie os livros e o combo digital. A aprovação de pagamentos neste painel é manual.</p>
+      <p>Gerencie os livros e o combo digital. O Mercado Pago confirma o Pix automaticamente. Ative as ofertas somente após validar a integração.</p>
     </header>
     <p id="admin-notice" role="status">Validando acesso administrativo…</p>
     <div id="digital-workspace" hidden>
@@ -30,7 +30,7 @@
         <div id="digital-offers"></div>
       </section>
       <section aria-labelledby="orders-heading">
-        <h2 id="orders-heading">Pix a conferir</h2>
+        <h2 id="orders-heading">Últimos pedidos Pix</h2>
         <p>Compare o identificador EndToEnd, o valor e o crédito recebido no extrato bancário antes de liberar o livro.</p>
         <button id="digital-refresh" class="preview-link" type="button">Atualizar pedidos</button>
         <ul id="digital-orders"></ul>
