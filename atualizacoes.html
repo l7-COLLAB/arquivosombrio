@@ -17,51 +17,91 @@
 <meta property="og:image" content="https://arquivosombrio.net.br/imagem-compartilhamento.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://arquivosombrio.net.br/imagem-compartilhamento.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Oswald:wght@500;600;700&family=Cinzel:wght@400;500;600;700&family=DM+Mono:wght@300;400;500&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css?v=back-link-20260929">
+<link rel="stylesheet" href="css/editorial-collections.css?v=20260927-1">
+<link rel="stylesheet" href="css/editorias-identidade-20261018.css?v=2-compacto">
+<link rel="stylesheet" href="css/acessibilidade-publica-20261018.css?v=1">
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:#0b0d10;color:#e8decd;font:16px/1.75 Georgia,"Times New Roman",serif}
-a{color:#dbba83;text-underline-offset:4px}a:hover{color:#f2deb6}a:focus-visible{outline:2px solid #f1d19c;outline-offset:4px}
-.skip{position:absolute;left:-9999px}.skip:focus{position:static;display:inline-block;padding:12px}
-.wrap{max-width:960px;margin:auto;padding:0 22px}
-header{background:#131519;border-bottom:1px solid #5a4b35}
-.head{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;padding:19px 0}
-.brand{font:700 18px Georgia,serif;letter-spacing:.09em;color:#e4cfac;text-decoration:none}
-nav{display:flex;flex-wrap:wrap;gap:12px 22px;font:12px/1.5 Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}
-main{padding-top:50px;padding-bottom:70px}
-.kicker{font:12px/1.5 Arial,sans-serif;letter-spacing:.19em;color:#b79966;text-transform:uppercase}
-h1{font-size:clamp(2rem,5.5vw,3.4rem);line-height:1.2;color:#f0dfc2;margin:12px 0 18px}
-.lead{color:#d3c4b1;font-size:1.07rem;max-width:75ch}
-.actions{display:flex;flex-wrap:wrap;gap:12px 24px;margin:27px 0 28px;font:600 13px Arial,sans-serif}
-.info{border-left:2px solid #b19465;background:#171a1e;padding:13px 18px;color:#cfc1a8;font-size:.92rem;margin:22px 0 35px}
-.entries{display:grid;gap:15px}
-.entry{background:#171a1e;border:1px solid #473d31;padding:24px 26px;scroll-margin-top:25px}
-.entry:target{border-color:#d7b982;box-shadow:0 0 0 1px #d7b982}
-.meta{display:flex;gap:9px 18px;align-items:center;flex-wrap:wrap;font:11px/1.6 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#d2b988}
-.meta time{color:#bfb4a6}
-.entry h2{font:700 clamp(1.2rem,2.7vw,1.55rem)/1.32 Georgia,serif;margin:11px 0 7px;color:#f0dfc2}
-.entry .context{font-size:.88rem;color:#bda98a;margin:0 0 9px}
-.entry .summary{color:#e0d2bf;margin:0 0 11px;overflow-wrap:anywhere}
-.entry .read{font:600 12px/1.6 Arial,sans-serif;letter-spacing:.06em}
-.empty{padding:30px;background:#171a1e;color:#d2c1a9}
-footer{border-top:1px solid #473d31;background:#111316;color:#b8a78d;padding:25px 0;font:12px/1.6 Arial,sans-serif}
-footer .wrap{display:flex;gap:15px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-@media(max-width:620px){main{padding-top:30px}.head{align-items:flex-start}.entry{padding:18px 17px}}
+.updates-page .garimpo-intro{min-height:65vh;padding-bottom:clamp(2rem,5vw,4rem)}
+.updates-page .garimpo-edition-title h1{font-size:clamp(1.9rem,4.6vw,3.5rem)}
+.updates-page .updates-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:1.5rem 0}
+.updates-page .updates-tools a,.updates-page .updates-tools button{font:500 .72rem/1.4 var(--as-fonte-registro);color:var(--paper);background:var(--bg-soft);border:1px solid var(--border);padding:10px 13px;text-decoration:none;cursor:pointer;border-radius:var(--as-raio-card)}
+.updates-page .updates-tools button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold-light)}
+.updates-page .updates-tools a:hover,.updates-page .updates-tools button:hover{border-color:var(--gold)}
+.updates-page .info{color:var(--muted);font: .85rem/1.7 var(--as-fonte-leitura);margin:0 0 1.5rem}
+.updates-page .info summary{cursor:pointer;color:var(--gold-light)}
+.updates-page .info p{margin:.6rem 0}
+.updates-page .entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.updates-page .entry{min-width:0;display:flex;flex-direction:column;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--as-raio-card);padding:clamp(16px,2.3vw,26px);scroll-margin-top:110px;overflow-wrap:anywhere}
+.updates-page .entry[hidden]{display:none!important}
+.updates-page .entry:target,.updates-page .entry:focus-within{border-color:var(--gold)}
+.updates-page .entry .meta{display:flex;flex-wrap:wrap;gap:6px 12px;color:var(--gold-light);font:500 .65rem/1.5 var(--as-fonte-registro);text-transform:uppercase;letter-spacing:.04em}
+.updates-page .entry .meta time{color:var(--muted)}
+.updates-page .entry h2{color:var(--paper);font:700 clamp(1.05rem,2vw,1.35rem)/1.45 var(--as-fonte-dossie);margin:12px 0}
+.updates-page .entry .summary,.updates-page .entry .context{font:.86rem/1.75 var(--as-fonte-leitura);color:var(--paper-soft);margin:0 0 10px}
+.updates-page .entry .context{color:var(--muted);font-size:.77rem}
+.updates-page .entry .read{margin-top:auto;padding-top:10px;color:var(--gold-light);font:500 .72rem/1.5 var(--as-fonte-registro);text-decoration:underline;text-underline-offset:4px}
+.updates-page .entry-cover{width:100%;height:clamp(130px,18vw,200px);object-fit:cover;border-radius:var(--as-raio-card);margin-bottom:14px}
+.updates-page .empty,.updates-page .filter-status{color:var(--muted);font:.8rem/1.6 var(--as-fonte-leitura);margin:0 0 12px}
+.updates-page :is(a,button,summary):focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
+@media(max-width:760px){.updates-page .entries{grid-template-columns:1fr}}
 </style>
 </head>
-<body>
-<a class="skip" href="#conteudo">Ir para o conteúdo</a>
-<header><div class="wrap head"><a class="brand" href="/">ARQUIVO SOMBRIO</a><nav aria-label="Navegação do acervo"><a href="/">Início</a><a href="/pesquisa.html">Pesquisar</a><a href="/dossies.html">Dossiês</a><a href="/garimpo.html">Garimpo</a><a href="/pericia.html">Perícia</a></nav></div></header>
-<main class="wrap" id="conteudo">
-<p class="kicker">ACERVO / HISTÓRICO DOCUMENTAL</p>
-<h1>Atualizações do arquivo</h1>
-<p class="lead">Novas publicações, informações acrescentadas a casos em acompanhamento e correções editoriais. Cada registro identifica o que mudou, sem apresentar hipóteses como fatos estabelecidos.</p>
-<div class="actions"><a href="/rss.xml" type="application/rss+xml">Assinar o feed RSS</a><a href="/pesquisa.html">Pesquisar no acervo</a></div>
-<p class="info">“Nova publicação” indica a entrada de um arquivo no acervo. “Atualização” e “Correção editorial” são registros documentais acrescentados a um arquivo já existente. Datas dos acontecimentos não devem ser confundidas com datas de publicação. O feed é atualizado durante o processo automático de publicação do site, normalmente a cada seis horas.</p>
+<body class="garimpo-page updates-page">
+<a class="as-skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+<header class="main-header">
+        <div class="container header-content">
+            <a href="index.html" class="logo" aria-label="Arquivo Sombrio — início">
+                <span class="logo-simbolo"><i class="fa-solid fa-folder-open"></i></span>
+                <span class="logo-texto">ARQUIVO <strong>SOMBRIO</strong></span>
+            </a>
+            <nav class="nav-menu" aria-label="Navegação principal">
+<a href="pesquisa.html" class="as-search-nav-link" aria-label="Pesquisar em todo o acervo">Pesquisar</a>
+                <a href="index.html">Início</a>
+                <a href="dossies.html">Dossiês</a>
+                <a href="garimpo.html">Garimpo</a>
+                <a href="index.html#livros">Biblioteca</a>
+                <a href="index.html#forum">Fórum</a>
+                <a href="meu-arquivo.html">Meu Arquivo</a>
+            </nav>
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar-menu"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </header>
+<aside class="sidebar-menu" id="sidebar-menu" aria-label="Menu mobile">
+        <button type="button" class="close-sidebar" id="close-sidebar" aria-label="Fechar menu">&times;</button>
+        <div class="sidebar-marca"><span>ARQUIVO</span><strong>SOMBRIO</strong><small>DOCUMENTAÇÃO &amp; INVESTIGAÇÃO</small></div>
+        <nav class="sidebar-links">
+<a href="pesquisa.html" aria-label="Pesquisar em todo o acervo">Pesquisar no Acervo</a>
+            <a href="index.html"><i class="fa-solid fa-house"></i> Início</a>
+            <a href="dossies.html"><i class="fa-regular fa-folder-open"></i> Dossiês</a>
+            <a href="garimpo.html"><i class="fa-regular fa-newspaper"></i> Garimpo Sombrio</a>
+            <a href="index.html#livros"><i class="fa-solid fa-book-open"></i> Biblioteca</a>
+            <a href="index.html#forum"><i class="fa-regular fa-comments"></i> Fórum</a>
+            <a href="meu-arquivo.html"><i class="fa-solid fa-user-secret"></i> Meu Arquivo</a>
+        <a href="atualizacoes.html" aria-current="page"><i class="fa-solid fa-clock-rotate-left"></i> Atualizações do acervo</a></nav>
+    </aside>
+<main id="conteudo-principal" tabindex="-1" class="garimpo-main"><section class="garimpo-intro"><div class="container">
+<a class="archive-back" href="index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar ao início</a>
+<header class="garimpo-edition-header" aria-label="Identidade editorial das atualizações"><div class="garimpo-edition-rule"><span class="garimpo-edition-monogram" aria-hidden="true">AS / A</span><span>HISTÓRICO DOCUMENTAL</span><span>ACERVO CONTÍNUO</span></div><div class="garimpo-edition-title"><div><p class="section-eyebrow">PUBLICAÇÕES · REVISÕES · ACOMPANHAMENTO</p><h1>Atualizações <span>do acervo</span></h1><p class="garimpo-description">Novas publicações, informações acrescentadas a casos em acompanhamento e correções editoriais. Cada registro identifica o que mudou, sem apresentar hipóteses como fatos estabelecidos.</p></div></div><div class="garimpo-edition-bottom"><span>REGISTROS RECENTES</span><span>TRANSPARÊNCIA EDITORIAL</span></div></header>
+<div class="updates-tools"><a href="/rss.xml" type="application/rss+xml"><i class="fa-solid fa-rss" aria-hidden="true"></i> Feed RSS</a><a href="/pesquisa.html"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Pesquisar no acervo</a></div>
+<details class="info"><summary>Como interpretar os registros</summary><p>“Nova publicação” indica a entrada de um arquivo no acervo. “Atualização” e “Correção editorial” são registros documentais acrescentados a um arquivo já existente. Datas dos acontecimentos não devem ser confundidas com datas de publicação. O feed é atualizado durante o processo automático de publicação do site, normalmente a cada seis horas.</p></details>
+<div class="updates-tools" id="updates-filters" role="group" aria-label="Filtrar registros" hidden><button type="button" data-filter="all" aria-pressed="true">Todos</button><button type="button" data-filter="publicacao" aria-pressed="false">Novas publicações</button><button type="button" data-filter="atualizacao" aria-pressed="false">Atualizações de casos</button><button type="button" data-filter="correcao" aria-pressed="false">Correções editoriais</button></div><p class="filter-status" id="updates-status" role="status"></p>
 <!-- ARQUIVO_PUBLIC_UPDATES_START -->
 <section class="entries" aria-label="Publicações e atualizações recentes">
 <p class="empty">O histórico público é preparado automaticamente durante a publicação do site.</p>
 </section>
 <!-- ARQUIVO_PUBLIC_UPDATES_END -->
-</main>
-<footer><div class="wrap"><span>ARQUIVO SOMBRIO · REGISTRO DOCUMENTAL</span><a href="/fontes-direitos.html">Fontes e direitos</a></div></footer>
+</div></section></main>
+<footer class="main-footer compact-footer">
+        <div class="container footer-bottom"><p>&copy; 2026 Arquivo Sombrio.</p><p>Conteúdo documental e editorial.</p><a href="/fontes-direitos.html">Fontes e direitos</a></div>
+    </footer>
+<script src="js/script.js?v=public-listings-20261031" defer></script>
+<script src="/js/public-visual-settings.js?v=category-template-3" defer></script>
+<script>
+(function(){const group=document.getElementById('updates-filters'),status=document.getElementById('updates-status'),cards=Array.from(document.querySelectorAll('.entries .entry'));if(!cards.length)return;group.hidden=false;group.addEventListener('click',function(event){const button=event.target.closest('button[data-filter]');if(!button)return;const filter=button.dataset.filter;let count=0;cards.forEach(card=>{const kind=card.id.startsWith('publicacao-')?'publicacao':'atualizacao';const correction=card.querySelector('.meta span')?.textContent.trim()==='Correção editorial';const show=filter==='all'||(filter==='correcao'?correction:filter===kind&&!correction);card.hidden=!show;if(show)count++;});group.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));status.textContent=count?count+' registros exibidos.':'Nenhum registro nesta seleção.';});})();
+</script>
 </body></html>
