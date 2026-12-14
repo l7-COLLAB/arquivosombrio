@@ -6,11 +6,12 @@ const cors = {"Access-Control-Allow-Origin":"https://arquivosombrio.net.br","Acc
 const reply=(data,status=200)=>Response.json(data,{status,headers:cors});
 const validId=id=>/^ORD[A-Z0-9]{10,60}$/i.test(id||"");
 const enc=new TextEncoder();
+const simulatorId="123456"; // Reserved numeric ID, never a real ORD resource.
 async function signed(req,id){
  const h=req.headers, rid=h.get("x-request-id");
  const parts=Object.fromEntries((h.get("x-signature")||"").split(",").map(x=>x.trim().split("=")));
  const {ts,v1}=parts;
- if(!rid||!validId(id)||!/^\d{10,13}$/.test(ts)||!/^[a-f0-9]{64}$/i.test(v1)) return false;
+ if(!rid||(id!==simulatorId&&!validId(id))||!/^\d{10,13}$/.test(ts)||!/^[a-f0-9]{64}$/i.test(v1)) return false;
  const k=await crypto.subtle.importKey("raw",enc.encode(secret),{name:"HMAC",hash:"SHA-256"},false,["verify"]);
  return crypto.subtle.verify("HMAC",k,Uint8Array.from(v1.match(/../g),s=>parseInt(s,16)),enc.encode("id:"+id.toLowerCase()+";request-id:"+rid+";ts:"+ts+";"));
 }
@@ -63,6 +64,7 @@ Deno.serve(async req=>{
    if(hook){
      const id=url.searchParams.get("data.id");
      if(!await signed(req,id)) return reply({},401);
+     if(id===simulatorId) return reply({simulation:true,signature_verified:true});
      const order=await mp(id.toUpperCase());
      if(order.id!==id.toUpperCase()) return reply({},409);
      if(!/^[0-9a-f-]{36}$/.test(order.external_reference||"")) return reply({ignored:true});
