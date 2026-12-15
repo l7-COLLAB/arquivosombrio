@@ -53,3 +53,20 @@
   .archive-page #casos .dossies-v2-edition {letter-spacing:.04em;font-size:.62rem}
   .archive-page #casos .dossies-v2-section-label span {font-size:.62rem}
 }
+
+/* Destaque editorial: fotografia real e texto, sem carrossel ou animação. */
+.archive-page #casos .dossies-v2-featured .dossies-v2-kicker {margin:0 0 12px;color:var(--v2-red)}
+.archive-page #casos .dossies-v2-feature-card {display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);min-height:380px;background:#12100e;border:1px solid var(--v2-rule)}
+.archive-page #casos .dossies-v2-feature-media {position:relative;min-width:0;min-height:100%;background:#161310;overflow:hidden}
+.archive-page #casos .dossies-v2-feature-media img {position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.archive-page #casos .dossies-v2-feature-copy {min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(20px,3vw,42px);gap:14px}
+.archive-page #casos .dossies-v2-feature-category {color:var(--v2-red);font:500 .75rem/1.5 "DM Mono",monospace;letter-spacing:.09em;margin:0;text-transform:uppercase}
+.archive-page #casos .dossies-v2-feature-title {font:600 clamp(1.65rem,3vw,3.2rem)/1.15 "Oswald",sans-serif;color:var(--v2-paper);margin:0;overflow-wrap:anywhere}
+.archive-page #casos .dossies-v2-feature-meta {font:400 .75rem/1.6 "DM Mono",monospace;color:var(--v2-muted);margin:0;overflow-wrap:anywhere}
+.archive-page #casos .dossies-v2-feature-summary {font:400 .92rem/1.75 "Libre Baskerville",Georgia,serif;color:var(--v2-muted);margin:0;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
+.archive-page #casos .dossies-v2-feature-link {display:inline-flex;align-items:center;min-height:44px;padding:8px 0;border-bottom:1px solid var(--v2-red);color:var(--v2-paper);font:500 .8rem/1.5 "DM Mono",monospace;text-decoration:none}
+.archive-page #casos .dossies-v2-feature-link:focus-visible {outline:2px solid var(--v2-paper);outline-offset:4px}
+@media(max-width:760px){
+  .archive-page #casos .dossies-v2-feature-card {grid-template-columns:minmax(0,1fr);min-height:0}
+  .archive-page #casos .dossies-v2-feature-media {min-height:0;aspect-ratio:16/10}
+}
