@@ -205,7 +205,7 @@
     "sb_publishable_bpAZ5EhYLIuVoE4Q97s_-A_XQwwRxUj"
   );
 
-  client.from("miani_supplier").select("*").maybeSingle().then(({data:d})=>{if(d)el("seller-info").prepend([d.seller,d.registration,d.address].join(" · ")+" · ")});
+  client.from("miani_supplier").select("*").maybeSingle().then(({data:d})=>{if(d)el("seller-info").prepend([d.seller,d.registration].join(" · ")+" · ")});
   function button(text, action) {
     const control = document.createElement("button");
     control.type = "button";
