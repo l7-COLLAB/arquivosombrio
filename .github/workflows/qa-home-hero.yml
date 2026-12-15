@@ -1,0 +1,39 @@
+name: Hero — homologação visual
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'css/home-hero-archive.css'
+      - 'js/home-hero-archive.js'
+      - 'tests/home-hero-visual.py'
+      - '.github/workflows/qa-home-hero.yml'
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preparar original
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: git worktree add --detach ../hero-baseline "$BASE_SHA"
+      - name: Instalar Chromium
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Comparar Hero e validar movimento
+        run: python tests/home-hero-visual.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hero-comparativo
+          path: qa-hero-artifacts/
+          if-no-files-found: warn
+          retention-days: 14
