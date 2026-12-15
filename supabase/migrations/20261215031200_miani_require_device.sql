@@ -1,0 +1,1 @@
+revoke execute on function public.miani_read_section(text,integer) from public, anon, authenticated;
