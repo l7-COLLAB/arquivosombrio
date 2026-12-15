@@ -124,7 +124,50 @@
     notice.textContent = "";
     document.querySelector("#digital-workspace").hidden = false;
     document.querySelector("#digital-refresh").addEventListener("click", loadOrders);
-    await loadOrders();
+    const get=id=>document.getElementById(id);
+    const supplier=get("supplier");
+    const {data:published,error:problem}=await client.from("miani_supplier").select("*").maybeSingle();
+    if(published)for(const k of ["seller","registration"])supplier.elements[k].value=published[k];
+    if(problem) supplier.querySelector("p:last-child").textContent="Falha ao carregar os dados.";
+    supplier.onsubmit=async e=>{
+      e.preventDefault();
+      if(!confirm("Publicar estes dados, inclusive CPF ou CNPJ, para qualquer visitante?"))return;
+      const {error}=await client.from("miani_supplier").upsert({singleton:true,...Object.fromEntries(new FormData(supplier))});
+      supplier.querySelector("p:last-child").textContent=error?"Falha ao publicar.":"Dados publicados.";
+    };
+    async function queue(){
+      const out=get("support"),note=get("queue");
+      const {data,error}=await client.from("miani_support").select("*,miani_pix_orders(book_slug,amount_cents,status,mp_order_id)").order("answered_at",{ascending:false,nullsFirst:true}).order("created_at");
+      if(error){note.textContent="Falha ao atualizar a fila.";return}
+      note.textContent=data.filter(t=>!t.answered_at).length+" aguardando resposta · "+new Date().toLocaleString("pt-BR");
+      out.replaceChildren();
+      for(const t of data){
+        const a=document.createElement("article"),o=t.miani_pix_orders;
+        const line=s=>{const p=document.createElement("p");p.textContent=s;a.append(p)};
+        line(t.topic+" · "+new Date(t.created_at).toLocaleString("pt-BR")+" · "+(t.answered_at?"Respondido":"Responder até "+new Date(Date.parse(t.created_at)+432000000).toLocaleString("pt-BR")));
+        line("Protocolo "+t.id+" · Conta "+t.buyer);
+        if(t.order_id)line("Pedido "+t.order_id);
+        if(o)line([o.book_slug,money.format(o.amount_cents/100),o.status,o.mp_order_id].join(" · "));
+        line(t.message);
+        if(t.answered_at)line(new Date(t.answered_at).toLocaleString("pt-BR")+" · "+t.response);
+        else{
+          const reply=document.createElement("textarea"),send=document.createElement("button");
+          reply.maxLength=3000;reply.rows=4;reply.setAttribute("aria-label","Resposta ao leitor");
+          send.textContent="Publicar resposta na conta";
+          send.onclick=async()=>{
+            if(!reply.value.trim()||!confirm("Publicar esta resposta definitiva para o leitor?"))return;
+            send.disabled=true;
+            const r=await client.rpc("miani_respond",{p_ticket:t.id,p_message:reply.value.trim()});
+            if(!r.data||r.error){send.disabled=false;line("Resposta não confirmada. Atualize a fila.");return}
+            send.replaceWith("Resposta publicada.");reply.readOnly=true;
+          };
+          a.append(reply,send);
+        }
+        out.append(a);
+      }
+    }
+    get("reload").onclick=queue;
+    await Promise.all([queue(),loadOrders()]);
   } catch {
     notice.textContent = "Não foi possível carregar as configurações da MIANI.";
   }

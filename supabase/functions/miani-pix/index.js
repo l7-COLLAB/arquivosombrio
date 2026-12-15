@@ -62,7 +62,10 @@ async function confirmPurchase(row){
   text:["MIANI EDITORA | SÉRIE HELENA WARD","","Recebemos seu Pix de R$ "+amount+" pela edição digital de "+title+".",
   "A leitura já está disponível em Meus livros. Entre com a mesma conta usada na compra.","",link,"",
   "Você pode registrar até três navegadores e continuar a leitura de onde parou.",
-  "Pedido "+row.id,"","MIANI Editora · Arquivo Sombrio"].join("\n")})
+  "Pedido "+row.id,"","Atendimento, desistência e reembolso (sete dias para arrependimento):",
+  "https://arquivosombrio.net.br/edicoes/atendimento.html#solicitar",
+  "Termos de aquisição: https://arquivosombrio.net.br/edicoes/atendimento.html#termos",
+  "Sem acesso à conta? Escreva para arquivosombrio3108@gmail.com.","","MIANI Editora · Arquivo Sombrio"].join("\n")})
  });
  if(!result.id) throw Error("Mail not accepted");
  await db("miani_pix_orders?id=eq."+row.id,"PATCH",{confirmation_sent_at:new Date().toISOString()});
@@ -112,7 +115,7 @@ Deno.serve(async req=>{
    // Auth verified the bearer above. Also reject sessions revoked before JWT expiry.
    const claims=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(auth.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))));
    if(!claims.session_id || claims.sub!==user.id || !await db("rpc/miani_checkout_session","POST",{p_user:user.id,p_session:claims.session_id})) return reply({},401);
-   const {slug,amount,action,buyer}=await req.json();
+   const {slug,amount,action,buyer,terms}=await req.json();
    if(buyer && buyer!==user.id) return reply({},403);
    if(!["os-dias-de-outubro","fora-da-planta","combo-helena-ward"].includes(slug)) return reply({},400);
    let row;
@@ -128,6 +131,7 @@ Deno.serve(async req=>{
    if(row.status==="approved") return reply({status:"approved"});
    if(row.mp_order_id) return await reconcile(await mp(row.mp_order_id),row,false);
    if(action!=="create") return reply({status:"retry"});
+   if(terms==="MIANI-1.0") await db("miani_pix_orders?id=eq."+row.id+"&terms_version=is.null","PATCH",{terms_version:terms});
    const value=(row.amount_cents/100).toFixed(2);
    const order=await mp(null,{type:"online",processing_mode:"automatic",external_reference:row.id,total_amount:value,
      description:"MIANI · "+titles[slug]+" · Leitura online",

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atendimento ao leitor e termos de aquisição | MIANI Editora</title>
+<meta name="description" content="Consulte seus pedidos digitais da MIANI, solicite reembolso e acompanhe as respostas pelo protocolo.">
+<link rel="icon" href="../favicon.ico">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#18191d;color:#f6f1e6;font:1rem/1.65 system-ui;overflow-wrap:anywhere}main,nav{width:min(92%,850px);margin:auto}nav,.links{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}nav{justify-content:space-between;padding:1.4rem 0;border-bottom:1px solid #56565b}nav strong{font:bold 1.6rem Georgia;letter-spacing:.1em}a{color:#c0d8ff;text-underline-offset:.24em}h1,h2,h3{font:normal 2rem/1.14 Georgia;margin:.5em 0}h1{font-size:clamp(2.7rem,7vw,5rem)}h3{font-size:1.4rem}small{color:#f7c555;font-weight:700;letter-spacing:.09em}section,header,footer{padding:2rem 0;border-bottom:1px solid #56565b}section{scroll-margin:1rem}article,form{padding:1.25rem;background:#24262c;border-left:3px solid #d44d50;margin:1rem 0}article p{white-space:pre-wrap}label{display:block;font-weight:600}select,textarea,button,.cta{display:block;max-width:100%;padding:.8rem;font:inherit;border:1px solid #9698a3;border-radius:4px}select,textarea{width:100%;margin:.3rem 0 1rem;background:#141518;color:inherit}button,.cta{background:#f7c555;color:#19191c;font-weight:700;cursor:pointer;text-decoration:none}button:disabled{opacity:.6}summary{cursor:pointer;padding:.75rem 0;font-weight:650}details+details{border-top:1px solid #42434b}[hidden]{display:none!important}:focus-visible{outline:3px solid #80b9ff;outline-offset:4px}
+@media print{body,a,small{background:white;color:black}nav a,.links,button,#ajuda,#solicitar{display:none}section,header{padding:.5rem 0}h2,h3{break-after:avoid}h1{font-size:2rem}}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0"></script>
+<script defer src="./atendimento.js?v=1"></script>
+</head>
+<body><nav><a href="./"><strong>MIANI</strong></a><a href="./leitura-online.html#meus-livros">Meus livros ↗</a></nav>
+<main>
+<header><small>EDIÇÕES DIGITAIS · HELENA WARD</small>
+<h1>Atendimento ao leitor</h1>
+<p>Comprou um livro e precisa de ajuda? Use a conta da compra para consultar o pedido e acompanhar a resposta. Se perdeu o acesso, escreva para <a href="mailto:arquivosombrio3108@gmail.com">arquivosombrio3108@gmail.com</a>.</p>
+<div class="links"><a class="cta" href="#solicitar">Abrir ou acompanhar pedido de ajuda</a><a href="#reembolso">Reembolso</a><a href="#termos">Termos de aquisição</a><a href="#privacidade">Dados pessoais</a></div></header>
+<section id="ajuda"><h2>Depois da compra</h2>
+<details><summary>Paguei o Pix. Onde está meu livro?</summary><p>Entre com a mesma conta da compra e abra <a href="./leitura-online.html#meus-livros">Meus livros</a>. A aprovação libera a leitura automaticamente. Confira o histórico e atualize o pagamento se ainda estiver pendente. Se o dinheiro saiu e a leitura continua bloqueada, escolha “Pagamento” abaixo. Não pague de novo.</p></details>
+<details><summary>Troquei de celular ou perdi o acesso</summary><p>Em Meus livros, remova um navegador antigo se atingiu o limite de três. Se não conseguir entrar ou usou outra conta, informe por e-mail o título, a data e a referência do pedido. Vamos verificar a titularidade antes de alterar qualquer acesso.</p></details>
+<details><summary>Comprei o livro impresso</summary><p>O pedido físico, o envio e as devoluções da loja UICLAP são atendidos pelo canal indicado no comprovante da loja. Se precisar localizar o canal, escreva à MIANI. O impresso é vendido separadamente.</p></details></section>
+<section id="solicitar"><small>MINHA CONTA</small><h2>Solicitações e respostas</h2>
+<p>Para desistir da compra, escolha “Arrependimento”. Não precisa justificar. Identifique o pedido pela lista ou descreva a compra na mensagem.</p>
+<p id="login"><a href="../index.html#forum-auth-area">Entre na conta</a> e volte a esta página ou <a href="mailto:arquivosombrio3108@gmail.com?subject=Atendimento%20MIANI">solicite por e-mail</a>, inclusive sem login.</p>
+<form id="ticket" hidden>
+<label for="order">Compra digital</label><select id="order"><option value="">Sem pedido selecionado</option></select>
+<label for="topic">Assunto</label><select id="topic" required><option value="">Escolha um assunto</option><option>Arrependimento</option><option>Reembolso</option><option>Acesso</option><option>Pagamento</option><option>Conta</option><option>Outro</option></select>
+<label for="message">Mensagem (opcional para desistir)</label><textarea id="message" maxlength="2000" rows="4"></textarea>
+<p>Não envie senha, código de acesso, documentos ou dados bancários. Ao enviar, você registra uma solicitação para análise da equipe. Acompanhe a resposta nesta página.</p>
+<button>Enviar solicitação</button></form>
+<p role="status" id="feedback"></p><div id="tickets"></div>
+<p>Confirmamos o recebimento pelo protocolo na tela ou por resposta ao e-mail. A equipe responde em até cinco dias do recebimento. Para complementar, informe o protocolo em nova mensagem.</p></section>
+<section id="reembolso"><small>POLÍTICA DE REEMBOLSO</small><h2>Desistência e devolução do Pix</h2>
+<p>Você pode desistir em até <strong>sete dias corridos</strong> da contratação ou do recebimento do produto ou serviço. Se o acesso for liberado depois da compra, contamos da liberação. Começar a leitura não elimina esse direito.</p>
+<p><a href="#solicitar">Registre a desistência aqui</a> ou escreva para <a href="mailto:arquivosombrio3108@gmail.com?subject=Arrependimento%20MIANI">arquivosombrio3108@gmail.com</a>. Guarde o protocolo ou a mensagem. Consideramos a data do pedido de desistência, mesmo que a resposta venha depois.</p>
+<p>Em caso de arrependimento, a MIANI comunica imediatamente o Mercado Pago e providencia a devolução integral e imediata do valor pago, com atualização monetária quando cabível, sem multas. O Pix retorna à conta de origem. O prazo de atendimento não adia essa providência. Confira o crédito no extrato. Uma resposta ao protocolo, por si só, não comprova a devolução.</p>
+<p>O cancelamento encerra o acesso correspondente. Para o combo, a desistência integral inclui os dois volumes e preserva outras compras independentes. Se o problema afetar apenas um título, descreva a situação para atendimento específico.</p>
+<p>Pix não pago pode expirar sem cobrança. Para pagamento duplicado, valor incorreto, falha de acesso ou descumprimento da oferta, solicite a correção ou a solução prevista em lei, inclusive após os sete dias. Não há necessidade de uma segunda compra.</p></section>
+<section id="termos"><small>MIANI 1.0 · DEZEMBRO DE 2026</small><h2>Termos de aquisição digital</h2>
+<p><strong>MIANI Editora · Arquivo Sombrio</strong><br><span id="supplier"></span><a href="mailto:arquivosombrio3108@gmail.com">arquivosombrio3108@gmail.com</a></p>
+<h3>O que você adquire</h3><p>Uma licença pessoal de leitura online do título escolhido ou dos dois volumes da série Helena Ward no combo. O pagamento é único, sem assinatura, frete ou cobrança recorrente. Não inclui exemplar físico, arquivo PDF ou permissão para redistribuir o texto. As amostras continuam gratuitas.</p>
+<h3>Antes de pagar</h3><p>Confira o título, a conta e o preço total em reais na loja. Para corrigir a escolha, selecione outra oferta ou troque de conta antes de gerar o Pix. Se já gerou o código errado, não o pague. Confira o histórico antes de tentar novamente. O valor contratado consta no pedido.</p>
+<h3>Entrega e uso</h3><p>É necessário ter internet, navegador compatível e conta conectada com e-mail confirmado. O Mercado Pago processa o Pix. Após a confirmação, a edição aparece automaticamente em Meus livros na conta da compra. Não é necessário aguardar e-mail nem inserir código de resgate. O acesso admite até três navegadores registrados, que você pode gerenciar na conta.</p>
+<p>Se houver indisponibilidade, solicite suporte para restabelecer o acesso. A política de reembolso acima integra estes termos. Os <a href="../termos.html">termos gerais do site</a> se aplicam de forma complementar, preservados os direitos do consumidor.</p>
+<button type="button" id="print">Imprimir ou salvar os termos em PDF</button></section>
+<section id="privacidade"><h2>Dados da compra e do atendimento</h2>
+<p>Usamos a identificação da conta, e-mail, título, valor, referência e situação do pagamento para processar o pedido, entregar a leitura e atender solicitações. O Supabase mantém os registros da conta, pedidos, navegadores, progresso e protocolos. Preferências e posição de leitura também podem ficar no navegador. O Mercado Pago processa o pagamento e o Resend envia a confirmação por e-mail.</p>
+<p>O leitor e a equipe administrativa autorizada podem consultar os protocolos. Mantemos os registros enquanto necessários para executar o contrato, cumprir obrigações legais e exercer direitos. Para consultar, corrigir ou pedir a exclusão de dados, use o e-mail acima. Consulte a <a href="../privacidade.html">política de privacidade</a>.</p></section>
+<footer><a href="https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm">Código de Defesa do Consumidor</a> · <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm">Decreto 7.962/2013</a></footer>
+</main></body></html>
