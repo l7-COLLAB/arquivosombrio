@@ -259,3 +259,33 @@ body[data-brand="miani"]:is([data-page="catalog"],[data-page="store"]) .introduc
 @media(max-width:710px){[data-page="catalog"] .featured-book{grid-template-columns:1fr;gap:22px}[data-page="catalog"] .book-cover-wrap{width:min(70%,240px)}[data-page="store"] .digital-books{grid-template-columns:1fr}}
 @media(max-width:400px){[data-page="store"] .digital-book:not(#combo-helena-ward){grid-template-columns:minmax(54px,24%) minmax(0,1fr)}}
 }
+
+/* Cabeçalho aberto: identidade editorial integrada à página, sem caixa. */
+@media screen {
+  body[data-brand="miani"][data-page="catalog"] .introduction {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    box-shadow: none;
+    padding: clamp(28px, 5vw, 56px) 0 clamp(20px, 3vw, 36px);
+  }
+  body[data-brand="miani"][data-page="catalog"] .introduction::before,
+  body[data-brand="miani"][data-page="catalog"] .introduction::after {
+    display: none;
+  }
+  [data-page="catalog"] .introduction p {
+    color: var(--muted);
+  }
+  [data-page="catalog"] .series-nav {
+    margin-top: 22px;
+    gap: 4px 24px;
+  }
+  [data-page="catalog"] .series-nav a {
+    border-bottom: 1px solid var(--line);
+    padding-inline: 0;
+  }
+  [data-page="catalog"] .series-nav a:is(:hover,:focus-visible) {
+    border-bottom-color: var(--focus);
+  }
+}
