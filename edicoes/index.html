@@ -67,7 +67,32 @@
 }
   </script>
   <link rel="stylesheet" href="./miani-v2.css?v=20261214-etapa2">
-<script defer src="./miani-metrics.js?v=1"></script></head>
+<script defer src="./miani-metrics.js?v=1"></script><style>
+@media screen {
+body[data-brand="miani"][data-page="catalog"] .miani-collage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,72px);background:none;border:0;border-bottom:1px solid var(--line);overflow:visible;padding:clamp(32px,6vw,76px) 0}
+body[data-brand="miani"][data-page="catalog"] .miani-collage::before,body[data-brand="miani"][data-page="catalog"] .miani-collage::after{display:none}
+.miani-collage .collage-copy{min-width:0}
+.miani-collage .miani-brand{gap:12px;margin:0 0 28px}
+.miani-collage .miani-brand img{width:52px;height:auto}
+.miani-collage .miani-brand h1{font-size:clamp(1.4rem,2.8vw,2rem)}
+.miani-collage .collage-kicker{color:var(--focus);font:600 .72rem/1.5 system-ui;letter-spacing:.18em;margin:0 0 12px}
+.miani-collage .collage-headline{font:400 clamp(2.7rem,5.6vw,5rem)/1.04 Georgia,serif;letter-spacing:-.045em;color:var(--paper);margin:0 0 22px}
+.miani-collage .collage-headline em{font-weight:400;color:var(--paper)}
+.miani-collage .collage-copy>p:not(.collage-headline):not(.collage-kicker){font:1rem/1.65 system-ui;color:var(--muted);max-width:48ch;margin:0 0 10px}
+.miani-collage .buy-link{margin-top:14px}
+.miani-collage .series-nav{margin-top:22px;gap:4px 18px}
+.miani-collage .series-nav a{font-size:1rem;min-height:44px}
+.miani-collage .collage-books{position:relative;isolation:isolate;aspect-ratio:1.04;min-width:0;margin:0 10px}
+.miani-collage .collage-cover{display:block;position:absolute;width:49%;border:1px solid #555052;box-shadow:0 20px 40px #000a;transform-origin:center;transition:transform .25s ease}
+.miani-collage .collage-cover img{display:block;width:100%;height:auto}
+.miani-collage .collage-second{left:45%;top:8%;transform:rotate(8deg)}
+.miani-collage .collage-first{left:8%;top:19%;transform:rotate(-7deg);z-index:1}
+.miani-collage .collage-cover:is(:hover,:focus-visible){transform:rotate(0deg) translateY(-4px);z-index:2}
+@media(max-width:760px){body[data-brand="miani"][data-page="catalog"] .miani-collage{grid-template-columns:1fr;gap:24px}.miani-collage .collage-headline{font-size:clamp(2.65rem,9vw,4rem)}.miani-collage .collage-books{width:min(100%,420px);margin-inline:auto}.miani-collage .series-nav{display:flex;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.miani-collage .collage-cover{transition:none}}
+}
+</style>
+</head>
 <body data-brand="miani" data-page="catalog">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   <header class="masthead">
@@ -78,17 +103,26 @@
   </header>
 
   <main id="conteudo">
-    <section class="introduction" aria-labelledby="about-title">
-      <div class="miani-brand">
-        <img src="./assets/miani-selo.webp" alt="" width="258" height="198">
-        <h1 id="about-title">MIANI Editora</h1>
+    <section class="introduction miani-collage" aria-labelledby="about-title">
+      <div class="collage-copy">
+        <div class="miani-brand">
+          <img src="./assets/miani-selo.webp" alt="" width="258" height="198">
+          <h1 id="about-title">MIANI Editora</h1>
+        </div>
+        <p class="collage-kicker">SÉRIE HELENA WARD</p>
+        <p class="collage-headline">Toda história<br>esconde uma<br><em>verdade.</em></p>
+        <p>Romances de suspense e investigação, de Letícia Sandri.</p>
+        <p id="amostra">Leia gratuitamente o prólogo e os três primeiros capítulos de cada livro.</p>
+        <a class="buy-link" href="#livro">Explorar catálogo <span aria-hidden="true">↓</span></a>
+        <nav id="serie" class="series-nav" aria-label="Ordem de leitura">
+          <a href="#livro"><span>Livro I</span> Os Dias de Outubro</a>
+          <a href="#fora-da-planta"><span>Livro II</span> Fora da Planta</a>
+        </nav>
       </div>
-      <p>Conheça os romances da série Helena Ward, de Letícia Sandri.</p>
-      <p id="amostra">Leia gratuitamente o prólogo e os três primeiros capítulos de cada livro.</p>
-      <nav id="serie" class="series-nav" aria-label="Ordem de leitura">
-        <a href="#livro"><span>Livro I</span> Os Dias de Outubro</a>
-        <a href="#fora-da-planta"><span>Livro II</span> Fora da Planta</a>
-      </nav>
+      <div class="collage-books" aria-label="Prévias da série Helena Ward">
+        <a class="collage-cover collage-second" href="./ler-fora-da-planta.html" aria-label="Ler prévia de Fora da Planta"><img src="./assets/fora-da-planta-capa-original.jpg" alt="Capa de Fora da Planta" width="692" height="1063" decoding="async"></a>
+        <a class="collage-cover collage-first" href="./ler-os-dias-de-outubro.html" aria-label="Ler prévia de Os Dias de Outubro"><img src="./assets/os-dias-de-outubro-capa-original.jpg" alt="Capa de Os Dias de Outubro" width="762" height="1096" decoding="async" fetchpriority="high"></a>
+      </div>
     </section>
 
     <section class="featured-book" id="livro" aria-labelledby="book-title">
