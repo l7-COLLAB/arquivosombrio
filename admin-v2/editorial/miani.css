@@ -51,3 +51,40 @@ header{background:#100d0ef2;min-height:140px;padding-block:12px}
 #restore-version{border-color:#cc8996}
 @media(max-width:900px){.version-columns{grid-template-columns:1fr}.version-toolbar button,.version-capture button{flex:1 1 160px}}
 @media print{.version-panel{display:none!important}}
+
+/* MIANI V2 — superfície de trabalho, sem molduras decorativas. */
+@media screen {
+:root{--bg:#050608;--panel:#101217;--border:#34383d;--ink:#f5f5f5;--dim:#b8bcc3;--accent:#86c8eb;--red:#b00015;--paper:#f2eee5}
+body{background:var(--bg)}
+body::before,#editor-intro::after{display:none}
+header{background:#08090c;min-height:72px;padding-block:12px;border-color:var(--border)}
+header .miani-brand{flex-direction:row;gap:10px;color:var(--ink);font:1.4rem Georgia,serif}
+header .miani-brand img{width:46px;height:auto;object-fit:contain}
+.header-caption{font:13px system-ui;color:var(--dim)}
+header nav{gap:8px 20px}
+header nav a{min-height:44px;display:inline-flex;align-items:center;border-color:var(--border)}
+header nav a:hover{border-color:#ffda00}
+#editor-intro{min-height:0;padding:clamp(20px,3vw,36px);background:var(--panel);border:1px solid var(--border);border-inline-start:3px solid var(--red)}
+#editor-intro h1{font-size:clamp(26px,3vw,40px)}
+.eyebrow{color:#ffda00}.private-badge{color:var(--dim);border-color:#525861;border-radius:3px}
+#message{background:transparent;padding:4px 0}
+.sidebar,.editor,.fallback,.version-panel{background:var(--panel);border-color:var(--border);box-shadow:none}
+.sidebar{border-top:2px solid var(--red)}
+.chapter:hover{background:#1c2026;border-color:#525861}
+.chapter.active{background:#241319;border-color:#983345;box-shadow:inset 3px 0 #e45c68}
+.chapter.active small,.status{color:var(--dim)}
+#count{background:#1c2026;border-radius:3px}
+label{color:var(--dim)}
+input,select{background:#0a0c10;border-color:#626a75;color:var(--ink)}
+input:hover,select:hover{border-color:#86c8eb}
+input:focus,select:focus{border-color:#ffda00}
+textarea{background:var(--paper);color:#242120;box-shadow:none;caret-color:#b00015}
+button.action{background:#171b21;border-color:#606873;color:var(--ink)}
+button.action:hover{background:#242a32;border-color:#ffda00}
+button.primary{background:#b00015!important;border-color:#b00015!important}
+button.primary:hover{background:#c00019!important}
+:focus-visible{outline-color:#ffda00}
+.version-columns textarea,#preview{background:var(--paper);color:#242120}
+#restore-version{border-color:#d46a75}
+@media(max-width:600px){header nav{width:100%;gap:4px 14px}header .miani-brand img{width:40px}#editor-intro{padding:20px}.shell{gap:12px}}
+}
