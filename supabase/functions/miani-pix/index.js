@@ -40,6 +40,33 @@ function verify(order,row){
    (p.paid_amount==null||cents(p.paid_amount)===row.amount_cents)) return "approved";
  return "awaiting_payment";
 }
+const titles={
+ "os-dias-de-outubro":"Os Dias de Outubro",
+ "fora-da-planta":"Fora da Planta",
+ "combo-helena-ward":"Combo Helena Ward · Os Dias de Outubro e Fora da Planta"
+};
+async function confirmPurchase(row){
+ if(row.confirmation_sent_at) return;
+ const [latest]=await db("miani_pix_orders?id=eq."+row.id+"&status=eq.approved&confirmation_sent_at=is.null");
+ if(!latest) return;
+ const recipient=await json(base+"/auth/v1/admin/users/"+row.buyer_id,{headers:{apikey:key,Authorization:"Bearer "+key}});
+ const apiKey=env("RESEND_API_KEY");
+ if(!apiKey||!recipient.email_confirmed_at||!recipient.email) throw Error("Mail unavailable");
+ const title=titles[row.book_slug];
+ const amount=(row.amount_cents/100).toFixed(2).replace(".",",");
+ const link="https://arquivosombrio.net.br/edicoes/leitura-online.html#meus-livros";
+ const result=await json("https://api.resend.com/emails",{
+  method:"POST",headers:{Authorization:"Bearer "+apiKey,"Content-Type":"application/json","Idempotency-Key":"miani-pix-"+row.id},
+  body:JSON.stringify({from:"MIANI Editora <boasvindas@arquivosombrio.net.br>",to:[recipient.email],
+  subject:"Compra confirmada · "+title,
+  text:["MIANI EDITORA | SÉRIE HELENA WARD","","Recebemos seu Pix de R$ "+amount+" pela edição digital de "+title+".",
+  "A leitura já está disponível em Meus livros. Entre com a mesma conta usada na compra.","",link,"",
+  "Você pode registrar até três navegadores e continuar a leitura de onde parou.",
+  "Pedido "+row.id,"","MIANI Editora · Arquivo Sombrio"].join("\n")})
+ });
+ if(!result.id) throw Error("Mail not accepted");
+ await db("miani_pix_orders?id=eq."+row.id,"PATCH",{confirmation_sent_at:new Date().toISOString()});
+}
 async function reconcile(order,row,hook){
  let status=verify(order,row);
  if(row.status==="cancelled") return reply({status:"cancelled"});
@@ -49,6 +76,10 @@ async function reconcile(order,row,hook){
  if(row.mp_order_id!==order.id || row.status!==status){
    const saved=await db("miani_pix_orders?id=eq."+row.id+"&status=eq."+row.status,"PATCH",{mp_order_id:order.id,status,mp_verified_at:new Date().toISOString()});
    if(!saved.length) throw Error("Concurrent update");
+ }
+ if(hook && status==="approved" && !row.confirmation_sent_at){
+   try {await confirmPurchase(row);}
+   catch {console.error("MIANI confirmation pending");return reply({error:"confirmation_pending"},503);}
  }
  const method=order.transactions.payments[0].payment_method;
  return reply(!hook && status==="awaiting_payment" && order.status==="action_required" ?
@@ -78,16 +109,16 @@ Deno.serve(async req=>{
    if(!res.ok) return reply({},401);
    const user=await res.json();
    if(!user.email_confirmed_at||!user.email||user.is_anonymous) return reply({},403);
-   const {slug,amount,action}=await req.json();
+   // Auth verified the bearer above. Also reject sessions revoked before JWT expiry.
+   const claims=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(auth.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))));
+   if(!claims.session_id || claims.sub!==user.id || !await db("rpc/miani_checkout_session","POST",{p_user:user.id,p_session:claims.session_id})) return reply({},401);
+   const {slug,amount,action,buyer}=await req.json();
+   if(buyer && buyer!==user.id) return reply({},403);
    if(!["os-dias-de-outubro","fora-da-planta","combo-helena-ward"].includes(slug)) return reply({},400);
    let row;
-   if(action==="private_trial"){
-     if(user.app_metadata?.role!=="admin" || slug!=="os-dias-de-outubro" || amount!==100 || token.startsWith("TEST-")) return reply({},403);
-     const x=await db("rpc/miani_reserve_private_trial","POST",{p_user:user.id});
-     row=Array.isArray(x)?x[0]:x;
-     if(row?.amount_cents!==100 || row.book_slug!==slug) return reply({},409);
-   } else if(action==="create"){
-     if(env("MIANI_MP_ENABLED")!=="true"||!Number.isSafeInteger(amount)||token.startsWith("TEST-")) return reply({},409);
+   // The catalog's on_sale flag is checked by miani_reserve_pix for each offer.
+   if(action==="create"){
+     if(!Number.isSafeInteger(amount)||token.startsWith("TEST-")) return reply({},409);
      const x=await db("rpc/miani_reserve_pix","POST",{p_user:user.id,p_slug:slug,p_cents:amount});
      row=Array.isArray(x)?x[0]:x;
    } else if(action==="check"){
@@ -96,9 +127,12 @@ Deno.serve(async req=>{
    if(!row||row.buyer_id!==user.id) return reply({},404);
    if(row.status==="approved") return reply({status:"approved"});
    if(row.mp_order_id) return await reconcile(await mp(row.mp_order_id),row,false);
-   if(action!=="create" && action!=="private_trial") return reply({status:"retry"});
+   if(action!=="create") return reply({status:"retry"});
    const value=(row.amount_cents/100).toFixed(2);
-   const order=await mp(null,{type:"online",processing_mode:"automatic",external_reference:row.id,total_amount:value,payer:{email:user.email},transactions:{payments:[{amount:value,expiration_time:"PT30M",payment_method:{id:"pix",type:"bank_transfer"}}]}},row.id);
+   const order=await mp(null,{type:"online",processing_mode:"automatic",external_reference:row.id,total_amount:value,
+     description:"MIANI · "+titles[slug]+" · Leitura online",
+     items:[{title:titles[slug],description:"Edição digital · MIANI Editora",unit_price:value,quantity:1}],
+     payer:{email:user.email},transactions:{payments:[{amount:value,expiration_time:"PT30M",payment_method:{id:"pix",type:"bank_transfer"}}]}},row.id);
    return await reconcile(order,row,false);
  }catch {return reply({error:"consulta_indisponivel"},502)}
 });
