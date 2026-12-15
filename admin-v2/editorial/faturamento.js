@@ -37,6 +37,17 @@
    const rows=report.rows.filter(o=>o.day>=a&&o.day<=b);
    const paid=rows.filter(o=>o.kind==="paid");
    const total=sum(paid,"cents"),count=sum(paid,"qty");
+   const matched=sum(paid,"settled"),fees=sum(paid,"fees"),net=sum(paid,"net"),due=count-matched;
+   const confirmed=(v,n,q)=>n||!q?money(v):"—";
+   set("netLabel",due?"Líquido confirmado até agora":"Receita líquida");
+   set("net",confirmed(net,matched,count));set("fees",confirmed(fees,matched,count));
+   set("rate",net+fees?"Taxa efetiva de "+(fees/(net+fees)).toLocaleString("pt-BR",{style:"percent",minimumFractionDigits:2}):"Sem base para taxa efetiva");
+   set("matched",matched+" de "+count);
+   $("pending").hidden=!due;
+   set("pending",due?(due===1?"1 venda aguarda":" "+due+" vendas aguardam")+" conciliação. O bruto inclui todas as vendas aprovadas. Taxas e líquido incluem apenas as conciliadas.":"");
+   const trial=rows.filter(o=>o.kind==="trial"&&o.settled);
+   $("trialNote").hidden=!trial.length;
+   if(trial.length)set("trialNote","Teste fora dos totais · Bruto "+money(sum(trial,"net")+sum(trial,"fees"))+" · Taxas "+money(sum(trial,"fees"))+" · Líquido "+money(sum(trial,"net")));
    set("period",date(a)+" a "+date(b)+" · Horário de Brasília");
    set("gross",money(total));set("sales",count);set("books",count+sum(paid.filter(o=>o.sku===combo),"qty"));
    set("average",count?money(total/count):"—");
@@ -49,6 +60,7 @@
      head.append(el("span",titles[key]||"Outra oferta"),el("b",money(v)));
      fill.style.width=pc+"%";track.append(fill);
      item.append(head,track,el("small",n+(n===1?" venda":" vendas")+" · "+pc.toLocaleString("pt-BR",{maximumFractionDigits:1})+"%"));
+     if(n)item.append(el("br"),el("small","Líquido confirmado · "+confirmed(sum(list,"net"),sum(list,"settled"),n)+(sum(list,"settled")<n?" (parcial)":"")));
      $("offers").append(item);
    }
    const monthly=Date.parse(b)-Date.parse(a)>=45*86400000;
@@ -59,11 +71,11 @@
    for(const o of paid){
      const k=key(o.day),id=k+o.sku;
      bins.set(k,bins.get(k)+o.cents);
-     if(!details.has(id))details.set(id,{k,sku:o.sku,qty:0,cents:0});
-     const row=details.get(id);row.cents+=o.cents;row.qty+=o.qty;
+     if(!details.has(id))details.set(id,{k,sku:o.sku,qty:0,cents:0,net:0,fees:0,settled:0});
+     const row=details.get(id);row.cents+=o.cents;row.qty+=o.qty;row.net+=o.net;row.fees+=o.fees;row.settled+=o.settled;
    }
    const top=Math.max(...bins.values(),0);
-   set("trend",monthly?"Faturamento mensal":"Faturamento diário");
+   set("trend",monthly?"Faturamento bruto mensal":"Faturamento bruto diário");
    set("first",date(key(a)));set("last",a===b?"":date(key(b)));
    set("peak",top?"Maior valor · "+money(top):"Sem movimento aprovado");
    set("point",top?"Selecione uma barra para ver as vendas.":"");
@@ -77,13 +89,13 @@
      bar.append(mark);$("plot").append(bar)
    }
    $("lines").replaceChildren();$("empty").hidden=!!count;
-   exportRows=[["Início","Fim","Período","Oferta","Pedidos","Livros","Bruto (R$)"]];
+   exportRows=[["Início","Fim","Período","Oferta","Pedidos","Livros","Bruto (R$)","Taxas confirmadas (R$)","Líquido confirmado (R$)","Vendas a conciliar"]];
    let prev;
-   for(const {k,sku,qty,cents} of details.values()){
+   for(const {k,sku,qty,cents,fees,net,settled} of details.values()){
      const tr=el("tr");if(prev!==k)tr.id="d"+k;prev=k;
      const cols=[date(k),titles[sku]||"Outra oferta",qty,qty*(sku===combo?2:1)];
-     for(const field of [...cols,money(cents)])tr.append(el("td",field));
-     $("lines").append(tr);exportRows.push([date(a),date(b),...cols,(cents/100).toFixed(2).replace(".",",")]);
+     for(const field of [...cols,money(cents),confirmed(fees,settled,qty),confirmed(net,settled,qty),qty-settled])tr.append(el("td",field));
+     $("lines").append(tr);exportRows.push([date(a),date(b),...cols,...[cents,settled?fees:null,settled?net:null].map(v=>v===null?"":(v/100).toFixed(2).replace(".",",")),qty-settled]);
    }
    $("csv").hidden=false;$("csv").disabled=!count;
  }
