@@ -589,16 +589,17 @@
     <style>
       /* Stories e autenticação na mesma faixa, sem título duplicado. */
       .home-page .home-header-utility { border-bottom:1px solid rgba(181,157,122,.15); background:linear-gradient(180deg,#100d0b,#090807); }
-      .home-page .home-header-utility-inner { display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:112px; }
+      .home-page .home-header-utility-inner { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:44px; padding-block:3px; }
       .home-page .home-header-utility .garimpo-stories-bar { flex:1 1 auto; min-width:0; border:0; background:transparent; }
       .home-page .home-header-utility .garimpo-stories-inner { padding-left:0; padding-right:0; }
-      .home-page .home-header-utility .community-access { flex:0 0 auto; border:0; background:transparent; }
+      .home-page .home-header-utility .community-access { flex:0 1 auto; margin-left:auto; min-width:0; border:0; background:transparent; }
+      .home-page .home-header-utility .garimpo-stories-bar[hidden] { display:none!important; }
       .home-page .home-header-utility #forum-auth-area { display:flex; align-items:center; }
       .home-page .home-header-utility .forum-auth-intro { display:none; }
       .home-page .home-header-utility .forum-auth-actions { display:flex; align-items:center; flex-wrap:wrap; justify-content:flex-end; gap:10px; }
       .home-page .home-header-utility .community-access .btn-form { width:auto; margin:0; min-height:38px; white-space:nowrap; }
       @media(max-width:700px) {
-        .home-page .home-header-utility-inner { align-items:stretch; flex-wrap:wrap; gap:4px 12px; padding-top:10px; padding-bottom:10px; }
+        .home-page .home-header-utility-inner { align-items:center; flex-wrap:wrap; gap:4px 12px; padding-top:3px; padding-bottom:3px; }
         .home-page .home-header-utility .garimpo-stories-bar { flex-basis:100%; }
         .home-page .home-header-utility .garimpo-stories-inner { min-height:80px; }
         .home-page .home-header-utility .community-access { margin-left:auto; }
