@@ -289,6 +289,7 @@
     <link rel="stylesheet" href="css/editorias-identidade-20261018.css?v=2-compacto">
 <link rel="stylesheet" href="css/acessibilidade-publica-20261018.css?v=1">
 <link rel="stylesheet" href="css/vitrine-dossies-20261215.css?v=1">
+<link rel="stylesheet" href="css/dossies-editorial-v2.css?v=1">
 </head>
 
 
@@ -631,7 +632,7 @@
                     </p>
 
 
-                    <h1>
+                    <h2>
 
                         Onde os casos esquecidos
 
@@ -639,7 +640,7 @@
                             voltam a ser abertos.
                         </span>
 
-                    </h1>
+                    </h2>
 
 
                     <p class="hero-description">
@@ -818,32 +819,25 @@
 
                 <a class="archive-back archive-page-back" href="index.html"><i class="fa-solid fa-arrow-left"></i> Voltar ao início</a>
 
-                <header class="section-header archive-list-heading">
-
-
-                    <div>
-
-                        <span class="section-number">
-                            ARQUIVO 01
-                        </span>
-
-                        <p class="section-eyebrow">
-                            ACERVO INVESTIGATIVO
-                        </p>
-
-                        <h2>Dossiês <span>Classificados</span></h2>
-
+                <header class="section-header archive-list-heading dossies-v2-masthead">
+                    <div class="dossies-v2-edition">
+                        <span class="section-number">ARQUIVO 01 / ACERVO INVESTIGATIVO</span>
+                        <span>DOCUMENTAÇÃO &amp; MEMÓRIA</span>
                     </div>
-
-
-                    <p class="section-description">
-
-                        Consulte todo o acervo, pesquise nomes e filtre os registros por classificação.
-
-                    </p>
-
-
+                    <h1 id="dossies-v2-title">Dossiês <span>Classificados</span></h1>
+                    <p class="section-description">Casos reais, registros permanentes e investigações documentadas. Explore o acervo criminal por nome, classificação, local e período.</p>
                 </header>
+
+                <!-- O destaque será preenchido exclusivamente pelo catálogo real na próxima etapa. -->
+                <section id="dossies-v2-featured" class="dossies-v2-featured" aria-label="Dossiê em destaque" hidden>
+                    <p class="dossies-v2-kicker">SELEÇÃO EDITORIAL</p>
+                    <div id="dossies-v2-featured-content" class="dossies-v2-featured-content"></div>
+                </section>
+
+                <div class="dossies-v2-section-label">
+                    <h2>Explore o acervo</h2>
+                    <span>ÍNDICE INVESTIGATIVO</span>
+                </div>
 
 
                 <!-- ========================================================
@@ -1238,6 +1232,11 @@
                     </div>
 
 
+                </div>
+
+                <div class="dossies-v2-section-label dossies-v2-list-label">
+                    <h2>Arquivos publicados</h2>
+                    <span>ACERVO PERMANENTE</span>
                 </div>
 
                 <div
