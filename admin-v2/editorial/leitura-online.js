@@ -127,11 +127,11 @@
     const get=id=>document.getElementById(id);
     const supplier=get("supplier");
     const {data:published,error:problem}=await client.from("miani_supplier").select("*").maybeSingle();
-    if(published)for(const k of ["seller","registration","address"])supplier.elements[k].value=published[k];
+    if(published)for(const k of ["seller","registration"])supplier.elements[k].value=published[k];
     if(problem) supplier.querySelector("p:last-child").textContent="Falha ao carregar os dados.";
     supplier.onsubmit=async e=>{
       e.preventDefault();
-      if(!confirm("Publicar estes dados, inclusive CPF ou CNPJ e endereço, para qualquer visitante?"))return;
+      if(!confirm("Publicar estes dados, inclusive CPF ou CNPJ, para qualquer visitante?"))return;
       const {error}=await client.from("miani_supplier").upsert({singleton:true,...Object.fromEntries(new FormData(supplier))});
       supplier.querySelector("p:last-child").textContent=error?"Falha ao publicar.":"Dados publicados.";
     };
