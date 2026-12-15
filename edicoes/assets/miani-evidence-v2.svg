@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".74" numOctaves="3" seed="27" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <pattern id="edge" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 8 8 0" stroke="#abc0cc" stroke-opacity=".2"/>
+    </pattern>
+  </defs>
+  <g transform="rotate(-12 967 250)">
+    <path d="M796 57h267l61 65v271H796z" fill="#080c11" fill-opacity=".58"/>
+    <path d="M796 57h267l61 65v271H796z M1063 57v65h61" fill="none" stroke="#abc0cc" stroke-opacity=".28"/>
+    <path d="M810 70h243l56 56v253H810z" fill="none" stroke="#abc0cc" stroke-opacity=".15" stroke-dasharray="2 5"/>
+    <path d="M812 153v-27h25 M1084 153v-27h-25 M812 307v27h25 M1084 307v27h-25" fill="none" stroke="#abc0cc" stroke-opacity=".37"/>
+    <path d="M823 278l50-16 58 12 34-84 76-26 29 13m-139 97 40 26 96-11" fill="none" stroke="#abc0cc" stroke-opacity=".24" stroke-dasharray="3 7"/>
+    <circle cx="965" cy="190" r="18" fill="none" stroke="#FFDA00" stroke-opacity=".26"/>
+    <circle cx="965" cy="190" r="2" fill="#FFDA00" fill-opacity=".57"/>
+    <path d="M822 350h244v12H822z" fill="url(#edge)"/>
+    <path d="M823 102h72m-72 7h38m115 268h45" stroke="#abc0cc" stroke-opacity=".27"/>
+  </g>
+  <path d="M700 434h91m3 0h9m42-397h41m-49 0h3m329 406h31" stroke="#abc0cc" stroke-opacity=".22"/>
+  <rect width="1200" height="480" filter="url(#grain)" opacity=".085" style="mix-blend-mode:soft-light"/>
+</svg>
