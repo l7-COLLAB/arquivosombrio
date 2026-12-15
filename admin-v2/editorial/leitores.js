@@ -59,7 +59,9 @@
  }
  let seq=0;
  function clear(){
-   seq++;$("report").hidden=true;set("state","Entre pelo painel com uma conta administrativa.");
+   seq++;$("report").hidden=true;set("state","Este relatório exige uma conta administrativa. ");
+   const login=node("a","Entrar no painel");login.href="../index.html";$("state").append(login);
+   for(const id of ["readers","week","month","rate","note","steps","orders","sample","books"])$(id).replaceChildren();
  }
  async function load(){
    clear();const version=seq;set("state","Consultando indicadores…");
@@ -78,6 +80,7 @@
    if(!session||session.user?.app_metadata?.role!=="admin")clear();
    else if(event==="SIGNED_IN"||event==="INITIAL_SESSION")setTimeout(load,0)
  });
+ window.addEventListener("pagehide",clear);
  window.addEventListener("pageshow",e=>{if(e.persisted)load()});
  load();
 })();
