@@ -117,6 +117,9 @@
     }
     for(const o of orders){
       const title=o.book_slug===combo?"Combo Helena Ward":el(o.book_slug)?.querySelector("h2")?.textContent;
+      const help=line(history,"a","Atendimento e reembolso · pedido "+o.id.slice(0,8));
+      help.href="./atendimento.html#solicitar";
+      help.onclick=()=>{try{sessionStorage.setItem("miani-support",o.id)}catch{}};
       line(history,"p",[new Date(o.created_at).toLocaleDateString("pt-BR"),title,formatPrice.format(o.amount_cents/100),({approved:"Aprovado",pending:"Em análise",awaiting_payment:"Aguardando Pix",cancelled:"Cancelado ou devolvido",rejected:"Recusado"})[o.status]].join(" · "));
     }
     if(!orders.length)line(history,"p","Nenhuma compra registrada.");
@@ -202,6 +205,7 @@
     "sb_publishable_bpAZ5EhYLIuVoE4Q97s_-A_XQwwRxUj"
   );
 
+  client.from("miani_supplier").select("*").maybeSingle().then(({data:d})=>{if(d)el("seller-info").prepend([d.seller,d.registration,d.address].join(" · ")+" · ")});
   function button(text, action) {
     const control = document.createElement("button");
     control.type = "button";
@@ -235,7 +239,7 @@
           return;
         }
         const {data,error}=await client.functions.invoke("miani-pix",{body:{
-          buyer:owner,slug:book.slug,amount:book.price_cents,action:resume?"check":"create"
+          terms:resume?undefined:"MIANI-1.0",buyer:owner,slug:book.slug,amount:book.price_cents,action:resume?"check":"create"
         }});
         if(owner!==activeUser||!start.isConnected) return;
         if([401,403].includes(error?.context?.status)){
@@ -292,6 +296,16 @@
         if(start.isConnected) state.textContent="Não foi possível consultar o Pix. Confira seu pedido antes de tentar novamente. Se pagou, não repita o pagamento.";
       }finally{ start.disabled=false; }
     });
+    if(!resume){
+      const accept=document.createElement("label"),box=document.createElement("input"),link=document.createElement("a");
+      box.type="checkbox";accept.className="miani-accept";
+      link.href="./atendimento.html#termos";link.target="_blank";link.rel="noopener";link.textContent="termos e reembolso ↗";
+      accept.append(box," Concordo com os ",link,". Leitura online sem PDF, até três navegadores. Posso desistir em sete dias. Para corrigir, troco de conta ou de oferta antes de pagar.");
+      start.disabled=true;
+      box.onchange=()=>{start.disabled=!box.checked};
+      start.addEventListener("click",e=>{if(!box.checked)e.stopImmediatePropagation()},true);
+      actions.append(accept);
+    }
     actions.append(start);
   }
 
