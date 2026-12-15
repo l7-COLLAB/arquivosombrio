@@ -12,7 +12,7 @@
 button,input,textarea,select{font:inherit}button,a{transition:background-color .15s,border-color .15s}
 a{color:var(--accent)}:focus-visible{outline:3px solid #f0c98b;outline-offset:3px}
 header{padding:18px clamp(16px,3vw,38px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-header strong{letter-spacing:.08em}header nav{display:flex;gap:18px;font-size:13px}
+header strong{letter-spacing:.08em}header nav{display:flex;flex-wrap:wrap;gap:18px;font-size:13px}
 main{max-width:1500px;margin:0 auto;padding:25px clamp(16px,3vw,38px)}
 h1{font:500 clamp(2rem,4vw,3rem)/1.1 Georgia,serif;margin:0 0 8px}h2{font:500 1.35rem Georgia,serif;margin:0}
 p{margin:0 0 12px}.muted{color:var(--dim)}.small{font-size:13px}
@@ -44,7 +44,7 @@ select{max-width:220px}.editor-header{display:flex;align-items:start;justify-con
 <script src="./editorial.js?v=3" defer></script>
 </head>
 <body>
-<header><a class="miani-brand" href="./" aria-label="MIANI Editora, Estúdio de livros"><span class="brand-art" role="img" aria-label="MIANI Editora, Mia e Bani em yin-yang"></span></a><span class="header-caption">Casa de histórias · Estúdio de livros</span><nav aria-label="Navegação do estúdio"><a href="../index.html">← Painel principal</a><a href="./leitura-online.html">Edições digitais</a></nav></header>
+<header><a class="miani-brand" href="./" aria-label="MIANI Editora, Estúdio de livros"><span class="brand-art" role="img" aria-label="MIANI Editora, Mia e Bani em yin-yang"></span></a><span class="header-caption">Casa de histórias · Estúdio de livros</span><nav aria-label="Navegação do estúdio"><a href="../index.html">← Painel principal</a><a href="./leitura-online.html">Edições digitais</a><a href="./faturamento.html">Faturamento</a></nav></header>
 <main>
 <section id="editor-intro"><p class="eyebrow">MIANI · ESTÚDIO EDITORIAL <span class="private-badge">Acesso privado</span></p><h1 id="book-title">Estúdio de livros</h1><p class="muted" id="book-description">Escrever, revisar e visualizar. O texto não é publicado automaticamente.</p><div id="book-picker" hidden><label for="book-select">Manuscrito em trabalho</label><select id="book-select" style="max-width:100%;width:min(100%,520px)"></select></div></section>
 <p id="message" role="status" aria-live="polite">Validando acesso administrativo...</p>

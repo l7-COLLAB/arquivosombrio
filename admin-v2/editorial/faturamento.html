@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Faturamento · MIANI Editora</title>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0"></script>
+<script defer src="./faturamento.js?v=1"></script>
+<style>
+:root{color-scheme:dark;--gold:#efc582;--dim:#c7beb2;--line:#464038}
+*{box-sizing:border-box}body{margin:0;background:#131311;color:#f6efe4;font:15px/1.55 system-ui;font-variant-numeric:tabular-nums}main,nav{width:min(1180px,92%);margin:auto}nav,.row,form,.tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px}nav,.row{justify-content:space-between}nav{padding:20px 0;border-bottom:1px solid var(--line)}nav b{font:bold 24px Georgia;letter-spacing:.13em}a{color:var(--gold);text-underline-offset:4px}main{padding:32px 0 60px}h1,h2,p{margin:0}h1,h2{font:normal clamp(2.2rem,5vw,3.3rem)/1.2 Georgia}h2{font-size:1.55rem;margin-bottom:10px}small,label,details,#status,.axis{color:var(--dim);font-size:.87rem}.tag{font-size:.72rem;letter-spacing:.15em;color:var(--gold);font-weight:700}button,select,input{font:inherit;min-height:42px;max-width:100%;padding:8px 12px;border:1px solid #746a5b;border-radius:6px;color:#fff6ea;background:#282622}input,select{display:block;margin-top:5px}button,summary,select{cursor:pointer}button:hover{border-color:var(--gold)}button:disabled{opacity:.55}#csv{background:var(--gold);color:#211d19;font-weight:650}#status{margin:12px 0}form{align-items:end;margin:20px 0}label{min-width:0}.metrics,.grid,.audit{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}.grid{grid-template-columns:1.35fr 1fr}article,section,details{background:#1e1d1b;border:1px solid var(--line);border-radius:10px;padding:clamp(14px,2vw,24px);min-width:0}article strong{display:block;font:normal clamp(1.55rem,2.5vw,2.35rem) Georgia;margin:.25em 0;overflow-wrap:anywhere}article:first-child{background:#302920;border-color:#967349;color:var(--gold)}.audit{margin-bottom:0;gap:8px}.audit b{display:block;font-size:1.35rem;color:#fff6ea}#plot{display:flex;align-items:end;gap:3px;height:165px;border-bottom:1px solid #958771;background:repeating-linear-gradient(to top,transparent 0 calc(25% - 1px),var(--line) calc(25% - 1px) 25%);margin:12px 0 6px}#plot a,#plot span{display:flex;align-items:end;flex:1;height:100%;min-width:0}#plot i{display:block;width:100%;max-width:65px;margin:auto auto 0;background:var(--gold);border-radius:3px 3px 0 0}#plot a:hover i,#plot a:focus i{background:white}#plot p{margin:auto;color:var(--dim);text-align:center;background:#1e1d1b;padding:6px}#point{display:block;min-height:25px;margin-top:10px;color:var(--gold)}.item{margin-top:19px}.item .row{gap:4px}.track{margin:7px 0 4px;background:#403e39;height:6px;border-radius:3px}.track i{display:block;height:100%;background:var(--gold);border-radius:3px}.item:nth-child(2) i{background:#9bbcbf}.item:nth-child(3) i{background:#df8d7e}details{margin-top:16px}summary{color:#fff6ea;font-weight:600}details p{margin-top:10px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right}th,td{padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}tr:target{background:#423627}:focus-visible{outline:3px solid #ffce88;outline-offset:3px}[hidden]{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.metrics,.audit{grid-template-columns:1fr 1fr}.metrics{gap:8px}}
+@media(max-width:540px){main{padding-top:20px}nav b{width:100%}form{display:grid;grid-template-columns:1fr 1fr;gap:8px}select,input{width:100%;min-width:0;padding:6px}form label:first-child,form button,article:first-child,article:last-child{grid-column:1/-1}nav{font-size:.87rem}.tools{gap:8px}}
+</style></head>
+<body><nav><b>MIANI</b><div class="tools"><a href="./">Estúdio editorial</a><a href="./leitura-online.html">Edições digitais</a><a href="../">Painel</a></div></nav>
+<main><div class="row"><div><p class="tag">VENDAS DIGITAIS · PIX</p><h1>Faturamento</h1></div>
+<div class="tools"><button id="refresh">Atualizar</button><button id="csv" hidden>Baixar CSV</button></div></div>
+<p id="status" role="status">Consultando acesso administrativo…</p>
+<div id="view" hidden><form>
+<label>Período<select id="range"><option value="month">Este mês</option><option value="today">Hoje</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="previous">Mês anterior</option><option value="year">Este ano</option><option value="all">Desde a abertura</option><option value="custom">Personalizado</option></select></label>
+<label>De<input required type="date" id="from"></label><label>Até<input required type="date" id="to"></label><button>Aplicar</button></form>
+<p id="period"></p>
+<div class="metrics">
+<article>Faturamento bruto<strong id="gross"></strong><small>Antes das taxas</small></article>
+<article>Vendas<strong id="sales"></strong><small>Pedidos aprovados</small></article>
+<article>Livros vendidos<strong id="books"></strong><small>2 por combo</small></article>
+<article>Ticket médio<strong id="average"></strong><small>Por pedido aprovado</small></article>
+</div>
+<div class="grid">
+<section><h2 id="trend">Evolução</h2><small id="peak"></small><div id="plot"></div><div class="row axis"><span id="first"></span><span id="last"></span></div><small id="point" aria-live="polite"></small></section>
+<section><h2>Vendas por oferta</h2><small>Participação no faturamento</small><div id="offers"></div></section></div>
+<section><h2>Fora do faturamento</h2><small>Pedidos por data de criação, sem somar valores ao total.</small>
+<div class="audit"><small><b id="open"></b>Aguardando pagamento ou análise</small><small><b id="closed"></b>Cancelados, recusados ou devolvidos</small><small><b id="trial"></b>Testes identificados</small><small><b id="review"></b>Para conferir</small></div></section>
+<details id="detail"><summary>Detalhamento das vendas</summary><div class="scroll"><table><thead><tr><th>Período</th><th>Oferta</th><th>Pedidos</th><th>Livros</th><th>Bruto</th></tr></thead><tbody id="lines"></tbody></table></div><p id="empty">Sem vendas aprovadas neste período.</p></details>
+<details><summary>Como calculamos os valores</summary>
+<p>Somamos o valor original de cada Pix digital confirmado pelo Mercado Pago e ainda aprovado, pela data de verificação em Brasília. O combo gera uma venda e dois livros. O ticket médio divide o faturamento pelos pedidos aprovados.</p>
+<p>Uma devolução que altera a situação do pedido retira a venda do período original. O sistema agrupa cancelamentos, expirações e devoluções. Consulte o Mercado Pago para conferir cada caso e os valores líquidos. A MIANI ainda não recebe o detalhamento das taxas.</p>
+<p>A compra privada de R$ 1,00 de 14/12/2026 fica separada. A venda de impressos pela UICLAP é externa ao painel.</p></details>
+</div></main></body></html>
