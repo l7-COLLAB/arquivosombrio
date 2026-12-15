@@ -1,0 +1,41 @@
+/* Vitrine de Dossiês — escopo limitado à listagem, sem alterar a home ou o leitor. */
+.archive-page .cases-section {
+  --shelf-bg:#080706;--shelf-surface:#12100e;--shelf-paper:#e8e1d3;
+  --shelf-muted:#aaa294;--shelf-rule:rgba(216,208,189,.18);--shelf-red:#7f1717;
+  background:var(--shelf-bg);
+}
+.archive-page .archive-list-heading h2{color:#e8e1d3}
+.archive-page .archive-list-heading h2 span{color:#d16a60}
+.archive-page .archive-list-heading .section-description{color:#aaa294}
+.archive-page .archive-search-panel{background:var(--shelf-surface);border-color:var(--shelf-rule);padding:clamp(12px,2vw,20px);margin-bottom:18px}
+.archive-page .archive-search-panel :is(input,select){background:var(--shelf-bg);border-color:var(--shelf-rule);color:var(--shelf-paper);min-height:44px;font-size:.8rem;max-width:100%}
+.archive-page .archive-search-panel :is(.filter-chip,.advanced-filter-button,.reset-filters-button){min-height:44px;padding:8px 12px;font-size:.72rem;opacity:1;border-color:var(--shelf-rule);color:var(--shelf-paper)}
+.archive-page .archive-search-panel .filter-chip.active{background:var(--shelf-red);border-color:#a92a25;color:#fff}
+.archive-page .archive-search-panel .quick-filters{gap:6px;flex-wrap:wrap}
+.archive-page .archive-results-bar{color:var(--shelf-muted);font-size:.72rem;border-color:var(--shelf-rule)}
+.archive-page .archive-search-panel :is(button,input,select):focus-visible{outline:2px solid var(--shelf-paper);outline-offset:2px}
+.archive-page #grid-casos{grid-template-columns:minmax(0,1fr);gap:12px}
+.archive-page #grid-casos .case-card{background:var(--shelf-surface);border:1px solid var(--shelf-rule);border-radius:3px;box-shadow:none;transform:none;min-width:0}
+.archive-page #grid-casos .case-card:hover{background:#181512;border-color:rgba(185,174,150,.5);transform:none;box-shadow:none}
+.archive-page #grid-casos .case-card-link{grid-template-columns:minmax(0,clamp(132px,20vw,210px)) minmax(0,1fr);min-height:0;align-items:stretch}
+.archive-page #grid-casos .card-image{width:100%;height:100%;min-height:150px;position:relative}
+.archive-page #grid-casos .card-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none;transform:none}
+.archive-page #grid-casos .card-image::after{background:linear-gradient(180deg,rgba(8,7,6,.30),transparent 40%)}
+.archive-page #grid-casos .card-content{min-width:0;padding:clamp(14px,2vw,24px);justify-content:center}
+.archive-page #grid-casos .card-content h3{color:var(--shelf-paper);font-size:clamp(1.05rem,1.8vw,1.4rem);line-height:1.35;overflow-wrap:anywhere;margin-bottom:.5rem}
+.archive-page #grid-casos .card-summary{color:var(--shelf-muted);font-size:clamp(.82rem,1.3vw,.93rem);line-height:1.65;overflow-wrap:anywhere}
+.archive-page #grid-casos .badge.category{color:#d16a60;font-size:.68rem;margin-bottom:.45rem}
+.archive-page #grid-casos .card-meta{color:var(--shelf-muted);font-size:.7rem}
+.archive-page #grid-casos .case-card-link:focus-visible{outline:2px solid var(--shelf-paper);outline-offset:-3px}
+@media(max-width:700px){
+  .archive-page #grid-casos .case-card-link{grid-template-columns:minmax(0,32%) minmax(0,1fr)}
+  .archive-page #grid-casos .card-content{padding:12px}
+  .archive-page #grid-casos .card-summary{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+  .archive-page #grid-casos .badge.status{font-size:.55rem;white-space:normal;overflow-wrap:anywhere;max-width:calc(100% - 12px)}
+  .archive-page .archive-filter-actions{flex-wrap:wrap}
+}
+@media(max-width:360px){
+  .archive-page #grid-casos .case-card-link{grid-template-columns:minmax(0,1fr)}
+  .archive-page #grid-casos .card-image{height:auto;min-height:0;aspect-ratio:16/9}
+}
+@media(prefers-reduced-motion:reduce){.archive-page #grid-casos :is(.case-card,img){transition:none}}
