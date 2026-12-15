@@ -1,45 +1,234 @@
-/* MIANI V2 — Evidência em silêncio. Scope: MIANI pages only. */
-body[data-brand="miani"]{--background:#050608;--paper:#f5f5f5;--muted:#b8bcc3;--line:#34383d;--red:#b00015;--red-hover:#c00019;--focus:#ffda00;--cold:#0077b6;--cream:#f2eee5;--ink:#242120;color-scheme:dark;background:#050608;color:var(--paper)}
-body[data-brand="miani"] :focus-visible{outline:3px solid var(--focus);outline-offset:4px}
-body[data-brand="miani"] .eyebrow{color:var(--focus)}
-body[data-brand="miani"] :is(.masthead,.header){border-bottom:1px solid #34383d;background:#050608}
-body[data-brand="miani"] :is(.topline a,.back){color:var(--paper);text-decoration-color:var(--focus)}
-body[data-brand="miani"] :is(.introduction,.intro){position:relative;isolation:isolate}
-body[data-brand="miani"] :is(.introduction,.intro)::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:url("./assets/miani-evidence-v2.svg") center/cover no-repeat;opacity:1;mask-image:none}
-body[data-brand="miani"] .introduction::after{height:5px;width:42px;background:repeating-linear-gradient(125deg,var(--focus) 0 5px,transparent 5px 10px)}
-body[data-brand="miani"] .introduction{border-bottom:1px solid #ffda0066}
-body[data-brand="miani"] .series-nav a{width:fit-content;max-width:100%;border-bottom:1px solid #777;min-height:44px}
-body[data-brand="miani"] .series-nav a:first-child{border-bottom-color:#777}
-body[data-brand="miani"] .series-nav a:is(:hover,:focus-visible){border-bottom-color:var(--focus)}
-body[data-brand="miani"] .featured-book{position:relative;isolation:isolate}
-body[data-brand="miani"] .featured-book::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 8% 35%,#50000970,transparent 48%)}
-body[data-brand="miani"] #fora-da-planta.featured-book::before{background:radial-gradient(ellipse at 85% 24%,#031a29,transparent 62%)}
-body[data-brand="miani"] .book-cover-image{box-shadow:0 16px 32px #0009;border-color:#4d4445}
-body[data-brand="miani"] .book-description{border:0;padding:0}
-body[data-brand="miani"] .digital-book{background:#101217;border:1px solid #34383d;border-left:2px solid #0077b6}
-body[data-brand="miani"] #combo-helena-ward{border-left-color:var(--focus)}
-body[data-brand="miani"] .buy-link{background:var(--red);border-color:var(--red)}
-body[data-brand="miani"] .buy-link:hover{background:var(--red-hover)}
-body[data-brand="miani"] .preview-link{border-color:#a48e19}
-body[data-brand="miani"] .preview-link:hover{background:var(--focus);color:#050608}
-body[data-page="store"] .introduction::before{opacity:.45}
-body[data-page="store"] .digital-book strong{display:block;margin-top:.5rem}
-body[data-page="store"] #digital-reader[open]{--bg:#101217;--ink:#f5f5f5}
-body[data-page="store"] #digital-reader[data-theme=paper]{--bg:#f2eee5;--ink:#242120;color-scheme:light}
-body[data-page="store"] #digital-reader[data-theme=night]{--bg:#101013;--ink:#dddce4}
-body[data-page="store"] #digital-reader :is(button,select,summary){min-height:44px}
-body[data-page="store"] #digital-reader progress{accent-color:#d00019}
-body[data-page="preview"] .brand{display:inline-flex;align-items:center;gap:10px;color:#f5f5f5}
-body[data-page="preview"] .brand img{width:36px;height:auto}
-body[data-page="preview"] .intro{margin-top:0;padding-top:clamp(24px,5vw,48px);border-bottom:1px solid #ffda0066}
-body[data-page="preview"] .intro::before{opacity:.7;background-position:left center}
-body[data-page="preview"][data-book="fora-da-planta"] .intro::before{transform:scaleX(-1);filter:hue-rotate(195deg)}
-body[data-page="preview"] .intro p:not(.eyebrow){color:#e1e2e4}
-body[data-page="preview"] .chapter-nav a{border-color:#a48e19;background:#101217;color:#f5f5f5}
-body[data-page="preview"] .chapter-nav a:is(:hover,:focus-visible){background:var(--focus);color:#050608}
-body[data-page="preview"] .reader{background:var(--cream);color:var(--ink);color-scheme:light;box-shadow:0 12px 40px #0008}
-body[data-page="preview"] .cta a{background:var(--red)}
-body[data-page="preview"] .cta a:hover{background:var(--red-hover)}
-body[data-page="preview"] footer{color:var(--muted)}
-@media(max-width:710px){body[data-brand="miani"] .series-nav{gap:4px}body[data-brand="miani"] .series-nav a{width:fit-content}body[data-brand="miani"] .introduction::before{opacity:.7;background-position:35% center}body[data-brand="miani"] .digital-book{gap:12px}}
-@media print{body[data-brand="miani"]{background:#fff;color:#000}body[data-brand="miani"] .intro::before{display:none}body[data-brand="miani"] .reader{background:#fff;color:#000;box-shadow:none}}
+/* MIANI V2 · Evidência em Silêncio */
+body[data-brand="miani"] {
+  --background: #050608;
+  --paper: #f5f5f5;
+  --muted: #b8bcc3;
+  --line: #34383d;
+  --red: #b00015;
+  --red-hover: #c00019;
+  --focus: #ffda00;
+  --cream: #f2eee5;
+  --ink: #242120;
+  --hero-edge: radial-gradient(ellipse at 4% 0%, #500009 0%, transparent 64%);
+  --hero-light: radial-gradient(ellipse at 94% 84%, #031a29 0%, transparent 62%);
+  color-scheme: dark;
+  background: var(--background);
+  color: var(--paper);
+}
+
+body[data-brand="miani"] :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+body[data-brand="miani"] .eyebrow { color: var(--focus); }
+
+body[data-brand="miani"] :is(.masthead, .header) {
+  background: var(--background);
+  border-bottom: 1px solid var(--line);
+}
+
+body[data-brand="miani"] :is(.topline a, .back) {
+  color: var(--paper);
+  text-decoration-color: var(--focus);
+}
+
+body[data-brand="miani"] :is(.introduction, .intro) {
+  position: relative;
+  isolation: isolate;
+  border-bottom: 1px solid #ffda0066;
+  background-image: var(--hero-edge), var(--hero-light);
+}
+
+body[data-brand="miani"] :is(.introduction, .intro)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: url("./assets/miani-evidence-v2.svg") right center / auto 112% no-repeat;
+  mask-image: linear-gradient(90deg, transparent 24%, #000 70%);
+  opacity: 1;
+}
+
+body[data-brand="miani"] .introduction::after {
+  width: 48px;
+  height: 5px;
+  background: repeating-linear-gradient(125deg, var(--focus) 0 5px, transparent 5px 10px);
+}
+
+body[data-brand="miani"] .introduction { padding-inline: clamp(12px, 3vw, 36px); }
+
+body[data-brand="miani"] .series-nav a {
+  width: fit-content;
+  max-width: 100%;
+  border-bottom: 1px solid #777;
+}
+
+body[data-brand="miani"] .series-nav a:is(:hover, :focus-visible) {
+  border-bottom-color: var(--focus);
+}
+
+body[data-brand="miani"] .book-cover-image {
+  box-shadow: 0 16px 32px #0009;
+  border-color: #4d4445;
+}
+
+body[data-brand="miani"] .book-description:first-of-type {
+  border: 0;
+  padding: 0;
+}
+
+body[data-brand="miani"] .digital-book {
+  background: #101217;
+  border: 1px solid var(--line);
+  border-inline-start: 2px solid #0077b6;
+}
+
+body[data-brand="miani"] #combo-helena-ward { border-inline-start-color: var(--focus); }
+
+body[data-brand="miani"] .buy-link {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+body[data-brand="miani"] .buy-link:hover { background: var(--red-hover); }
+
+body[data-brand="miani"] .preview-link { border-color: #a48e19; }
+body[data-brand="miani"] .preview-link:hover {
+  background: var(--focus);
+  color: var(--background);
+}
+
+[data-page="store"] .introduction::before { opacity: .72; }
+[data-page="store"] .digital-book strong { display: block; margin-top: .5rem; }
+
+[data-page="store"] :is(.digital-book a, #meus-livros a, #meus-livros button, #manage summary) {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+[data-page="store"] .digital-book [data-actions] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+[data-page="store"] .digital-book [data-actions] > :first-child,
+[data-page="store"] .digital-book [data-actions] > a + button {
+  margin: 0;
+}
+
+[data-page="store"] .digital-book [data-actions] textarea { font: inherit; }
+
+[data-page="store"] #digital-reader[open] {
+  --bg: #101217;
+  --ink: #f5f5f5;
+}
+
+[data-page="store"] #digital-reader[open][data-theme="paper"] {
+  --bg: #f2eee5;
+  --ink: #242120;
+  --focus: #0077b6;
+  color-scheme: light;
+}
+
+[data-page="store"] #digital-reader[open][data-theme="night"] {
+  --bg: #101013;
+  --ink: #dddce4;
+}
+
+[data-page="store"] #digital-reader :is(button, select, summary) { min-height: 44px; }
+[data-page="store"] #digital-reader progress { accent-color: #d00019; }
+
+body[data-page="preview"] {
+  --hero-edge: radial-gradient(ellipse at 91% 3%, #500009 0%, transparent 70%);
+  --hero-light: radial-gradient(ellipse at 67% 45%, #d0001922 0%, transparent 62%);
+}
+
+body[data-book="fora-da-planta"] {
+  --hero-edge: radial-gradient(ellipse at 91% 3%, #031a29 0%, transparent 70%);
+  --hero-light: radial-gradient(ellipse at 90% 28%, #0077b642 0%, transparent 62%);
+}
+
+[data-page="preview"] .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+[data-page="preview"] .brand img { width: 36px; height: auto; }
+
+[data-page="preview"] .intro {
+  margin-top: 0;
+  padding-top: clamp(24px, 5vw, 48px);
+}
+
+[data-page="preview"] .intro p:not(.eyebrow) { color: #e1e2e4; }
+
+[data-page="preview"] .chapter-nav a {
+  border-color: #a48e19;
+  background: #101217;
+  color: #f5f5f5;
+}
+
+[data-page="preview"] .chapter-nav a:is(:hover, :focus-visible) {
+  background: var(--focus);
+  color: var(--background);
+}
+
+[data-page="preview"] .reader {
+  --focus: #0077b6;
+  background: var(--cream);
+  color: var(--ink);
+  color-scheme: light;
+  box-shadow: 0 12px 40px #0008;
+}
+
+[data-page="preview"] .chapter-heading h2:not(.chapter-number) { color: #685d54; }
+
+[data-page="preview"] .cta a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  background: var(--red);
+}
+
+[data-page="preview"] .cta a:hover { background: var(--red-hover); }
+[data-page="preview"] footer { color: var(--muted); }
+
+@media (max-width: 710px) {
+  body[data-brand="miani"] :is(.introduction, .intro)::before {
+    background-position: 84% center;
+    mask-image: linear-gradient(90deg, transparent 37%, #000);
+    opacity: .48;
+  }
+  body[data-brand="miani"] .digital-book { gap: 12px; }
+}
+
+@media (max-width: 400px) {
+  [data-page="store"] .digital-book:not(#combo-helena-ward) {
+    grid-template-columns: minmax(54px, 24%) minmax(0, 1fr);
+  }
+  [data-page="store"] .digital-book :is(a, button) { overflow-wrap: anywhere; }
+}
+
+@media (forced-colors: active) {
+  body[data-brand="miani"] :is(.introduction, .intro)::before,
+  body[data-brand="miani"] .introduction::after { display: none; }
+}
+
+@media print {
+  body[data-brand="miani"],
+  body[data-brand="miani"] :is(.introduction, .intro, .reader) {
+    background: #fff;
+    color: #000;
+    box-shadow: none;
+  }
+  body[data-brand="miani"] :is(.introduction, .intro)::before,
+  body[data-brand="miani"] .introduction::after { display: none; }
+  [data-page="preview"] .intro p { color: #000 !important; }
+}
