@@ -232,3 +232,30 @@ body[data-book="fora-da-planta"] {
   body[data-brand="miani"] .introduction::after { display: none; }
   [data-page="preview"] .intro p { color: #000 !important; }
 }
+
+/* Refinamento da vitrine — somente catálogo e loja digital. */
+@media screen {
+body[data-brand="miani"]:is([data-page="catalog"],[data-page="store"]) .introduction{background-color:#101217;background-image:none;padding:clamp(20px,4vw,48px);border-bottom:1px solid #34383d;border-inline-start:3px solid #b00015}
+body[data-brand="miani"]:is([data-page="catalog"],[data-page="store"]) .introduction::before{opacity:.35;mask-image:linear-gradient(90deg,transparent 40%,#000)}
+[data-page="catalog"] .featured-book{grid-template-columns:minmax(180px,300px) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center}
+[data-page="catalog"] .book-cover-wrap{width:min(100%,300px)}
+[data-page="catalog"] .book-detail{padding-top:0}
+[data-page="catalog"] .book-detail h2{font-size:clamp(2rem,4.5vw,3.5rem)}
+[data-page="catalog"] .book-actions{gap:8px}
+[data-page="catalog"] .book-actions a[href*="leitura-online.html"]{background:#b00015;color:#fff;border-color:#b00015}
+[data-page="catalog"] .book-actions .buy-link{background:#101217;border-color:#68717b;color:#f5f5f5}
+[data-page="catalog"] .book-actions a:hover{border-color:#ffda00}
+[data-page="catalog"] .digital-book{border-inline-start-color:#ffda00}
+[data-page="store"] .digital-books{grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-page="store"] .digital-book{grid-template-columns:minmax(70px,28%) minmax(0,1fr);min-width:0;border-inline-start-color:#b00015;gap:clamp(12px,2vw,24px)}
+[data-page="store"] .digital-book>div{min-width:0}
+[data-page="store"] .digital-book>img{border:1px solid #34383d}
+[data-page="store"] .digital-book [data-actions]{flex-direction:column;align-items:stretch}
+[data-page="store"] .digital-book [data-actions] :is(a,button,textarea){max-width:100%;overflow-wrap:anywhere}
+[data-page="store"] .digital-book [data-actions] .preview-link{width:fit-content;background:#101217}
+[data-page="store"] .digital-book [data-actions] .preview-link:hover{background:#ffda00;color:#050608}
+[data-page="store"] #shelf article{min-width:0;padding:16px;background:#101217;border:1px solid #34383d}
+[data-page="store"] #shelf article>div{min-width:0;flex:1}
+@media(max-width:710px){[data-page="catalog"] .featured-book{grid-template-columns:1fr;gap:22px}[data-page="catalog"] .book-cover-wrap{width:min(70%,240px)}[data-page="store"] .digital-books{grid-template-columns:1fr}}
+@media(max-width:400px){[data-page="store"] .digital-book:not(#combo-helena-ward){grid-template-columns:minmax(54px,24%) minmax(0,1fr)}}
+}
