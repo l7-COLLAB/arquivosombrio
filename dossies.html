@@ -289,7 +289,7 @@
     <link rel="stylesheet" href="css/editorias-identidade-20261018.css?v=2-compacto">
 <link rel="stylesheet" href="css/acessibilidade-publica-20261018.css?v=1">
 <link rel="stylesheet" href="css/vitrine-dossies-20261215.css?v=1">
-<link rel="stylesheet" href="css/dossies-editorial-v2.css?v=3">
+<link rel="stylesheet" href="css/dossies-editorial-v2.css?v=4">
 </head>
 
 
@@ -844,12 +844,13 @@
                      PESQUISA E FILTROS DOS DOSSIÊS
                      ======================================================== -->
 
-                <div class="archive-search-panel">
+                <div class="archive-search-panel dossies-v2-search-panel" role="search" aria-label="Pesquisar e filtrar dossiês">
 
 
                     <!-- PESQUISA -->
 
-                    <div class="archive-search">
+                    <div class="dossies-v2-search-toolbar">
+<div class="archive-search">
 
 
                         <i class="fa-solid fa-magnifying-glass"></i>
@@ -877,93 +878,14 @@
 
 
                     </div>
-
-
-
-                    <!-- FILTROS PRINCIPAIS -->
-
-                    <div
-                        class="quick-filters"
-                        id="filtros-rapidos"
-                    >
-
-
-                        <button
-                            type="button"
-                            class="filter-chip active"
-                            data-filtro="todos"
-                        >
-                            Todos
-                        </button>
-
-
-                        <button
-                            type="button"
-                            class="filter-chip"
-                            data-filtro="solucionado"
-                        >
-                            Solucionados
-                        </button>
-
-
-                        <button
-                            type="button"
-                            class="filter-chip"
-                            data-filtro="nao-solucionado"
-                        >
-                            Não solucionados
-                        </button>
-
-
-                        <button
-                            type="button"
-                            class="filter-chip"
-                            data-filtro="serial-killer"
-                        >
-                            Serial Killers
-                        </button>
-
-
-                        <button
-                            type="button"
-                            class="filter-chip"
-                            data-filtro="crime-familiar"
-                        >
-                            Crimes Familiares
-                        </button>
-
-
-                        <button
-                            type="button"
-                            class="filter-chip"
-                            data-filtro="desaparecimento"
-                        >
-                            Desaparecimentos
-                        </button>
-
-
-                        <button
-                            type="button"
-                            class="filter-chip"
-                            data-filtro="misterio"
-                        >
-                            Mistérios
-                        </button>
-
-
-                    </div>
-
-
-
-                    <!-- CONTROLES -->
-
-                    <div class="archive-filter-actions">
+<div class="archive-filter-actions">
 
 
                         <button
                             type="button"
                             class="advanced-filter-button"
                             id="abrir-filtros-avancados"
+                            aria-expanded="false" aria-controls="filtros-avancados"
                         >
 
                             <i class="fa-solid fa-sliders"></i>
@@ -1008,8 +930,84 @@
 
 
                     </div>
+</div>
+
+<!-- FILTROS PRINCIPAIS -->
+
+                    <div
+                        class="quick-filters"
+                        id="filtros-rapidos" role="group" aria-label="Filtros rápidos"
+                    >
 
 
+                        <button
+                            type="button"
+                            class="filter-chip active" aria-pressed="true"
+                            data-filtro="todos"
+                        >
+                            Todos
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="filter-chip" aria-pressed="false"
+                            data-filtro="solucionado"
+                        >
+                            Solucionados
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="filter-chip" aria-pressed="false"
+                            data-filtro="nao-solucionado"
+                        >
+                            Não solucionados
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="filter-chip" aria-pressed="false"
+                            data-filtro="serial-killer"
+                        >
+                            Serial Killers
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="filter-chip" aria-pressed="false"
+                            data-filtro="crime-familiar"
+                        >
+                            Crimes Familiares
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="filter-chip" aria-pressed="false"
+                            data-filtro="desaparecimento"
+                        >
+                            Desaparecimentos
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="filter-chip" aria-pressed="false"
+                            data-filtro="misterio"
+                        >
+                            Mistérios
+                        </button>
+
+
+                    </div>
+
+
+
+                    
 
                     <!-- FILTROS AVANÇADOS -->
 
@@ -1187,16 +1185,7 @@
                         </div>
 
 
-                        <button
-                            type="button"
-                            class="reset-filters-button"
-                            id="resetar-filtros"
-                        >
-
-                            <i class="fa-solid fa-rotate-left"></i>
-                            Limpar filtros
-
-                        </button>
+                        
 
 
                     </div>
@@ -1205,7 +1194,8 @@
 
                     <!-- CONTADOR -->
 
-                    <div class="archive-results-bar">
+                    <div class="dossies-v2-results-row">
+<div class="archive-results-bar" role="status" aria-live="polite" aria-atomic="true">
 
 
                         <p>
@@ -1232,7 +1222,18 @@
                     </div>
 
 
-                </div>
+                <button
+                            type="button"
+                            class="reset-filters-button"
+                            id="resetar-filtros"
+                        >
+
+                            <i class="fa-solid fa-rotate-left"></i>
+                            Limpar filtros
+
+                        </button>
+</div>
+</div>
 
                 <div class="dossies-v2-section-label dossies-v2-list-label">
                     <h2>Arquivos publicados</h2>
@@ -2272,6 +2273,7 @@
     <script src="js/public-suggestion.js?v=1" defer></script>
     <script src="js/filtros.js?v=case-tracking-20261006-2" defer></script>
     <script src="js/dossies-featured-v2.js?v=1" defer></script>
+    <script src="js/dossies-filters-v2.js?v=1" defer></script>
 
 <script>
   if ('serviceWorker' in navigator) {
