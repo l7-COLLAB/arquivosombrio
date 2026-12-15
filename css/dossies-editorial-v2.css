@@ -149,3 +149,68 @@
 @media(prefers-reduced-motion:reduce) {
   .archive-page #casos #grid-casos .case-card {transition:none}
 }
+
+/* Etapa 5 — índice editorial, sem aparência de formulário administrativo. */
+.archive-page #casos .dossies-v2-search-panel {
+  display:flex;flex-direction:column;gap:14px;background:transparent;
+  border:0;padding:0;margin:0 0 24px;min-width:0;
+}
+.archive-page #casos .dossies-v2-search-toolbar {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;
+}
+.archive-page #casos .dossies-v2-search-panel .archive-search {margin:0;min-width:0}
+.archive-page #casos .dossies-v2-search-panel .archive-search input {
+  background:#12100e;border:1px solid var(--v2-rule);border-radius:2px;
+  min-height:48px;width:100%;font:400 .88rem/1.5 "Libre Baskerville",Georgia,serif;
+}
+.archive-page #casos .dossies-v2-search-panel .clear-search-button {min-width:44px;min-height:44px;right:2px}
+.archive-page #casos .dossies-v2-search-panel .archive-search input {padding-right:50px}
+.archive-page #casos .dossies-v2-search-panel .archive-filter-actions {
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;min-width:0;
+}
+.archive-page #casos .dossies-v2-search-panel :is(.advanced-filter-button,.archive-order) {
+  min-height:48px;background:#12100e;border:1px solid var(--v2-rule);border-radius:2px;
+  color:var(--v2-paper);font:500 .75rem/1.4 "DM Mono",monospace;
+}
+.archive-page #casos .dossies-v2-search-panel .advanced-filter-button[aria-expanded="true"] {border-color:var(--v2-red)}
+.archive-page #casos .dossies-v2-search-panel .advanced-filter-button[aria-expanded="true"] #icone-filtros {transform:rotate(180deg)}
+.archive-page #casos .dossies-v2-search-panel .advanced-filter-button[data-active-count]:not([data-active-count=""])::after {
+  content:attr(data-active-count);color:var(--v2-paper);background:#7f1717;padding:2px 5px;
+}
+.archive-page #casos .dossies-v2-search-panel .quick-filters {
+  display:flex;flex-wrap:wrap;gap:4px 12px;margin:0;padding:0 0 4px;border-bottom:1px solid var(--v2-rule);
+}
+.archive-page #casos .dossies-v2-search-panel .filter-chip {
+  display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;
+  background:none;border:0;border-bottom:2px solid transparent;border-radius:0;
+  color:var(--v2-muted);font:500 .76rem/1.4 "DM Mono",monospace;opacity:1;
+}
+.archive-page #casos .dossies-v2-search-panel .filter-chip.active {
+  color:var(--v2-paper);background:none;border-bottom-color:var(--v2-red);
+}
+.archive-page #casos .dossies-v2-search-panel .advanced-filters[hidden],
+.archive-page #casos .dossies-v2-search-panel .reset-filters-button[hidden] {display:none!important}
+.archive-page #casos .dossies-v2-search-panel .advanced-filters:not([hidden]) {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));
+  gap:12px;background:#12100e;border:1px solid var(--v2-rule);padding:16px;margin:0;
+}
+.archive-page #casos .dossies-v2-search-panel :is(.advanced-filter-field,.tracking-filter) {
+  display:flex;flex-direction:column;gap:6px;margin:0;min-width:0;
+}
+.archive-page #casos .dossies-v2-search-panel :is(.advanced-filter-field label,.tracking-filter span) {
+  color:var(--v2-muted);font:500 .68rem/1.4 "DM Mono",monospace;text-transform:uppercase;
+}
+.archive-page #casos .dossies-v2-search-panel .advanced-filters select {width:100%;min-height:44px}
+.archive-page #casos .dossies-v2-search-panel .dossies-v2-results-row {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px}
+.archive-page #casos .dossies-v2-search-panel .archive-results-bar {display:flex;flex:1 1 220px;gap:6px 16px;flex-wrap:wrap;align-items:center;justify-content:space-between;border:0;margin:0;padding:0;font-size:.75rem}
+.archive-page #casos .dossies-v2-search-panel .active-filter-indicator {border:0;padding:0;background:none;color:var(--v2-muted);font-size:.65rem}
+.archive-page #casos .dossies-v2-search-panel .reset-filters-button {background:none;border:0;color:var(--v2-red);padding:8px;min-height:44px;margin:0}
+@media(max-width:800px){
+  .archive-page #casos .dossies-v2-search-toolbar {grid-template-columns:minmax(0,1fr)}
+  .archive-page #casos .dossies-v2-search-panel .archive-filter-actions {justify-content:flex-start}
+}
+@media(max-width:480px){
+  .archive-page #casos .dossies-v2-search-panel .archive-filter-actions > * {flex:1 1 140px;min-width:0;max-width:100%}
+  .archive-page #casos .dossies-v2-search-panel .quick-filters {gap:2px 10px}
+  .archive-page #casos .dossies-v2-search-panel .filter-chip {font-size:.72rem}
+}
