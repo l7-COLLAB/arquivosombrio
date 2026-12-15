@@ -7,9 +7,9 @@
   <link rel="icon" href="../../favicon.ico">
   <link rel="stylesheet" href="../../edicoes/miani-public.css?v=20261214">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0" defer></script>
-  <script src="./leitura-online.js?v=mp-orders-1" defer></script>
+  <script src="./leitura-online.js?v=pos-venda-1" defer></script>
   <title>Edições digitais | Painel MIANI</title>
-</head>
+<style>#support article,#supplier{border:1px solid #837568;padding:1rem;margin:1rem 0;overflow-wrap:anywhere}#support p{white-space:pre-wrap}#support textarea,#supplier input{width:100%;display:block;box-sizing:border-box;padding:.6rem;margin:.5rem 0;font:inherit}#support button,#supplier button,#reload{cursor:pointer;padding:.7rem}</style></head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   <header class="masthead">
@@ -21,17 +21,26 @@
   <main id="conteudo" class="digital-admin">
     <header class="introduction">
       <h1>Edições digitais</h1>
-      <p>Gerencie os livros e o combo digital. O Mercado Pago confirma o Pix automaticamente. Ative as ofertas somente após validar a integração.</p>
+      <p>Gerencie os livros e o combo digital. O Mercado Pago confirma o Pix automaticamente. </p>
     </header>
     <p id="admin-notice" role="status">Validando acesso administrativo…</p>
     <div id="digital-workspace" hidden>
+<section><h2>Atendimento ao leitor</h2>
+<p>Priorize desistências. Confira titularidade, referência, valor e eventuais devoluções no Mercado Pago. Solicite a devolução devida imediatamente na operação original e confira a atualização do acesso. Responder aqui apenas publica a mensagem na conta do leitor. Responda em até cinco dias. Monitore também o e-mail da loja.</p>
+<button id="reload">Atualizar atendimentos</button><p role="status" id="queue"></p><div id="support"></div></section>
+<details><summary>Identificação pública do fornecedor</summary>
+<form id="supplier"><p>Os três campos serão públicos na loja e nos termos. Cadastre somente dados autorizados para publicação.</p>
+<label>Nome empresarial ou civil<input name="seller" required minlength="3" maxlength="160"></label>
+<label>CPF ou CNPJ aplicável<input name="registration" required maxlength="50"></label>
+<label>Endereço completo do fornecedor<input name="address" required minlength="10" maxlength="300"></label>
+<button>Publicar dados na loja</button><p role="status"></p></form></details>
       <section aria-labelledby="offers-heading">
         <h2 id="offers-heading">Configuração dos livros</h2>
         <div id="digital-offers"></div>
       </section>
       <section aria-labelledby="orders-heading">
         <h2 id="orders-heading">Últimos pedidos Pix</h2>
-        <p>Compare o identificador EndToEnd, o valor e o crédito recebido no extrato bancário antes de liberar o livro.</p>
+        <p>Confira a situação no Mercado Pago e no histórico. A liberação depende da confirmação automática.</p>
         <button id="digital-refresh" class="preview-link" type="button">Atualizar pedidos</button>
         <ul id="digital-orders"></ul>
       </section>
