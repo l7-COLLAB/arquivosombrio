@@ -70,7 +70,8 @@
       const allowed = !reduced.matches && !lowPower;
       bg.dataset.motion = ready && allowed && visible && !paused && !document.hidden ? "on" : "off";
       toggle.hidden = !ready || !allowed;
-      toggle.textContent = paused ? "Retomar fundo" : "Pausar fundo";
+      toggle.setAttribute("aria-label", paused ? "Retomar animação do fundo" : "Pausar animação do fundo");
+      toggle.title = paused ? "Retomar animação" : "Pausar animação";
       toggle.setAttribute("aria-pressed", String(paused));
     };
     toggle.addEventListener("click", () => { paused = !paused; sync(); });
