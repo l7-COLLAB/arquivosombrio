@@ -43,3 +43,6 @@ verify_jwt = false # availability is public; playback requires a verified user J
 
 [functions.public-contribution-submit]
 verify_jwt = false # bounded public suggestion/metric ingestion with atomic rate limits
+
+[functions.miani-support-mail]
+verify_jwt = false # private scheduler token is required in the handler

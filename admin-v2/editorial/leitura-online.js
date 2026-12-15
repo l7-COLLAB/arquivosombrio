@@ -139,10 +139,18 @@
       const out=get("support"),note=get("queue");
       const {data,error}=await client.from("miani_support").select("*,miani_pix_orders(book_slug,amount_cents,status,mp_order_id)").order("answered_at",{ascending:false,nullsFirst:true}).order("created_at");
       if(error){note.textContent="Falha ao atualizar a fila.";return}
-      note.textContent=data.filter(t=>!t.answered_at).length+" aguardando resposta · "+new Date().toLocaleString("pt-BR");
+      const priority = ticket => !ticket.answered_at && ["Reembolso", "Arrependimento"].includes(ticket.topic);
+      const pending = data.filter(t => !t.answered_at);
+      note.textContent = pending.length + " aguardando resposta · " +
+        pending.filter(priority).length + " com prioridade financeira · " + new Date().toLocaleString("pt-BR");
       out.replaceChildren();
-      for(const t of data){
+      for (const t of data.sort((a, b) => Number(priority(b)) - Number(priority(a)))) {
         const a=document.createElement("article"),o=t.miani_pix_orders;
+        if (priority(t)) {
+          const tag = document.createElement("strong");
+          tag.textContent = "Prioridade financeira";
+          a.append(tag);
+        }
         const line=s=>{const p=document.createElement("p");p.textContent=s;a.append(p)};
         line(t.topic+" · "+new Date(t.created_at).toLocaleString("pt-BR")+" · "+(t.answered_at?"Respondido":"Responder até "+new Date(Date.parse(t.created_at)+432000000).toLocaleString("pt-BR")));
         line("Protocolo "+t.id+" · Conta "+t.buyer);
