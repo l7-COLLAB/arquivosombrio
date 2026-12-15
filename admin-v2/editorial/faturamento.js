@@ -99,9 +99,11 @@
    }
    $("csv").hidden=false;$("csv").disabled=!count;
  }
- function clear(){
+ function clear(requireAdmin=false){
    version++;report=null;exportRows=null;$("view").hidden=true;$("csv").hidden=true;
-   set("status","Entre pelo painel com uma conta administrativa.");
+   $("finance-access").hidden=!requireAdmin;
+   $("status").hidden=requireAdmin;
+   set("status","");
  }
  async function load(){
    clear();const seq=version;
@@ -109,7 +111,7 @@
    try{
      const {data:{user}}=await client.auth.getUser();
      if(seq!==version)return;
-     if(user?.app_metadata?.role!=="admin"){clear();return}
+     if(user?.app_metadata?.role!=="admin"){clear(true);return}
      const {data,error}=await client.rpc("miani_revenue_daily");
      if(seq!==version)return;
      if(error||!Array.isArray(data?.rows))throw Error();
@@ -128,7 +130,7 @@
  range.onchange=()=>{end.setCustomValidity("");preset()};
  $("refresh").onclick=load;
  client.auth.onAuthStateChange((event,session)=>{
-   if(event==="SIGNED_OUT"||!session||session.user?.app_metadata?.role!=="admin")clear();
+   if(event==="SIGNED_OUT"||!session||session.user?.app_metadata?.role!=="admin")clear(true);
    else if(event==="SIGNED_IN"||event==="INITIAL_SESSION")setTimeout(load,0)
  });
  window.addEventListener("pageshow",e=>{if(e.persisted)load()});
