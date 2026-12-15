@@ -8,7 +8,7 @@
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="./miani-public.css?v=20261214">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0" defer></script>
-  <script src="./leitura-online.js?v=mp-trial-2" defer></script>
+  <script src="./leitura-online.js?v=miani-shelf-1" defer></script>
   <title>Leitura online | MIANI Editora</title>
 <style>
 body:has(#digital-reader[open]){overflow:hidden}
@@ -29,6 +29,17 @@ body:has(#digital-reader[open]){overflow:hidden}
 #digital-reader progress{position:absolute;top:0;width:100%;height:3px;accent-color:#bd4945}
 #digital-reader #page{width:auto}#prose h2{color:inherit;font:1.45em Georgia;text-align:center;margin:1em auto}#digital-reader select option{background:var(--bg);color:var(--ink)}
 @media(max-width:600px){#digital-reader strong{width:100%;text-align:center}#digital-reader[open]{font-size:14px}}
+#meus-livros{border-block:1px solid var(--line);padding:1.5rem 0;margin:2rem auto;scroll-margin-top:1rem}
+#meus-livros h2{font:2rem Georgia;margin:.6em 0}
+#shelf{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:center}
+#shelf article{display:flex;gap:1rem;align-items:center}
+#shelf img{width:25%;height:auto}
+#shelf progress{display:block;accent-color:#ce4050;width:100%;height:6px;margin:1em 0}
+#meus-livros button{cursor:pointer;color:inherit;background:transparent;border:1px solid currentColor;padding:10px 14px;width:fit-content}
+#meus-livros h3{font:1.3rem Georgia;margin:.6em 0}
+#manage summary{cursor:pointer;padding:1rem 0}
+#devices div{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin:.6rem 0}
+#meus-livros p{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -42,9 +53,19 @@ body:has(#digital-reader[open]){overflow:hidden}
   <main id="conteudo">
     <section class="introduction">
       <h1>Leitura online</h1>
-      <p>Série Helena Ward, de Letícia Sandri. A compra do impresso na UICLAP é separada. A leitura online fica vinculada à sua conta após a aprovação do Pix. O progresso fica salvo neste navegador.</p>
+      <p>Série Helena Ward, de Letícia Sandri. A compra do impresso na UICLAP é separada. A leitura online fica vinculada à sua conta após a aprovação do Pix. A posição de leitura acompanha sua conta em até três navegadores.</p>
     </section>
     <p id="digital-notice" role="status"></p>
+    <section id="meus-livros" aria-labelledby="library-title">
+      <p class="eyebrow">MIANI · ÁREA DO LEITOR</p>
+      <h2 id="library-title">Meus livros</h2>
+      <div id="shelf"></div>
+      <details id="manage" hidden><summary>Dispositivos e histórico de compras</summary>
+        <h3>Dispositivos de leitura</h3><div id="devices"></div>
+        <h3>Histórico de compras</h3><div id="history"></div>
+      </details>
+    </section>
+    <h2>Catálogo digital</h2>
     <section class="digital-books" aria-label="Edições digitais">
       <article class="digital-book" id="os-dias-de-outubro">
         <img src="./assets/os-dias-de-outubro-capa-original.jpg" alt="" width="762" height="1096">
@@ -86,7 +107,7 @@ body:has(#digital-reader[open]){overflow:hidden}
         </details>
         <button id="digital-close">Fechar</button>
       </header>
-      <div id="sheet" tabindex="0"><div id="prose"></div></div>
+      <div id="sheet" tabindex="0"><small role="status" id="sync-status"></small><div id="prose"></div></div>
       <footer><button id="prev" aria-label="Seção anterior">←</button>
         <select id="page" aria-label="Sumário"></select>
         <button id="next" aria-label="Próxima seção">→</button>
@@ -96,3 +117,4 @@ body:has(#digital-reader[open]){overflow:hidden}
   </main>
 </body>
 </html>
+

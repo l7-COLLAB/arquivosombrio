@@ -35,7 +35,7 @@
   el("focus-mode").onclick = e => {
     e.target.textContent = reader.classList.toggle("focus") ? "Sair do foco" : "Modo foco";
   };
-  reader.oncancel = e => { e.preventDefault(); closeReader(); };
+  reader.oncancel = e => { e.preventDefault(); closeReader();refresh(); };
   el("prev").onclick = () => show(current-1);
   el("next").onclick = () => show(current+1);
   page.onchange = () => show(Number(page.value));
@@ -43,7 +43,86 @@
   const count = slug => slug === "fora-da-planta" ? 34 : 33;
   const label = (slug,n) => n===1 ? "Prólogo" : n===count(slug) ? "Epílogo" : "Capítulo "+(n-1);
 
-  async function show(number,offset=0) {
+  let syncTimer, pending, syncQueue=Promise.resolve();
+  function device(){
+    let id=localStorage.getItem("miani-device-v1");
+    if(!id){id=crypto.randomUUID();localStorage.setItem("miani-device-v1",id);}
+    return id;
+  }
+  function deviceLabel(){
+    const a=navigator.userAgent;
+    const browser=/Edg/.test(a)?"Edge":/Firefox|FxiOS/.test(a)?"Firefox":/Chrome|CriOS/.test(a)?"Chrome":/Safari/.test(a)?"Safari":"Navegador";
+    return browser+" · "+(/iPhone/.test(a)?"iPhone":/iPad/.test(a)?"iPad":/Android/.test(a)?"Android":/Windows/.test(a)?"Windows":/Mac/.test(a)?"Mac":"Computador");
+  }
+  function params(){return {p_book:currentBook,p_section:current,p_device:device(),p_label:deviceLabel()};}
+  function flush(){
+    clearTimeout(syncTimer);
+    if(!pending)return syncQueue;
+    const job=pending;pending=null;
+    syncQueue=syncQueue.then(async()=>{
+      if(activeUser!==job.owner)return;
+      const {data,error}=await client.rpc("miani_reader",job.args);
+      if(error || !data?.saved) throw Error();
+    }).catch(()=>{el("sync-status").textContent="Progresso salvo apenas neste navegador.";});
+    return syncQueue;
+  }
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)flush();});
+  function line(parent,tag,text){
+    const n=document.createElement(tag);n.textContent=text;parent.append(n);return n;
+  }
+  async function library(user,orders,version){
+    const shelf=el("shelf"),devices=el("devices"),history=el("history");
+    [shelf,devices,history].forEach(n=>n.replaceChildren());
+    el("manage").hidden=!user;
+    if(!user){
+      const a=line(shelf,"a","Entrar para ver meus livros ↗");
+      a.href="../index.html#forum-auth-area";a.target="_blank";a.rel="noopener";
+      shelf.append(button("Já entrei",refresh));return;
+    }
+    await flush();
+    const [list,progress]=await Promise.all([
+      client.from("miani_devices").select("id,label,last_seen").order("last_seen",{ascending:false}),
+      client.from("miani_progress").select("book_slug,section_no,position,updated_at").eq("owner_id",user.id)
+    ]);
+    if(version!==refreshVersion)return;
+    const approved=orders.filter(o=>o.status==="approved");
+    for(const card of cards){
+      const slug=card.id;
+      if(slug===combo||!approved.some(o=>[slug,combo].includes(o.book_slug)))continue;
+      const key="miani-section:"+user.id+":"+slug;
+      const local=read(key);
+      const cloud=progress.data?.find(p=>p.book_slug===slug);
+      if(cloud&&(!local?.time||Date.parse(cloud.updated_at)>=local.time))
+        save(key,{n:cloud.section_no,ratio:Number(cloud.position),time:Date.parse(cloud.updated_at)});
+      const saved=read(key),title=card.querySelector("h2").textContent;
+      const row=document.createElement("article");shelf.append(row);
+      const img=card.querySelector("img").cloneNode();row.append(img);
+      const body=document.createElement("div");row.append(body);
+      line(body,"h3",title);
+      const pct=saved?Math.min(100,Math.floor(100*(saved.n-1+(saved.ratio||0))/count(slug))):0;
+      line(body,"p",saved?label(slug,saved.n)+" · "+pct+"% da leitura por seções":"Disponível para leitura");
+      const bar=line(body,"progress","");bar.max=100;bar.value=pct;bar.setAttribute("aria-label","Progresso de "+title);
+      body.append(button(saved?"Continuar leitura":"Começar leitura",()=>prepareReader(slug,title,key)));
+    }
+    if(!shelf.children.length)line(shelf,"p","Seus livros aparecerão aqui após a confirmação do Pix.");
+    if(progress.error)line(shelf,"p","Não foi possível consultar o progresso da conta.");
+    line(devices,"p",list.error?"Não foi possível carregar os dispositivos.":list.data.length+" de 3 vagas ocupadas. Cada navegador ou perfil conta como um dispositivo.");
+    for(const d of list.data||[]){
+      const row=line(devices,"div",d.label+" · "+new Date(d.last_seen).toLocaleString("pt-BR"));
+      row.append(button("Remover",async()=>{
+        if(!confirm("Remover este navegador da lista de leitura? A vaga ficará livre."))return;
+        const {error}=await client.from("miani_devices").delete().eq("id",d.id);
+        if(error)line(devices,"p","Não foi possível remover. Tente novamente.");else refresh();
+      }));
+    }
+    for(const o of orders){
+      const title=o.book_slug===combo?"Combo Helena Ward":el(o.book_slug)?.querySelector("h2")?.textContent;
+      line(history,"p",[new Date(o.created_at).toLocaleDateString("pt-BR"),title,formatPrice.format(o.amount_cents/100),({approved:"Aprovado",pending:"Em análise",awaiting_payment:"Aguardando Pix",cancelled:"Cancelado ou devolvido",rejected:"Recusado"})[o.status]].join(" · "));
+    }
+    if(!orders.length)line(history,"p","Nenhuma compra registrada.");
+  }
+  async function show(number,offset=0,ratio=null) {
+    flush();
     if (!reader.open) return;
     const id=++renderId;
     const total=count(currentBook);
@@ -55,9 +134,15 @@
     sheet.onscroll=null;
     prose.textContent="Carregando…";
     try {
-      const {data,error}=await client.rpc("miani_read_section",{p_book:currentBook,p_section:current});
+      const {data,error}=await client.rpc("miani_reader",params());
       if (id!==renderId) return;
       if (error) throw error;
+      if(data?.limit){
+        closeReader();await refresh();
+        el("manage").open=true;el("manage").scrollIntoView();
+        notice.textContent="Limite de três dispositivos atingido. Remova um navegador para ler aqui.";
+        return;
+      }
       if (!data?.paragraphs?.length) {
         closeReader();
         cards.forEach(card=>{card.querySelector("[data-actions]").replaceChildren();card.querySelector("[data-state]").textContent="";});
@@ -73,8 +158,14 @@
         if(text==="⁂") p.style.textAlign="center";
         return p;
       }));
-      sheet.scrollTop=offset;
-      sheet.onscroll=()=>save(progressKey,{n:current,offset:sheet.scrollTop});
+      el("sync-status").textContent="";
+      sheet.scrollTop=ratio==null?offset:ratio*Math.max(0,sheet.scrollHeight-sheet.clientHeight);
+      sheet.onscroll=()=>{
+        const position=Math.max(0,Math.min(1,sheet.scrollTop/Math.max(1,sheet.scrollHeight-sheet.clientHeight)));
+        save(progressKey,{n:current,ratio:position,time:Date.now()});
+        pending={owner:activeUser,args:{...params(),p_position:position}};
+        clearTimeout(syncTimer);syncTimer=setTimeout(flush,650);
+      };
       sheet.onscroll();
     } catch {
       if(id!==renderId) return;
@@ -84,6 +175,7 @@
   }
 
   function closeReader() {
+    flush();
     renderId++;
     sheet.onscroll=null;
     prose.replaceChildren();
@@ -127,7 +219,7 @@
     settings(read(prefKey)||read("as-novel-reader-v1"));
     reader.showModal();
     const saved=read(key);
-    show(Number(saved?.n)||1,Number(saved?.offset)||0);
+    show(Number(saved?.n)||1,Number(saved?.offset)||0,saved?.ratio);
   }
 
   function checkout(book,state,actions,resume=false){
@@ -202,14 +294,16 @@
       const trialLink=new URLSearchParams(location.search).get("oferta")==="teste-pix";
       const [catalog, orders, trial] = await Promise.all([
         client.from("miani_digital_books").select("slug,price_cents").eq("on_sale", true),
-        user ? client.from("miani_pix_orders").select("id,book_slug,status,amount_cents").eq("buyer_id", user.id)
-          .neq("status", "cancelled").order("created_at", { ascending: false }) : { data: [] },
+        user ? client.from("miani_pix_orders").select("id,book_slug,status,amount_cents,created_at").eq("buyer_id", user.id)
+          .order("created_at", { ascending: false }) : { data: [] },
         trialLink && user?.app_metadata?.role==="admin" ?
           client.from("miani_private_trial").select("expires_at").eq("buyer_id",user.id) : {data:[]}
       ]);
       if (version !== refreshVersion) return;
       if (catalog.error || orders.error) throw catalog.error || orders.error;
       notice.textContent = "";
+      await library(user,orders.data,version);
+      if(version!==refreshVersion)return;
       for (const card of cards) {
         const slug = card.id;
         const title = card.querySelector("h2").textContent;
@@ -220,7 +314,7 @@
         const price=card.querySelector("strong");
         if(trialCard && price) price.textContent=trialAllowed?"Teste privado · R$ 1,00":"Digital · R$ 25,89";
         const book = catalog.data.find(item => item.slug === slug);
-        const order = orders.data.find(item => item.book_slug === slug && item.status !== "rejected");
+        const order = orders.data.find(item => item.book_slug === slug && !["cancelled","rejected"].includes(item.status));
         actions.replaceChildren();
         const bundle=orders.data.find(o=>o.book_slug===combo && o.status==="approved");
         const individual=orders.data.some(o=>o.book_slug!==combo && o.status==="approved");
@@ -280,9 +374,11 @@
     if (event === "SIGNED_OUT" || (event === "SIGNED_IN" && session?.user?.id !== activeUser)) {
       closeReader();
       refreshVersion++;
+      ["shelf","devices","history"].forEach(id=>el(id).replaceChildren());
       cards.forEach(card=>card.querySelector("[data-actions]").replaceChildren());
       setTimeout(refresh, 0);
     }
   });
   await refresh();
 })();
+
