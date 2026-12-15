@@ -1,0 +1,43 @@
+/* Camada exclusivamente decorativa da Hero existente. */
+.home-page #inicio .hero-archive-bg {
+  position:absolute; inset:0; z-index:-1; overflow:hidden;
+  pointer-events:none; opacity:0; display:grid;
+  align-content:center; gap:10px;
+}
+.home-page #inicio .hero-archive-bg[ data-ready ] {opacity:1}
+.home-page #inicio .hero-archive-bg::after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(90deg,rgba(8,7,6,.96) 0%,rgba(8,7,6,.92) 42%,rgba(8,7,6,.83) 70%,rgba(8,7,6,.68) 100%),
+             linear-gradient(0deg,rgba(8,7,6,.9),rgba(127,23,23,.28) 48%,rgba(8,7,6,.83));
+}
+.home-page #inicio .hero-archive-row {overflow:hidden}
+.home-page #inicio .hero-archive-track {display:flex;width:max-content;animation:as-hero-archive-drift 115s linear infinite;animation-play-state:paused}
+.home-page #inicio .hero-archive-row:nth-child(2) .hero-archive-track {animation-direction:reverse;animation-duration:135s}
+.home-page #inicio .hero-archive-group {display:flex;flex:none;gap:10px;padding-right:10px}
+.home-page #inicio .hero-archive-group img {
+  display:block;flex:none;width:max(115px,18vw);
+  height:clamp(105px,19vw,210px);object-fit:cover;
+  filter:saturate(.48);opacity:.8;border:1px solid rgba(216,208,189,.14);
+}
+.home-page #inicio .hero-archive-bg[data-motion="on"] .hero-archive-track {animation-play-state:running}
+@keyframes as-hero-archive-drift {from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.home-page #inicio .hero-archive-toggle {
+  position:absolute;z-index:4;right:16px;top:10px;
+  min-width:44px;min-height:44px;padding:5px 9px;
+  color:var(--as-text-secondary);background:var(--as-bg);
+  border:1px solid rgba(216,208,189,.25);border-radius:3px;
+  font:inherit;font-size:12px;cursor:pointer;
+}
+.home-page #inicio .hero-archive-toggle[hidden] {display:none!important}
+@media(max-width:480px) {
+  .home-page #inicio .hero-archive-bg::after {background:linear-gradient(90deg,rgba(8,7,6,.96),rgba(8,7,6,.87)),linear-gradient(0deg,rgba(8,7,6,.75),rgba(127,23,23,.3))}
+  .home-page #inicio .hero-archive-track {animation:none}
+  .home-page #inicio .hero-archive-toggle {display:none!important}
+}
+@media(prefers-reduced-motion:reduce),(prefers-reduced-data:reduce) {
+  .home-page #inicio .hero-archive-track {animation:none}
+  .home-page #inicio .hero-archive-toggle {display:none!important}
+}
+@media print, (forced-colors:active) {
+  .home-page #inicio .hero-archive-bg,.home-page #inicio .hero-archive-toggle {display:none!important}
+}
