@@ -7,7 +7,7 @@
     "https://iuhotznurbyujzbyhizf.supabase.co",
     "sb_publishable_bpAZ5EhYLIuVoE4Q97s_-A_XQwwRxUj"
   );
- client.from("miani_supplier").select("*").maybeSingle().then(({data:d})=>{if(d)el("supplier").textContent=[d.seller,d.registration,d.address].join(" · ")+" · "});
+ client.from("miani_supplier").select("*").maybeSingle().then(({data:d})=>{if(d)el("supplier").textContent=[d.seller,d.registration].join(" · ")+" · "});
  const {data:{user}}=await client.auth.getUser();
  if(!user||user.is_anonymous)return;
  client.auth.onAuthStateChange((event,session)=>{if(session?.user?.id!==user.id)location.reload()});
