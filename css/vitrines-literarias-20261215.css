@@ -1,0 +1,51 @@
+/* Refinamento exclusivo das vitrines de Lendas e Creepypastas.
+   Não afeta os leitores, a home ou outras editorias. */
+body:is([data-archive-type="lendas"],[data-archive-type="creepypastas"]) #literary-list-section {
+  --shelf-bg:#080706;
+  --shelf-surface:#12100e;
+  --shelf-paper:#e8e1d3;
+  --shelf-muted:#aaa294;
+  --shelf-rule:rgba(216,208,189,.18);
+  --shelf-accent:#b9ae96;
+  color:var(--shelf-paper);
+  background:var(--shelf-bg);
+  padding-block:clamp(1.5rem,3.3vw,2.5rem) clamp(2.5rem,5vw,4rem);
+}
+body[data-archive-type="creepypastas"] #literary-list-section {--shelf-accent:#d16a60}
+#literary-list-section .archive-literary-title {color:var(--shelf-paper);font-size:clamp(2rem,5vw,3.75rem);overflow-wrap:anywhere}
+#literary-list-section .archive-literary-title span,
+#literary-list-section .archive-literary-eyebrow {color:var(--shelf-accent)}
+#literary-list-section .archive-literary-description {color:var(--shelf-muted);margin:1rem 0 1.5rem}
+#literary-list-section .archive-back {color:var(--shelf-muted);min-height:44px}
+#literary-list-section .archive-literary-search {margin-bottom:1.25rem;width:min(100%,480px)}
+#literary-list-section .archive-literary-search input {min-height:44px;background:var(--shelf-surface);color:var(--shelf-paper);border-color:var(--shelf-rule);font-size:.82rem}
+#literary-list-section .archive-literary-grid {grid-template-columns:minmax(0,1fr);gap:12px;overflow:visible}
+#literary-list-section .archive-literary-card {
+  display:grid;grid-template-columns:minmax(0,clamp(132px,20vw,210px)) minmax(0,1fr);
+  gap:clamp(14px,2.2vw,26px);align-items:center;
+  min-width:0;min-height:0;padding:14px;
+  background:var(--shelf-surface);border:1px solid var(--shelf-rule);
+  border-radius:3px;box-shadow:none;transform:none;
+  transition:border-color .18s ease,background-color .18s ease;
+}
+#literary-list-section .archive-literary-card:hover {background:#181512;border-color:rgba(185,174,150,.5);transform:none}
+#literary-list-section .archive-literary-card:focus-visible {outline:2px solid var(--shelf-paper);outline-offset:3px}
+#literary-list-section .archive-literary-card-media {
+  width:100%;height:auto;aspect-ratio:4/3;min-width:0;
+  border:1px solid var(--shelf-rule);background:var(--shelf-bg);overflow:hidden
+}
+#literary-list-section .archive-literary-card-media img {display:block;width:100%;height:100%;object-fit:cover}
+#literary-list-section .archive-literary-card>div:last-child {min-width:0}
+#literary-list-section .archive-literary-card-label {color:var(--shelf-accent);margin:0 0 .45rem;font-size:.68rem}
+#literary-list-section .archive-literary-card h2 {color:var(--shelf-paper);font-size:clamp(1.05rem,1.8vw,1.4rem);line-height:1.35;overflow-wrap:anywhere;margin:0 0 .5rem}
+#literary-list-section .archive-literary-card p {color:var(--shelf-muted);font-size:clamp(.82rem,1.3vw,.93rem);line-height:1.65;overflow-wrap:anywhere}
+@media(max-width:700px){
+  #literary-list-section .archive-literary-card {grid-template-columns:minmax(0,32%) minmax(0,1fr);gap:12px;padding:12px}
+  #literary-list-section .archive-literary-card-media {aspect-ratio:3/4}
+  #literary-list-section .archive-literary-card p {display:block;-webkit-line-clamp:unset;overflow:visible}
+}
+@media(max-width:360px){
+  #literary-list-section .archive-literary-card {grid-template-columns:minmax(0,1fr);gap:12px}
+  #literary-list-section .archive-literary-card-media {aspect-ratio:16/9}
+}
+@media(prefers-reduced-motion:reduce){#literary-list-section .archive-literary-card {transition:none}}
