@@ -23,10 +23,16 @@
 @keyframes as-hero-archive-drift {from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .home-page #inicio .hero-archive-toggle {
   position:absolute;z-index:4;right:16px;top:10px;
-  min-width:44px;min-height:44px;padding:5px 9px;
-  color:var(--as-text-secondary);background:var(--as-bg);
-  border:1px solid rgba(216,208,189,.25);border-radius:3px;
-  font:inherit;font-size:12px;cursor:pointer;
+  width:44px;height:44px;min-width:44px;min-height:44px;padding:0;
+  color:var(--as-text-secondary);background:transparent;
+  border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+}
+.home-page #inicio .hero-archive-toggle:hover {color:var(--as-text-primary);background:rgba(8,7,6,.35)}
+.home-page #inicio .hero-archive-toggle:focus-visible {outline:2px solid var(--as-focus);outline-offset:2px}
+.home-page #inicio .hero-archive-toggle svg {width:15px;height:15px;display:block;fill:currentColor;pointer-events:none}
+.home-page #inicio .hero-archive-toggle .hero-play-icon {display:none}
+.home-page #inicio .hero-archive-toggle[aria-pressed="true"] .hero-pause-icon {display:none}
+.home-page #inicio .hero-archive-toggle[aria-pressed="true"] .hero-play-icon {display:block
 }
 .home-page #inicio .hero-archive-toggle[hidden] {display:none!important}
 @media(max-width:480px) {
