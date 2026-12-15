@@ -109,16 +109,16 @@ Deno.serve(async req=>{
    if(!res.ok) return reply({},401);
    const user=await res.json();
    if(!user.email_confirmed_at||!user.email||user.is_anonymous) return reply({},403);
-   const {slug,amount,action}=await req.json();
+   // Auth verified the bearer above. Also reject sessions revoked before JWT expiry.
+   const claims=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(auth.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))));
+   if(!claims.session_id || claims.sub!==user.id || !await db("rpc/miani_checkout_session","POST",{p_user:user.id,p_session:claims.session_id})) return reply({},401);
+   const {slug,amount,action,buyer}=await req.json();
+   if(buyer && buyer!==user.id) return reply({},403);
    if(!["os-dias-de-outubro","fora-da-planta","combo-helena-ward"].includes(slug)) return reply({},400);
    let row;
-   if(action==="private_trial"){
-     if(user.app_metadata?.role!=="admin" || slug!=="os-dias-de-outubro" || amount!==100 || token.startsWith("TEST-")) return reply({},403);
-     const x=await db("rpc/miani_reserve_private_trial","POST",{p_user:user.id});
-     row=Array.isArray(x)?x[0]:x;
-     if(row?.amount_cents!==100 || row.book_slug!==slug) return reply({},409);
-   } else if(action==="create"){
-     if(env("MIANI_MP_ENABLED")!=="true"||!Number.isSafeInteger(amount)||token.startsWith("TEST-")) return reply({},409);
+   // The catalog's on_sale flag is checked by miani_reserve_pix for each offer.
+   if(action==="create"){
+     if(!Number.isSafeInteger(amount)||token.startsWith("TEST-")) return reply({},409);
      const x=await db("rpc/miani_reserve_pix","POST",{p_user:user.id,p_slug:slug,p_cents:amount});
      row=Array.isArray(x)?x[0]:x;
    } else if(action==="check"){
@@ -127,7 +127,7 @@ Deno.serve(async req=>{
    if(!row||row.buyer_id!==user.id) return reply({},404);
    if(row.status==="approved") return reply({status:"approved"});
    if(row.mp_order_id) return await reconcile(await mp(row.mp_order_id),row,false);
-   if(action!=="create" && action!=="private_trial") return reply({status:"retry"});
+   if(action!=="create") return reply({status:"retry"});
    const value=(row.amount_cents/100).toFixed(2);
    const order=await mp(null,{type:"online",processing_mode:"automatic",external_reference:row.id,total_amount:value,
      description:"MIANI · "+titles[slug]+" · Leitura online",
