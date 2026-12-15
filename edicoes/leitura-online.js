@@ -63,6 +63,7 @@
       if(activeUser!==job.owner)return;
       const {data,error}=await client.rpc("miani_reader",job.args);
       if(error || !data?.saved) throw Error();
+      if(activeUser===job.owner)window.mianiMeasure?.(client,"reading",job.args.p_book);
     }).catch(()=>{el("sync-status").textContent="Progresso salvo apenas neste navegador.";});
     return syncQueue;
   }
@@ -238,6 +239,7 @@
           notice.textContent="Entre novamente com a conta em que deseja receber o livro.";
           return;
         }
+        if(!resume)window.mianiMeasure?.(client,"start",book.slug);
         const {data,error}=await client.functions.invoke("miani-pix",{body:{
           terms:resume?undefined:"MIANI-1.0",buyer:owner,slug:book.slug,amount:book.price_cents,action:resume?"check":"create"
         }});
@@ -258,6 +260,7 @@
         actions.replaceChildren();
         state.textContent="Aguardando confirmação do Mercado Pago. Se já pagou, não repita o Pix.";
         if(data.code){
+          if(!resume)window.mianiMeasure?.(client,"issued",book.slug);
           const label=document.createElement("p");
           label.textContent="Pix · "+formatPrice.format(data.amount/100);
           const input=document.createElement("textarea");
