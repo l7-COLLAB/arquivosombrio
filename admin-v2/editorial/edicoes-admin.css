@@ -1,0 +1,25 @@
+/* Escopo exclusivo: administração de edições digitais. */
+body[data-page="digital-admin"] .topline{flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:4px 20px}
+body[data-page="digital-admin"] .admin-brand{display:inline-flex;align-items:center;gap:10px;font:1.4rem Georgia,serif;text-decoration:none;margin-right:auto}
+body[data-page="digital-admin"] .admin-brand img{object-fit:contain}
+.digital-admin{padding-block:24px 56px}
+body[data-page="digital-admin"] .introduction{background:#101217;border:1px solid var(--line);border-inline-start:3px solid var(--red);padding:clamp(20px,4vw,36px)}
+body[data-page="digital-admin"] .introduction::before{display:none}
+.digital-admin h1,.digital-admin h2,.digital-admin h3{font-family:Georgia,serif;font-weight:400}
+.digital-admin h1{font-size:clamp(2rem,5vw,3.5rem);margin:.2em 0}
+.digital-admin h2{font-size:1.65rem;margin:0 0 12px}
+.digital-admin h3{font-size:1.3rem}
+.digital-admin #digital-workspace>section,.digital-admin #digital-workspace>details{background:#101217;border:1px solid var(--line);padding:clamp(16px,3vw,28px);margin-block:16px;border-radius:3px;min-width:0}
+.digital-admin #support article,.digital-admin #supplier,.digital-admin #digital-offers>section,.digital-admin #digital-orders li{background:#0a0c10;border:1px solid var(--line);padding:16px;margin:12px 0;min-width:0;overflow-wrap:anywhere}
+.digital-admin #digital-orders{list-style:none;padding:0}
+.digital-admin :is(button,input,textarea,select){max-width:100%;min-height:44px;border:1px solid #626a75;border-radius:3px;background:#151920;color:var(--paper);font:inherit;padding:10px 14px}
+.digital-admin :is(input,textarea,select){width:100%;min-width:0;background:#080a0d}
+.digital-admin textarea{min-height:100px;resize:vertical}
+.digital-admin label{display:block;color:var(--muted);max-width:100%}
+.digital-admin form{justify-items:stretch;max-width:720px}
+.digital-admin button:not(:disabled):hover{border-color:var(--focus)}
+.digital-admin button:disabled{opacity:.55;cursor:not-allowed}
+.digital-admin #supplier button{background:var(--red);border-color:var(--red)}
+.digital-admin summary{cursor:pointer;min-height:44px;padding-block:8px}
+.digital-admin [role="status"]{color:var(--muted);overflow-wrap:anywhere}
+@media(max-width:520px){body[data-page="digital-admin"] .admin-brand{width:100%}.digital-admin li button+button{margin:8px 0 0}.digital-admin #digital-orders li button{max-width:100%}}
