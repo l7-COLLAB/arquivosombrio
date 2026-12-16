@@ -58,7 +58,7 @@
       const metadata = [row.local,row.ano,row.status].filter(v=>v!=null && String(v).trim());
       if(metadata.length)copy.append(make("p","dossies-v2-feature-meta",metadata.join(" · ")));
       if(row.resumo)copy.append(make("p","dossies-v2-feature-summary",row.resumo));
-      const link=make("a","dossies-v2-feature-link","Consultar dossiê →");link.href=href.href;
+      const link=make("a","dossies-v2-feature-link","Consultar dossiê →");link.href=href.href;link.setAttribute("aria-label","Consultar dossiê: "+row.titulo);
       copy.append(link);article.append(media,copy);content.replaceChildren(article);currentKey=key;
     }
     section.hidden=false;
