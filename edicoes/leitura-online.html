@@ -8,27 +8,10 @@
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="./miani-public.css?v=20261214">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0" defer></script>
-  <script src="./leitura-online.js?v=leitura-metricas-1" defer></script>
+  <script src="./miani-reader.js?v=1" defer></script>
+  <script src="./leitura-online.js?v=reader-shared-1" defer></script>
   <title>Leitura online | MIANI Editora</title>
 <style>
-body:has(#digital-reader[open]){overflow:hidden}
-#digital-reader[open]{--bg:#252120;--ink:#f6eddd;position:fixed;inset:0;margin:auto;width:100%;height:100dvh;max-width:100%;max-height:100%;padding:0;border:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;color:var(--ink);background:var(--bg);font:16px/1.5 system-ui}
-#digital-reader[data-theme=paper]{--bg:#f6ecd6;--ink:#352518}
-#digital-reader[data-theme=night]{--bg:#101013;--ink:#dddce4}
-#digital-reader :is(header,footer){display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;padding:.55rem;background:transparent;color:inherit;margin:0;position:relative;border:0}
-#digital-reader footer{padding-bottom:max(.7rem,env(safe-area-inset-bottom))}
-#digital-reader :is(input,button,select,summary,a){font:inherit;color:inherit;background:var(--bg);border:1px solid #908479;border-radius:.45rem;padding:.45rem;cursor:pointer;accent-color:#bb4943}
-#digital-reader button:disabled{opacity:.4}
-#digital-reader details[open]{position:absolute;top:.4rem;right:.5rem;background:var(--bg);padding:1rem;z-index:2;box-shadow:0 8px 30px #0006;max-height:80dvh;overflow:auto}
-#digital-reader details>*{display:block;margin:.5rem auto}
-#digital-reader.focus :is(strong,details){display:none}
-#sheet{overflow:auto;overscroll-behavior:contain;padding:3vh 6vw}
-#prose{max-width:62ch;margin:auto;overflow-wrap:anywhere}
-#prose p{margin:0 0 .85em;font:inherit;color:inherit}
-#prose canvas{display:block;max-width:100%;margin:auto}
-#digital-reader progress{position:absolute;top:0;width:100%;height:3px;accent-color:#bd4945}
-#digital-reader #page{width:auto}#prose h2{color:inherit;font:1.45em Georgia;text-align:center;margin:1em auto}#digital-reader select option{background:var(--bg);color:var(--ink)}
-@media(max-width:600px){#digital-reader strong{width:100%;text-align:center}#digital-reader[open]{font-size:14px}}
 #meus-livros{border-block:1px solid var(--line);padding:1.5rem 0;margin:2rem auto;scroll-margin-top:1rem}
 #meus-livros h2{font:2rem Georgia;margin:.6em 0}
 #shelf{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:center}
@@ -42,6 +25,7 @@ body:has(#digital-reader[open]){overflow:hidden}
 #meus-livros p{overflow-wrap:anywhere}
 .miani-help a,#history a,#seller-info a,.miani-accept a{color:inherit;text-decoration:underline;text-underline-offset:3px}.miani-help,#seller-info{overflow-wrap:anywhere;margin:1em 0}.miani-accept{display:block;flex-basis:100%;line-height:1.55;font:normal 1rem/1.55 system-ui;cursor:pointer}.miani-accept input{width:1.2rem;height:1.2rem;vertical-align:middle}.miani-accept~button:disabled{opacity:.58}</style>
   <link rel="stylesheet" href="./miani-v2.css?v=20261214-etapa2">
+<link rel="stylesheet" href="./miani-reader.css?v=1">
 <script defer src="./miani-metrics.js?v=1"></script></head>
 <body data-brand="miani" data-page="store">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -99,7 +83,7 @@ body:has(#digital-reader[open]){overflow:hidden}
     <dialog id="digital-reader" aria-labelledby="digital-reader-title">
       <header>
         <strong id="digital-reader-title" tabindex="-1"></strong>
-        <button id="focus-mode">Modo foco</button>
+        <button id="focus-mode" aria-pressed="false">Modo foco</button>
         <details><summary>Aa · Ajustes</summary>
           <label>Tema <select id="theme"><option value="archive">Arquivo</option><option value="paper">Papel antigo</option><option value="night">Noturno</option></select></label>
           <label>Fonte <select id="font"><option>Georgia</option><option>Verdana</option><option>Arial</option></select></label>
