@@ -1,0 +1,31 @@
+name: MIANI — teste responsivo do leitor publicado
+on:
+  push:
+    branches: ['qa/miani-leitor-mobile-20261217']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar navegador de teste
+        run: |
+          mkdir -p "$RUNNER_TEMP/miani-qa"
+          cp tests/miani-live-browser.cjs "$RUNNER_TEMP/miani-qa/"
+          cd "$RUNNER_TEMP/miani-qa"
+          npm install --no-save playwright@1.55.0
+          npx playwright install --with-deps chromium
+      - name: Validar desktop e celular na produção
+        run: |
+          cd "$RUNNER_TEMP/miani-qa"
+          node miani-live-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: miani-leitor-published-qa
+          path: ${{ runner.temp }}/miani-qa/screenshots/
