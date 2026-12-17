@@ -30,9 +30,11 @@ footer{max-width:880px;margin:auto;padding:16px 24px 38px;text-align:center;colo
 <meta property="og:image" content="https://arquivosombrio.net.br/edicoes/assets/os-dias-de-outubro-capa-original.jpg">
 <meta property="og:url" content="https://arquivosombrio.net.br/edicoes/ler-os-dias-de-outubro.html">
 <link rel="stylesheet" href="./miani-v2.css?v=20261214-etapa2">
+<link rel="stylesheet" href="./miani-reader.css?v=1">
+<script defer src="./miani-reader.js?v=1"></script><script defer src="./miani-preview.js?v=1"></script>
 <script defer src="./miani-metrics.js?v=1"></script></head><body data-brand="miani" data-page="preview" data-book="outubro"><header class="header"><a class="brand" href="./"><img src="./assets/miani-selo.webp" alt="" width="36" height="28">MIANI</a><a class="back" href="./#livro">Voltar ao catálogo</a></header>
 <div class="intro"><p class="eyebrow">AMOSTRA GRATUITA · LIVRO I DA SÉRIE HELENA WARD</p><h1>Os Dias de Outubro</h1><p>Letícia Sandri</p><p>Leia o prólogo e os três primeiros capítulos, extraídos do miolo original de 2026. A amostra encerra no fim do capítulo 3 e não apresenta alterações deliberadas no texto.</p>
-<nav id="sumario" class="chapter-nav" aria-label="Ir para a seção"><a href="#cap0">PRÓLOGO</a> <a href="#cap1">CAPÍTULO 1</a> <a href="#cap2">CAPÍTULO 2</a> <a href="#cap3">CAPÍTULO 3</a></nav></div>
+<nav id="sumario" class="chapter-nav" aria-label="Ir para a seção"><a href="#cap0">PRÓLOGO</a> <a href="#cap1">CAPÍTULO 1</a> <a href="#cap2">CAPÍTULO 2</a> <a href="#cap3">CAPÍTULO 3</a></nav><button id="preview-open" class="chapter-nav" hidden type="button" style="padding:.7rem 1rem;color:inherit;background:#101217;border:1px solid #a48e19;border-radius:.3rem;cursor:pointer">Abrir leitor digital</button></div>
 <main class="reader" id="leitura"><section class="chapter" id="cap0" aria-labelledby="title0"><div class="chapter-heading"><p class="chapter-number">PRÓLOGO</p><h2 id="title0">10 de outubro de 2023</h2></div><p>Nora empurrou a porta do apartamento com o ombro, segurando a sacola de mercado longe do casaco molhado. O fundo da sacola de papel tinha amolecido. Conseguiu apoiá-la sobre a mesa antes que o fundo cedesse e observou a pequena poça que se formava junto aos tomates. A garrafa de vinho estava inteira; o pão, encostado na garrafa, ficou úmido numa das pontas.</p>
 <p>Adam apareceu no corredor com o cabelo achatado de um lado e uma marca de travesseiro na bochecha. Pegou um pano ao lado da pia e o colocou sob a sacola, levantando-a enquanto Nora retirava as compras. Tinha passado a tarde em casa depois de trabalhar durante a madrugada e ainda usava a camiseta com que tinha dormido.</p>
 <p>“Você veio a pé?”</p>
@@ -212,4 +214,23 @@ footer{max-width:880px;margin:auto;padding:16px 24px 38px;text-align:center;colo
 <p>Tentou escrever no caderno o que faria primeiro, mas não lembrava o nome do acabamento que precisava pesquisar. Abriu uma nota nova no aplicativo que reunia suas fotografias e gravações de estudo. Falou da tinta verde, da borda e da parte que não pretendia tocar antes de saber mais. Interrompeu-se para perguntar a Adam uma palavra que ele também não conhecia.</p>
 <p>“Então deixa sem o nome”, ele disse da cozinha.</p>
 <p>Ela deixou. Encerrou a gravação e a guardou junto à fotografia do fragmento, com uma indicação provisória. Depois voltou ao formulário já enviado e fechou a página. A confirmação estava na pasta certa; continuar olhando não mudaria a imagem de que não gostava.</p><nav class="reader-links" aria-label="Navegação após o capítulo 3"><a href="#sumario">↑ Sumário</a><a href="./#livro">Voltar ao catálogo</a></nav></section><div class="cta"><p>A amostra termina aqui. Escolha como continuar a história.</p><a href="./leitura-online.html#os-dias-de-outubro">Comprar edição digital · R$ 25,89</a> <a href="https://loja.uiclap.com/titulo/ua220883" target="_blank" rel="noopener noreferrer">Comprar Os Dias de Outubro na UICLAP</a></div></main>
-<footer>© 2026 Letícia Sandri · MIANI Editora. Prévia autorizada da obra de ficção.</footer></body></html>
+<footer>© 2026 Letícia Sandri · MIANI Editora. Prévia autorizada da obra de ficção.</footer><dialog id="digital-reader" aria-labelledby="digital-reader-title">
+      <header>
+        <strong id="digital-reader-title" tabindex="-1"></strong>
+        <button id="focus-mode" aria-pressed="false">Modo foco</button>
+        <details><summary>Aa · Ajustes</summary>
+          <label>Tema <select id="theme"><option value="archive">Arquivo</option><option value="paper">Papel antigo</option><option value="night">Noturno</option></select></label>
+          <label>Fonte <select id="font"><option>Georgia</option><option>Verdana</option><option>Arial</option></select></label>
+          <label>Tamanho <input type="range" id="size" min=".9" max="2" step=".02"></label>
+          <label>Espaçamento <select id="spacing"><option value="compact">Compacto</option><option value="comfortable">Confortável</option><option value="wide">Amplo</option></select></label>
+          <button id="reset">Restaurar padrão</button>
+        </details>
+        <button id="digital-close">Fechar</button>
+      </header>
+      <div id="sheet" tabindex="0"><small role="status" id="sync-status"></small><div id="prose"></div></div>
+      <footer><button id="prev" aria-label="Seção anterior">←</button>
+        <select id="page" aria-label="Sumário"></select>
+        <button id="next" aria-label="Próxima seção">→</button>
+        <progress aria-label="Progresso da prévia"></progress>
+      </footer>
+    </dialog></body></html>
