@@ -83,7 +83,7 @@ async function setup() {
     }
   };
   const context = {
-    document: { getElementById: el, createElement: tag => new Element(tag) },
+    document: { getElementById: el, createElement: tag => new Element(tag), querySelectorAll: () => [] },
     sessionStorage: { getItem: key => key === 'arquivo-admin-verified-at' ? String(Date.now()) : 'admin-fixture' },
     obterSessaoAdminIsolada: async () => ({ user: { id: 'admin-fixture' } }),
     obterClienteAdminIsolado: () => client,
@@ -97,17 +97,30 @@ async function setup() {
 }
 
 test('o HTML carrega a versão corrigida do editor', () => {
-  assert.match(html, /campanhas-editor\.js\?v=18-campaign-diagnostics-20261101/);
+  assert.match(html, /campanhas-editor\.js\?v=19-campaign-workspace-20261218/);
 });
 
 test('prévia privada usa URLs assinadas de curta duração para hero e card', async () => {
   const { el, calls } = await setup();
-  await el('preview').handlers.click();
   assert.equal(calls.signed.length, 2);
   assert(calls.signed.every(item => item.bucket === 'campaign-covers-staging' && item.ttl === 300));
   const [hero, card] = el('campaign-preview').children;
   assert.match(hero.style.backgroundImage, /\/object\/sign\/campaign-covers-staging\//);
   assert.match(card.children.find(child => child.tag === 'img').src, /\/object\/sign\/campaign-covers-staging\//);
+});
+
+test('a prévia é aberta automaticamente e permite alternar modos sem publicar', async () => {
+  const { el, calls } = await setup();
+  assert.equal(el('preview-detail')['aria-pressed'], 'true');
+  assert.equal(el('campaign-preview').children[0].class, 'v2-campaign-hero');
+  await el('preview-home').handlers.click();
+  assert.equal(el('preview-home')['aria-pressed'], 'true');
+  assert.equal(el('preview-detail')['aria-pressed'], 'false');
+  await el('preview-mobile').handlers.click();
+  assert.equal(el('preview-mobile')['aria-pressed'], 'true');
+  assert.match(el('campaign-preview').className, /mobile-mode/);
+  assert.deepEqual(calls.published, []);
+  assert.deepEqual(calls.uploads, []);
 });
 
 test('upload privado e agendamento futuro não divulgam a capa', async () => {

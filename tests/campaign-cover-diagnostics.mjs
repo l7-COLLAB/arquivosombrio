@@ -42,7 +42,7 @@ test('only authenticated editor container has the diagnostics area',()=>{
  assert.match(html, /<div id="editor" hidden>[\s\S]*id="cover-diagnostics"/);
  assert.match(html, /id="cover-diagnostics-refresh"/);
  assert.match(html, /id="cover-diagnostics-items"/);
- assert.match(html, /campanhas-editor\.js\?v=18-campaign-diagnostics-20261101/);
+ assert.match(html, /campanhas-editor\.js\?v=19-campaign-workspace-20261218/);
 });
 test('diagnostic renders dates, pending covers and retry safely',async()=>{
  const response={

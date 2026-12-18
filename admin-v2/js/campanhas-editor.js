@@ -85,7 +85,7 @@ try{
  }
  $('cover-diagnostics-refresh').addEventListener('click',loadCampaignDiagnostics);
 
- data.campaigns.forEach((c,i)=>{$('campaign').appendChild(option(String(i),c.title));if(!$('theme').querySelector('option[value="'+c.theme+'"]'))$('theme').appendChild(option(c.theme,c.title+' · tema próprio'));});$('campaign').addEventListener('change',()=>{if(localPreviewUrl)URL.revokeObjectURL(localPreviewUrl);localPreviewUrl=null;$('local-image').value='';render();});render();$('editor').hidden=false;say('Sessão validada. Editor local disponível; nenhuma mudança foi publicada.');void loadCampaignDiagnostics();
+ data.campaigns.forEach((c,i)=>{$('campaign').appendChild(option(String(i),c.title));if(!$('theme').querySelector('option[value="'+c.theme+'"]'))$('theme').appendChild(option(c.theme,c.title+' · tema próprio'));});$('campaign').addEventListener('change',()=>{if(localPreviewUrl)URL.revokeObjectURL(localPreviewUrl);localPreviewUrl=null;$('local-image').value='';render();return preview();});render();$('editor').hidden=false;say('Sessão validada. Editor local disponível; nenhuma mudança foi publicada.');void loadCampaignDiagnostics();
  let previewSequence=0;
  async function resolvePreviewImage(ref,slug){
   const image=String(ref||'');
@@ -114,6 +114,9 @@ try{
    ]);
    if(sequence!==previewSequence)return;
    target.className=(mobileMode?'mobile-mode ':'')+'season-theme-'+c.theme;
+   $('preview-home').setAttribute('aria-pressed',String(previewMode==='home'));
+   $('preview-detail').setAttribute('aria-pressed',String(previewMode==='detail'));
+   $('preview-mobile').setAttribute('aria-pressed',String(mobileMode));
    target.replaceChildren();
    const hero=make('div',{'class':'v2-campaign-hero'}),copy=make('div',{'class':'v2-campaign-copy'});
    const safeHero=heroImage||'/assets/especiais/banner-halloween.svg';
@@ -141,9 +144,9 @@ try{
   }catch(e){if(sequence===previewSequence)say('Falha na prévia: '+e.message,true)}
  }
  $('preview').addEventListener('click',preview);
- $('preview-home').addEventListener('click',()=>{previewMode='home';preview()});
- $('preview-detail').addEventListener('click',()=>{previewMode='detail';preview()});
- $('preview-mobile').addEventListener('click',()=>{mobileMode=!mobileMode;preview()});
+ $('preview-home').addEventListener('click',()=>{previewMode='home';return preview()});
+ $('preview-detail').addEventListener('click',()=>{previewMode='detail';return preview()});
+ $('preview-mobile').addEventListener('click',()=>{mobileMode=!mobileMode;return preview()});
  $('local-image').addEventListener('change',e=>{const file=e.target.files?.[0];if(localPreviewUrl)URL.revokeObjectURL(localPreviewUrl);localPreviewUrl=null;if(file){if(!['image/webp','image/png','image/jpeg'].includes(file.type)||file.size>6*1024*1024){say('A imagem deve ser JPG, PNG ou WebP e ter até 6 MB.',true);return;}localPreviewUrl=URL.createObjectURL(file)}preview()});
  async function uploadMedia(destination){try{const file=$('local-image').files?.[0];if(!file)throw Error('Selecione uma imagem antes de enviar.');if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>6291456)throw Error('Aceitos JPG, PNG ou WebP com até 6 MB.');readForm();const auth=await adminClient.auth.getUser();if(auth.error||!auth.data?.user)throw Error('Sessão administrativa expirada.');const c=data.campaigns[Number($('campaign').value)];const suffix=file.type==='image/webp'?'webp':file.type==='image/png'?'png':'jpg';const filename=c.slug+'/'+Date.now().toString(36)+'-'+(destination==='hero'?'hero':'card')+'.'+suffix;const result=await adminClient.storage.from('campaign-covers-staging').upload(filename,file,{contentType:file.type,upsert:false,cacheControl:'3600'});if(result.error)throw result.error;const ref='staging:'+filename;if(destination==='hero')$('hero-image').value=ref;else $('card-image').value=ref;if(localPreviewUrl)URL.revokeObjectURL(localPreviewUrl);localPreviewUrl=null;$('local-image').value='';preview();say('Imagem salva no armazenamento privado. A publicação desta capa ficará bloqueada até a promoção segura.')}catch(e){say('Upload não realizado: '+e.message,true)}}
 
@@ -209,8 +212,14 @@ try{
  $('clear-image').addEventListener('click',()=>{if(localPreviewUrl)URL.revokeObjectURL(localPreviewUrl);localPreviewUrl=null;$('local-image').value='';preview()});
  $('add-day').addEventListener('click',()=>{try{readForm();const c=data.campaigns[Number($('campaign').value)];c.days.push({date:c.start,title:'Novo arquivo',url:null,published:false});render();preview()}catch(e){say(e.message,true)}});
  $('save-db').addEventListener('click',async()=>{try{readForm();const c=data.campaigns[Number($('campaign').value)];const {data:auth,error:authErr}=await adminClient.auth.getUser();if(authErr||!auth?.user)throw Error('Sessão expirada. Entre novamente.');const result=await adminClient.from('editorial_campaigns').upsert({id:c.id,payload:c,updated_by:auth.user.id,updated_at:new Date().toISOString()},{onConflict:'id'}).select('id').single();if(result.error)throw result.error;say('Campanha salva no banco administrativo. Ainda não está publicada no site.');}catch(e){say('Falha ao salvar: '+e.message,true)}});
- $('reload-db').addEventListener('click',async()=>{try{const result=await adminClient.from('editorial_campaigns').select('id,payload');if(result.error)throw result.error;for(const row of result.data||[]){const i=data.campaigns.findIndex(c=>c.id===row.id);if(i>=0)data.campaigns[i]=row.payload;}validate();render();say('Dados administrativos recarregados.');}catch(e){say('Falha ao recarregar: '+e.message,true)}});
+ $('reload-db').addEventListener('click',async()=>{try{const result=await adminClient.from('editorial_campaigns').select('id,payload');if(result.error)throw result.error;for(const row of result.data||[]){const i=data.campaigns.findIndex(c=>c.id===row.id);if(i>=0)data.campaigns[i]=row.payload;}validate();render();await preview();say('Dados administrativos recarregados.');}catch(e){say('Falha ao recarregar: '+e.message,true)}});
  $('validate').addEventListener('click',()=>{try{readForm();say('Manifesto válido. Publicação não realizada.')}catch(e){say(e.message,true)}});
  $('export').addEventListener('click',()=>{try{readForm();const blob=new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='especiais.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);say('Manifesto exportado. Envie-o para revisão no GitHub antes de publicar.')}catch(e){say(e.message,true)}});
+ // Navegação visual: revelar painéis recolhidos, sem modificar dados ou publicação.
+ document.querySelectorAll('.section-nav a[href^="#"]').forEach(link=>link.addEventListener('click',()=>{
+  const target=$(link.getAttribute('href').slice(1));
+  if(target?.tagName==='DETAILS')target.open=true;
+ }));
+ await preview();
 }catch(e){say('Não foi possível abrir o editor: '+e.message,true)}
 })();
