@@ -89,6 +89,17 @@
     new MutationObserver(syncDrawer).observe(hub, {attributes:true, attributeFilter:["class"]});
     mobile.addEventListener?.("change", syncDrawer);
     syncDrawer();
+    const scroller = $(hub, ".admin-hub-panels");
+    if (scroller) {
+      let active = $(scroller, "[data-admin-hub-panel]:not([hidden])");
+      const panelChanges = new MutationObserver(() => {
+        const next = $(scroller, "[data-admin-hub-panel]:not([hidden])");
+        if (next !== active) { active = next; scroller.scrollTop = 0; }
+      });
+      Array.from(scroller.querySelectorAll(":scope > [data-admin-hub-panel]")).forEach(panel => {
+        panelChanges.observe(panel, {attributes:true, attributeFilter:["hidden"]});
+      });
+    }
 
     // Existing tabs and sidebar controls remain the single navigation source.
     function go(key, feature) {
