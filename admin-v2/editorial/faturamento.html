@@ -5,27 +5,34 @@
 <title>Faturamento · MIANI Editora</title>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0"></script>
 <script defer src="./faturamento.js?v=miani-v2"></script>
-<link rel="stylesheet" href="../../edicoes/miani-v2.css?v=20261214-etapa2">
-<link rel="stylesheet" href="./faturamento.css?v=miani-v2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="./management.css?v=20261218-admin-1">
 </head>
-<body data-brand="miani" data-page="finance">
+<body class="miani-management" data-page="finance">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header class="masthead">
-<nav class="shell topline row" aria-label="Navegação administrativa da MIANI">
-  <a class="finance-brand" href="./"><img src="../../edicoes/assets/miani-selo.webp" width="44" height="34" alt=""><span>MIANI Editora</span></a>
-  <div class="tools"><a href="./">Estúdio editorial</a><a href="./leitura-online.html">Edições digitais</a><a href="./leitores.html">Leitores e conversão</a><a href="../index.html">Painel principal</a></div>
-</nav>
+<header class="studio-topbar">
+  <a class="studio-brand" href="../index.html" aria-label="Voltar ao painel principal do Arquivo Sombrio">
+    <span class="studio-mark" aria-hidden="true"><i class="fa-solid fa-fingerprint"></i></span>
+    <span><strong>Arquivo Sombrio</strong><small>Estúdio editorial · MIANI</small></span>
+  </a>
+  <nav class="studio-nav" aria-label="Navegação do estúdio">
+    <a href="../index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Painel principal</a>
+    <a href="./"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Manuscritos</a>
+    <a href="./leitura-online.html"><i class="fa-solid fa-book" aria-hidden="true"></i> Edições digitais</a>
+    <a href="./faturamento.html" aria-current="page"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Faturamento</a>
+    <a href="./leitores.html"><i class="fa-solid fa-users" aria-hidden="true"></i> Leitores</a>
+  </nav>
 </header>
 <main class="shell" id="conteudo" tabindex="-1">
-<div class="introduction finance-hero">
-  <p class="eyebrow">Vendas digitais · Pix</p>
-  <h1>Faturamento</h1>
-</div>
+<div class="page-heading"><div><h1>Faturamento</h1><p>Vendas digitais · Pix</p></div></div>
 <div class="row finance-toolbar">
   <p id="status" role="status">Consultando acesso administrativo…</p>
   <div class="tools actions"><button id="refresh" type="button">Atualizar</button><button id="csv" type="button" hidden>Baixar CSV</button></div>
 </div>
-<section id="finance-access" class="finance-access" aria-labelledby="access-title" hidden>
+<section id="finance-access" class="finance-access surface" aria-labelledby="access-title" hidden>
   <h2 id="access-title">Acesso administrativo</h2>
   <p>Entre no painel com uma conta administrativa para consultar as vendas e a receita líquida da MIANI.</p>
   <a class="primary-action" href="../index.html">Abrir painel administrativo</a>
@@ -46,9 +53,9 @@
 <div>Vendas conciliadas<strong id="matched">—</strong><small>Conferência automática a cada 5 min</small></div>
 </section><p role="status" id="pending" hidden></p>
 <div class="grid">
-<section><h2 id="trend">Evolução</h2><small id="peak"></small><div id="plot"></div><div class="row axis"><span id="first"></span><span id="last"></span></div><small id="point" aria-live="polite"></small></section>
-<section><h2>Vendas por oferta</h2><small>Participação no faturamento bruto</small><div id="offers"></div></section></div>
-<section><h2>Fora do faturamento</h2><small>Pedidos por data de criação, sem somar valores ao total.</small>
+<section class="surface"><h2 id="trend">Evolução</h2><small id="peak"></small><div id="plot"></div><div class="row axis"><span id="first"></span><span id="last"></span></div><small id="point" aria-live="polite"></small></section>
+<section class="surface"><h2>Vendas por oferta</h2><small>Participação no faturamento bruto</small><div id="offers"></div></section></div>
+<section class="surface"><h2>Fora do faturamento</h2><small>Pedidos por data de criação, sem somar valores ao total.</small>
 <div class="audit"><small><b id="open"></b>Aguardando pagamento ou análise</small><small><b id="closed"></b>Cancelados, recusados ou devolvidos</small><small><b id="trial"></b>Testes identificados</small><small><b id="review"></b>Para conferir</small></div><small id="trialNote" hidden></small></section>
 <details id="detail"><summary id="details-label">Detalhamento das vendas</summary><div class="scroll" role="region" aria-labelledby="details-label" tabindex="0"><table><thead><tr><th>Período</th><th>Oferta</th><th>Pedidos</th><th>Livros</th><th>Bruto</th><th>Taxas confirmadas</th><th>Líquido confirmado</th><th>A conciliar</th></tr></thead><tbody id="lines"></tbody></table></div><p id="empty">Sem vendas aprovadas neste período.</p></details>
 <details><summary>Como calculamos os valores</summary>
