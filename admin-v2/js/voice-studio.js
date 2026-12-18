@@ -112,6 +112,10 @@ async function render(panel){
       '</section>'+
     '</div>';
 
+  const localProduction=document.createElement("section"); localProduction.className="voice-studio-card voice-studio-wide";
+  panel.querySelector(".voice-studio-funnel").before(localProduction);
+  void mountLocalProduction(localProduction,c);
+
   const status=panel.querySelector("[data-local-status]");
   const engineSelect=panel.querySelector("[data-engine-select]");
   const benchmarkSelect=panel.querySelector("[data-benchmark-select]");
@@ -243,6 +247,73 @@ async function render(panel){
     if(error)return alert("Não foi possível salvar a avaliação: "+error.message);
     alert("Avaliação salva no Arquivo Voz.");
   });
+}
+
+// Mount in the existing Arquivo Voz admin screen; no public client changes.
+async function mountLocalProduction(section, c) {
+  const text=(value)=>String(value??"");
+  const el=(tag,value)=>{const n=document.createElement(tag);if(value!=null)n.textContent=text(value);return n};
+  const api=async(action,fields={})=>{
+    const {data,error}=await c.functions.invoke("arquivo-voz-local",{body:{action,...fields}});
+    if(error||data?.error)throw Error(data?.error||"A integração local ainda não está disponível.");
+    return data;
+  };
+  const head=el("header"),title=el("h3","Produção automática"),hint=el("p","Conecte o Kokoro do computador à fila do acervo. Os áudios permanecem privados até a aprovação.");
+  head.append(title);section.append(head,hint);
+  const status=el("p","Consultando fila…");status.setAttribute("role","status");section.append(status);
+  const metrics=el("div");metrics.className="voice-studio-metrics";
+  const devices=el("div"),reviews=el("div"),actions=el("div");actions.className="voice-studio-actions";
+  const register=el("button","Conectar computador"),refresh=el("button","Atualizar");
+  register.type=refresh.type="button";register.className="voice-studio-primary";actions.append(register,refresh);
+  const secretBox=el("div");secretBox.hidden=true;section.append(actions,secretBox,metrics,devices,reviews);
+  const actionButton=(label,fn)=>{const b=el("button",label);b.type="button";b.onclick=async()=>{b.disabled=true;try{await fn()}catch(e){status.textContent=e.message}finally{b.disabled=false}};return b};
+  const render=async()=>{
+    try{
+      const data=await api("status");
+      status.textContent="A fila é sincronizada pelo hospedeiro ativo. Atualizado às "+new Date().toLocaleTimeString("pt-BR");
+      metrics.replaceChildren();
+      for(const [key,label] of [["approved","Aprovados"],["review","Em revisão"],["pending","Na fila"],["running","Gerando"],["failed","Falhas"],["missing","Sem fila"]]){
+        const card=el("article");card.append(el("strong",data.totals[key]||0),el("span",label));metrics.append(card);
+      }
+      devices.replaceChildren(el("h4","Computadores"));
+      if(!data.workers.length)devices.append(el("p","Nenhum computador conectado."));
+      for(const worker of data.workers){
+        const row=el("p");const online=worker.enabled&&worker.last_seen&&Date.now()-Date.parse(worker.last_seen)<180000;
+        row.append(el("strong",worker.name+" · "+(online?"Online":worker.enabled?"Offline":"Pausado")),document.createTextNode(" "),actionButton(worker.enabled?"Pausar":"Retomar",async()=>{await api("toggle",{worker:worker.id,enabled:!worker.enabled});await render()}));devices.append(row);
+      }
+      for(const job of data.jobs){devices.append(el("p",job.content_type+" #"+job.content_id+" · "+job.local_progress+"% · "+job.status))}
+      reviews.replaceChildren(el("h4","Narrações do Kokoro aguardando revisão"));
+      if(!data.reviews.length)reviews.append(el("p","Nenhuma gravação Kokoro atual para avaliar."));
+      for(const job of data.reviews){
+        const row=el("div");row.style.cssText="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0";
+        row.append(el("strong",job.title||job.content_type+" #"+job.content_id));
+        const player=el("audio");player.controls=true;player.preload="none";player.hidden=true;player.style.width="100%";
+        let heard=false;
+        const approve=actionButton("Aprovar e publicar",async()=>{
+          if(!heard||!confirm("Confirma que revisou esta narração e deseja disponibilizá-la aos leitores?"))return;
+          await api("approve",{job:job.id,confirm:true});await render();
+        });
+        approve.disabled=true;
+        player.addEventListener("play",()=>{heard=true;approve.disabled=false});
+        row.append(actionButton("Ouvir",async()=>{player.src=(await api("preview",{job:job.id})).url;player.hidden=false;await player.play()}),approve,player);
+        reviews.append(row);
+      }
+    }catch(e){status.textContent=e.message;register.disabled=true;refresh.disabled=false;}
+  };
+  register.onclick=async()=>{
+    const name=prompt("Nome do computador","Notebook principal");if(!name)return;
+    register.disabled=true;
+    try{
+      const result=await api("register",{name});
+      const label=el("p","Copie o token uma única vez e cole no instalador do Windows. Não compartilhe.");
+      const input=el("input");input.type="password";input.readOnly=true;input.value=result.token;
+      const copy=actionButton("Copiar token",async()=>{await navigator.clipboard.writeText(input.value);status.textContent="Token copiado."});
+      const hide=actionButton("Ocultar",async()=>{input.value="";secretBox.replaceChildren();secretBox.hidden=true});
+      secretBox.replaceChildren(label,input,copy,hide);secretBox.hidden=false;await render();
+    }catch(e){status.textContent=e.message}finally{register.disabled=false}
+  };
+  refresh.onclick=()=>render();
+  await render();
 }
 
 window.ArquivoVozStudio={render};
