@@ -42,31 +42,47 @@
       const label = $(sidebar, ".admin-v2-easy-find label");
       if (label) label.textContent = "Buscar função";
     }
-    // Group existing buttons without replacing their event listeners or counts.
-    const sections = [
-      ["Painel", "overview"],
-      ["Editorial", "content"],
-      ["Comunidade e controle", "community"]
-    ];
-    // The current order puts intelligence after overview, before content.
-    const sectionLabels = sections.map(([title, key]) => {
-      const target = $(nav, '[data-admin-hub-view="' + key + '"]');
-      if (!target) return null;
-      const heading = el("p", "as-nav-caption", title);
-      heading.setAttribute("aria-hidden", "true");
-      target.before(heading);
-      return heading;
-    }).filter(Boolean);
+    // Keep only daily tools in the permanent menu. Secondary and legacy
+    // controls remain accessible on demand, including through the existing search.
+    const primaryViews = new Set(["overview", "content", "schedule", "voiceStudio"]);
+    const primaryLinks = new Set(["./editorial/", "./campanhas.html"]);
+    const secondary = el("details", "as-secondary-nav");
+    const secondarySummary = el("summary", "as-secondary-summary");
+    secondarySummary.append(icon("fa-ellipsis"), el("span", "", "Mais funções"), icon("fa-chevron-down"));
+    const secondaryBody = el("div", "as-secondary-links");
+    secondary.append(secondarySummary, secondaryBody);
+    Array.from(nav.querySelectorAll(":scope > button[data-admin-hub-view]")).forEach(node => {
+      if (!primaryViews.has(node.dataset.adminHubView)) secondaryBody.append(node);
+    });
     const extras = $(nav, ".admin-v2-extra-nav");
     if (extras) {
-      const heading = el("p", "as-nav-caption", "Ferramentas");
-      heading.setAttribute("aria-hidden", "true");
-      extras.prepend(heading);
-      sectionLabels.push(heading);
+      const secondaryExtras = el("div", "admin-v2-extra-nav");
+      Array.from(extras.querySelectorAll("a,button")).forEach(node => {
+        if (!primaryLinks.has(node.getAttribute("href"))) secondaryExtras.append(node);
+      });
+      if (secondaryExtras.childElementCount) secondaryBody.append(secondaryExtras);
+      if (!extras.childElementCount) extras.remove();
     }
-    if (input) input.addEventListener("input", () => {
-      sectionLabels.forEach(heading => { heading.hidden = Boolean(input.value.trim()); });
-    });
+    nav.append(secondary);
+    let beforeSearch = null;
+    function syncSecondarySearch() {
+      const searching = Boolean(input?.value.trim());
+      if (searching) {
+        if (beforeSearch === null) beforeSearch = secondary.open;
+        // The existing search filters the moved controls before this listener.
+        const matches = Array.from(secondaryBody.querySelectorAll("button[data-admin-hub-view],a,button")).some(node => !node.hidden);
+        secondary.hidden = !matches;
+        secondary.open = matches;
+      } else {
+        secondary.hidden = false;
+        if (beforeSearch !== null) { secondary.open = beforeSearch; beforeSearch = null; }
+      }
+    }
+    if (input) {
+      input.addEventListener("input", syncSecondarySearch);
+      input.addEventListener("keydown", event => { if (event.key === "Escape") syncSecondarySearch(); });
+    }
+    let legacyNarration;
 
     // On mobile the existing drawer still opens/closes through its original
     // toggle. Add a dismiss surface and avoid trapping invisible tab stops.
@@ -104,6 +120,7 @@
     // Existing tabs and sidebar controls remain the single navigation source.
     function go(key, feature) {
       const navButton = $(nav, '[data-admin-hub-view="' + key + '"]');
+      if (navButton && secondary.contains(navButton)) secondary.open = true;
       (navButton || feature)?.click();
     }
     function category(key) {
@@ -111,10 +128,6 @@
       if (!tab) return;
       go("content");
       tab.click();
-    }
-    function extra(href) {
-      const anchor = Array.from(nav.querySelectorAll("a")).find(a => a.getAttribute("href") === href);
-      anchor?.click();
     }
 
     function makeFolder(spec) {
@@ -238,30 +251,28 @@
       if (original.dataset.visualized === "1") return;
       original.dataset.visualized = "1";
       const metrics = Object.fromEntries(Array.from(original.querySelectorAll("[data-go]")).map(b => [b.dataset.go, b]));
-      // Preserve original bound click handlers; move secondary actions out of
-      // the metric row and expose them through the glass folders / orbit.
-      const metricContent = metrics.content;
-      const metricNarration = metrics.narration;
-      const intro = $(overview, ".admin-hub-intro");
-      if (intro) {
-        const label = $(intro, "div > span");
-        const heading = $(intro, "h2");
-        const paragraph = $(intro, "p");
-        if (label) label.remove();
-        if (heading) heading.textContent = "Central de Arquivo";
-        if (paragraph) paragraph.remove();
+      // The old manual recorder was intentionally absent from the permanent
+      // sidebar. Retain access only inside the folded secondary tools.
+      if (metrics.narration) {
+        if (!legacyNarration) {
+          legacyNarration = button("", "as-legacy-narration");
+          legacyNarration.dataset.adminHubView = "narration";
+          legacyNarration.append(icon("fa-microphone-lines"), el("span", "", "Narração antiga"));
+          secondaryBody.append(legacyNarration);
+          if (input?.value.trim()) input.dispatchEvent(new Event("input", {bubbles:true}));
+        }
+        legacyNarration.onclick = () => metrics.narration.click();
       }
+      const intro = $(overview, ".admin-hub-intro");
+      if (intro) intro.remove(); // the topbar already identifies the page
       const folders = el("section", "as-folder-section");
-      folders.append(el("h3", "as-section-title", "Acesso rápido"));
+      folders.append(el("h3", "as-section-title", "Editorias"));
       const folderGrid = el("div", "as-folder-grid");
       const file = (label, iconName, open) => ({label, icon:iconName, open});
       const tabFile = (key, label, iconName) => $(hub, '[data-admin-tab="' + key + '"]') && file(label, iconName, () => category(key));
-      const navFile = (key, label, iconName) => $(nav, '[data-admin-hub-view="' + key + '"]') && file(label, iconName, () => go(key, metrics[key]));
-      const extraFile = (href, label, iconName) => Array.from(nav.querySelectorAll("a")).some(a => a.getAttribute("href") === href) && file(label, iconName, () => extra(href));
       const groups = [
         {label:"Acervo criminal",tone:"red",files:[tabFile("dossies","Dossiês","fa-folder-open"),tabFile("diarios","Garimpo Sombrio","fa-newspaper"),tabFile("especiais","Especiais","fa-moon")]},
-        {label:"Pesquisa e biblioteca",tone:"ice",files:[tabFile("pericias","Perícia","fa-microscope"),tabFile("livros","Livros","fa-book-open"),tabFile("novels","Novels","fa-feather-pointed"),extraFile("./atlas.html","Atlas Criminal","fa-map-location-dot")]},
-        {label:"Produção editorial",tone:"yellow",files:[navFile("voiceStudio","Arquivo Voz","fa-wave-square"),metricNarration && file("Narração do Arquivo","fa-microphone-lines",() => metricNarration.click()),extraFile("./editorial/","Estúdio de livros","fa-book-open"),extraFile("./campanhas.html","Campanhas temáticas","fa-calendar-days")]}
+        {label:"Pesquisa e biblioteca",tone:"ice",files:[tabFile("pericias","Perícia","fa-microscope"),tabFile("livros","Livros","fa-book-open"),tabFile("novels","Novels","fa-feather-pointed")]}
       ];
       groups.forEach(group => {
         group.files = group.files.filter(Boolean);
@@ -269,39 +280,49 @@
       });
       folders.append(folderGrid);
       const orbit = makeOrbit(metrics);
-      if (folderGrid.childElementCount) {
-        original.after(folders);
-        // The original general-content button remains available via the sidebar,
-        // and the original narration shortcut is bound to its folder file.
-        if (metricContent && $(nav, '[data-admin-hub-view="content"]')) metricContent.remove();
-        if (metricNarration && groups[2].files.some(item => item.label === "Narração do Arquivo")) metricNarration.remove();
-      }
+      // Show just the two actionable indicators. All other modules already
+      // have navigation, so their metric shortcuts need not occupy a second row.
+      if (folderGrid.childElementCount) original.after(folders);
+      ["users", "community", "content", "narration"].forEach(key => {
+        // Keep a fallback if the corresponding navigation could not be mounted.
+        const accessible = key === "narration" ? legacyNarration : $(nav, '[data-admin-hub-view="' + key + '"]');
+        if (accessible) metrics[key]?.remove();
+      });
+
+      const more = el("details", "as-overview-details");
+      const summary = el("summary", "as-overview-summary");
+      summary.append(icon("fa-chevron-down"), el("span", "", "Informações complementares"));
+      const detailsBody = el("div", "as-overview-details-body");
+      more.append(summary, detailsBody);
       const work = $(grid, ".admin-hub-card:not(.admin-hub-privacy-card)");
       const privacy = $(grid, ".admin-hub-privacy-card");
+      // The previously requested orbital effect remains available, but it no
+      // longer repeats the daily menu in the default overview.
       if (orbit && work) {
         const row = el("div", "as-overview-row");
-        grid.before(row);
         row.append(orbit, work);
+        detailsBody.append(row);
+      } else {
+        if (orbit) detailsBody.append(orbit);
+        if (work) detailsBody.append(work);
       }
-      // Preserve all privacy text but put secondary information below the fold.
       if (privacy) {
         const disclosure = el("details", "as-privacy-disclosure");
-        const summary = el("summary", "", "Limite de privacidade");
-        summary.prepend(icon("fa-user-lock"));
+        const label = el("summary", "", "Limite de privacidade");
+        label.prepend(icon("fa-user-lock"));
         const body = el("div", "as-privacy-copy");
         Array.from(privacy.querySelectorAll("p")).forEach(p => body.append(p));
-        disclosure.append(summary, body);
-        grid.before(disclosure);
+        disclosure.append(label, body);
+        detailsBody.append(disclosure);
         privacy.remove();
       }
-      if (!grid.childElementCount) grid.remove();
-      // The same registrations element can be removed by the original overview
-      // refresh. Reattach the exact element, including its click listener.
-      if (registrations && registrations.parentElement !== overview) overview.append(registrations);
+      if (registrations && registrations.parentElement !== detailsBody) detailsBody.append(registrations);
       if (registrations) {
         const heading = $(registrations, "h2");
         if (heading) heading.textContent = "Cadastros de leitores";
       }
+      grid.before(more);
+      if (!grid.childElementCount) grid.remove();
     }
     const observer = new MutationObserver(render);
     observer.observe(overview, {childList:true});

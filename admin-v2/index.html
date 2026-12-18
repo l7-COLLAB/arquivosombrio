@@ -49,7 +49,7 @@ body.admin-dashboard-open .admin-hub-sidebar nav{overflow:visible!important}
 <link rel="stylesheet" href="./css/admin-identity-20261018.css?v=1">
 <link rel="stylesheet" href="./css/easy-navigation.css?v=1">
 <link rel="stylesheet" href="./css/content-assist.css?v=1">
-<link rel="stylesheet" href="./css/admin-visual.css?v=20261218-3">
+<link rel="stylesheet" href="./css/admin-visual.css?v=20261218-4">
 </head>
 <body>
 <main id="admin-panel-loading"><div><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i><p id="admin-panel-status">Abrindo a Central de Arquivo...</p></div></main>
@@ -133,7 +133,7 @@ if(hub){
    console.warn("Busca de funções não pôde ser iniciada; menu original preservado.",navigationError);
  }
  try {
-   await load("o visual administrativo","./js/admin-visual.js?v=20261218-2",12000);
+   await load("o visual administrativo","./js/admin-visual.js?v=20261218-3",12000);
    window.ArquivoAdminVisual?.init(hub,metrics);
  } catch (visualError) {
    console.warn("Visual administrativo indisponível; painel original preservado.",visualError);
