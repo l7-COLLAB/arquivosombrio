@@ -1,6 +1,6 @@
 """Arquivo Voz Local. Uses the already validated L7 Kokoro Studio runtime."""
 from __future__ import annotations
-import argparse, base64, ctypes, getpass, hashlib, json, logging, os, re, sys, tempfile, threading, time
+import argparse, base64, ctypes, hashlib, json, logging, os, re, sys, tempfile, threading, time
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -66,9 +66,15 @@ def api(token: str, action: str, **fields):
 def load_token() -> str:
     return dpapi(SETTINGS.read_bytes(),False).decode()
 
+def clipboard_token(stream):
+    # The installer passes clipboard text via a private stdin pipe, never argv.
+    token = stream.read(4096).strip()
+    if not re.fullmatch("[0-9a-f]{64}", token):
+        raise ValueError("Token invalido. Copie o token pelo painel e execute INSTALAR.bat novamente.")
+    return token
+
 def configure():
-    token = getpass.getpass("Cole o token do hospedeiro (os caracteres ficam ocultos): ").strip()
-    if not re.fullmatch("[0-9a-f]{64}",token): raise ValueError("Token invalido.")
+    token = clipboard_token(sys.stdin)
     if api(token,"probe").get("ok") is not True: raise RuntimeError("Conexao nao validada.")
     BASE.mkdir(parents=True,exist_ok=True)
     tmp = SETTINGS.with_suffix(".tmp")
@@ -213,7 +219,19 @@ def main():
     BASE.mkdir(parents=True,exist_ok=True)
     log.setLevel(logging.INFO);handler=RotatingFileHandler(BASE/"audio-engine.log",maxBytes=1_000_000,backupCount=3,encoding="utf-8")
     handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"));log.addHandler(handler)
-    if args.configure: configure();return
+    if args.configure:
+        try:
+            configure()
+        except ValueError:
+            print("Token invalido na area de transferencia. Copie o token pelo painel e tente novamente.")
+            sys.exit(1)
+        except RemoteError as exc:
+            print(f"Servidor recusou a conexao (HTTP {exc.code}). Confira se o token esta ativo.")
+            sys.exit(1)
+        except Exception:
+            print("Nao foi possivel validar a conexao ou proteger o token no Windows.")
+            sys.exit(1)
+        return
     # OS releases the exclusive lock if Windows turns off or the process crashes.
     import msvcrt
     with (BASE/"worker.lock").open("a+b") as f:

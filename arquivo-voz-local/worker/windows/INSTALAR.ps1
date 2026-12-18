@@ -25,12 +25,25 @@ $existing = Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue
 if ($existing -and $existing.State -eq "Running") { throw "Pare o Audio Engine pelo Agendador de Tarefas antes de atualizar." }
 Copy-Item (Join-Path $PSScriptRoot "audio_engine.py") $worker -Force
 Write-Host "O programa reutilizara o Kokoro e nao instalara outro Python."
-Write-Host "Antes de continuar, crie um token de hospedeiro em Arquivo Voz no painel do site."
-& $python -I $worker --configure
-if ($LASTEXITCODE -ne 0) { throw "Nao foi possivel conectar. O Agendador nao foi alterado." }
+Write-Host "Versao piloto 2 - leitura automatica da area de transferencia."
+Write-Host "Copie o token em Arquivo Voz no painel do site. Nao cole nesta janela."
+Read-Host "Com o token copiado, pressione ENTER para continuar" | Out-Null
+$token = $null
+try {
+    $token = [string](Get-Clipboard -Raw -ErrorAction Stop)
+    $token = $token.Trim()
+    if ($token -cnotmatch '^[0-9a-f]{64}$') {
+        throw "A area de transferencia nao contem um token valido de 64 caracteres. Copie o token no painel e tente novamente."
+    }
+    Write-Host "Token identificado. Validando conexao sem exibir a credencial..."
+    $token | & $python -I $worker --configure
+    if ($LASTEXITCODE -ne 0) { throw "Nao foi possivel conectar. O Agendador nao foi alterado." }
+} finally {
+    $token = $null
+}
 $pythonw = Join-Path (Split-Path $python) "pythonw.exe"
 if (!(Test-Path $pythonw)) { throw "pythonw.exe nao encontrado. Nada foi ativado." }
-$confirm = Read-Host "Ativar a fila agora e iniciar automaticamente ao entrar no Windows? Digite SIM"
+$confirm = Read-Host "Ativar o piloto e iniciar automaticamente ao entrar no Windows? Digite SIM"
 if ($confirm -ne "SIM") { Write-Host "Conexao configurada, mas tarefa nao ativada."; exit 0 }
 $user = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
 $action = New-ScheduledTaskAction -Execute $pythonw -Argument ('-I "' + $worker + '"') -WorkingDirectory $dest
