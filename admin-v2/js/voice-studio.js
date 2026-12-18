@@ -283,8 +283,8 @@ async function mountLocalProduction(section, c) {
       }
       for(const job of data.jobs){devices.append(el("p",job.content_type+" #"+job.content_id+" · "+job.local_progress+"% · "+job.status))}
       reviews.replaceChildren(el("h4","Narrações do Kokoro aguardando revisão"));
-      if(!data.reviews.length)reviews.append(el("p","Nenhuma gravação Kokoro atual para avaliar."));
-      for(const job of data.reviews){
+      if(!data.reviews.some(j=>data.workers.some(w=>w.pilot_job_id===j.id)))reviews.append(el("p","O áudio do piloto aparecerá aqui após a geração."));
+      for(const job of data.reviews.filter(j=>data.workers.some(w=>w.pilot_job_id===j.id))){
         const row=el("div");row.style.cssText="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0";
         row.append(el("strong",job.title||job.content_type+" #"+job.content_id));
         const player=el("audio");player.controls=true;player.preload="none";player.hidden=true;player.style.width="100%";
@@ -316,5 +316,14 @@ async function mountLocalProduction(section, c) {
   await render();
 }
 
-window.ArquivoVozStudio={render};
+async function renderPilot(panel){
+ const c=client();
+ if(!c)throw new Error("Supabase indisponível.");
+ panel.replaceChildren();
+ const section=document.createElement("section");
+ section.className="voice-studio-card voice-studio-wide";
+ panel.append(section);
+ await mountLocalProduction(section,c);
+}
+window.ArquivoVozStudio={render,renderPilot};
 })();
