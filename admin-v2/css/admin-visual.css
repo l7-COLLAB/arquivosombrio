@@ -521,7 +521,7 @@ body.admin-dashboard-open .as-nav-caption[hidden] {display:none!important}
   body.admin-dashboard-open .admin-hub-shell *,
   body.admin-dashboard-open .admin-hub-shell *::before,
   body.admin-dashboard-open .admin-hub-shell *::after {
-    animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;
+    animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;
   }
 }
 
@@ -564,6 +564,11 @@ body.admin-dashboard-open .as-glass-folder:not(.is-open) .as-folder-file :is(spa
 body.admin-dashboard-open .as-glass-folder:not(.is-open) .as-folder-file::after{
   content:"";position:absolute;top:9px;left:12px;width:38%;height:2px;
   background:#becbd7;opacity:.38;border-radius:4px;
+}
+body.admin-dashboard-open #admin-manager .admin-v2-easy-find input {
+  border:1px solid var(--as-admin-line)!important;border-radius:9px!important;
+  background:#0c0f15!important;color:var(--as-admin-text)!important;
+  font:400 13px/1.35 Inter,sans-serif!important;
 }
 /* Consume the older !important tab rules only within this visual layer. */
 body.admin-dashboard-open #admin-manager .admin-content-tabs button{
