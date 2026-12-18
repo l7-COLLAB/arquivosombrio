@@ -69,3 +69,19 @@ test('modo de manutenção está desativado e novels não são importadas pela U
   assert.doesNotMatch(page, /\.\.\/css\/novels\.css/);
   assert.doesNotMatch(nav + assist, /novels\.html/);
 });
+
+
+test('reformulação visual é carregada após a autenticação, sem novas operações de dados', () => {
+  const visual = read('admin-v2/js/admin-visual.js');
+  const css = read('admin-v2/css/admin-visual.css');
+  assert.doesNotThrow(() => new vm.Script(visual, { filename: 'admin-visual.js' }));
+  assert.match(page, /admin-visual\.css\?v=/);
+  assert.ok(page.indexOf('await load("o visual administrativo"') > page.indexOf('await abrirPainelAdmin(sessao)'));
+  assert.match(page, /ArquivoAdminVisual\?\.init\(hub,metrics\)/);
+  assert.doesNotMatch(visual, /\.functions\.invoke\s*\(|\.from\s*\(\s*[\x27\x22]|fetch\s*\(|localStorage|sessionStorage/);
+  for (const token of ['data-admin-tab','data-admin-hub-view','aria-expanded','aria-pressed','MutationObserver','registrations.parentElement']) assert.ok(visual.includes(token), token);
+  for (const token of ['.as-glass-folder','.as-orbit-node','backdrop-filter','prefers-reduced-motion:reduce','max-width:700px']) assert.ok(css.includes(token), token);
+  assert.match(css, /--as-admin-red:#ff535a/);
+  assert.match(css, /--as-admin-yellow:#ffcf39/);
+  assert.match(css, /--as-admin-ice:#9bdeff/);
+});
