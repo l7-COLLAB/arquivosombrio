@@ -31,3 +31,24 @@ test('Não se expõem notas ou endereços pessoais no dataset público',()=>{
  assert.doesNotMatch(js,/review_note|review_reference|exact_address|navigator\.geolocation/);
  assert.match(js,/from\s*['"]?case_atlas_public|rest\/v1\/case_atlas_public/);
 });
+test('Globo nativo usa cartografia local e mantém navegação por teclado',()=>{
+ const globe=read('js/atlas-globe.js');const land=read('js/atlas-globe-land.js');
+ assert.match(html,/atlas-globe-land\.js\?v=\d+/);
+ assert.match(html,/atlas-globe\.js\?v=\d+/);
+ assert.doesNotMatch(html,/leaflet|tile\.openstreetmap/);
+ assert.match(globe,/ArrowLeft/);
+ assert.match(globe,/prefers-reduced-motion/);
+ const vm=require('node:vm');
+ const ctx=vm.createContext({window:{}});
+ vm.runInContext(land,ctx);
+ assert.ok(ctx.window.ATLAS_LAND_DOTS.length>4000);
+ vm.runInContext(globe,ctx);
+ const result=ctx.window.atlasGlobeAverage([{latitude:0,longitude:179},{latitude:0,longitude:-179}]);
+ assert.ok(Math.abs(Math.abs(result[1])-180)<1);
+});
+test('Filtros, paginação e contagens usam registros do acervo',()=>{
+ assert.match(html,/id="atlas-type"/);assert.match(html,/id="atlas-period"/);
+ assert.match(js,/uniqueCases\.slice\(0,visibleLimit\)/);
+ assert.match(js,/source_type \+ ':' \+ item\.source_id/);
+ assert.match(js,/Mistério investigativo/);
+});

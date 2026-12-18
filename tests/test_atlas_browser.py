@@ -1,4 +1,4 @@
-"""Teste de interface do Atlas em Chromium, sem depender de CDN, tiles ou dados privados.
+"""Teste de interface do Atlas em Chromium, com o globo real e dados de exemplo.
 
 Executar na raiz: python3 -m unittest tests/test_atlas_browser.py -v
 No GitHub Actions as capturas ficam em artifacts/atlas-browser.
@@ -41,47 +41,6 @@ FIXTURE = [
          latitude=40.58, longitude=-122.39, event_year=2017, location_precision="city"),
 ]
 
-# Simula somente a interface Leaflet; não afirma que tiles externos carregaram.
-# O teste de produção em scripts/qa-atlas-production.py cobre HTTP real.
-FAKE_LEAFLET = r"""
-(() => {
-  window.__atlasCalls = [];
-  window.__atlasMarkers = [];
-  const map = {
-    setView(coords, zoom) {
-      window.__atlasCalls.push({method:'setView',coords,zoom}); return this;
-    },
-    fitBounds(coords) {
-      window.__atlasCalls.push({method:'fitBounds',coords}); return this;
-    },
-    getBounds() {
-      return {pad() {return {contains() {return true}}}};
-    },
-    on() {return this;}
-  };
-  const layer = {
-    addTo() {return this},
-    clearLayers() {window.__atlasMarkers=[]},
-    addLayer(marker) {window.__atlasMarkers.push(marker)}
-  };
-  window.L = {
-    map() {return map},
-    tileLayer() {return {addTo() {return this}}},
-    markerClusterGroup() {return layer},
-    featureGroup() {return layer},
-    divIcon() {return {}},
-    latLngBounds(coords) {return coords},
-    marker(coords, options) {
-      return {
-        coords, options,
-        bindPopup(content) {this.popup=content;return this}
-      }
-    }
-  };
-})();
-"""
-
-
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -119,8 +78,8 @@ class AtlasBrowserTests(unittest.TestCase):
         page.route("https://cdn.jsdelivr.net/**", lambda route: route.abort())
         page.route("https://tile.openstreetmap.org/**", lambda route: route.abort())
         page.route("https://fonts.googleapis.com/**", lambda route: route.abort())
-        if map_mock:
-            page.add_init_script(FAKE_LEAFLET)
+        if not map_mock:
+            page.route("**/js/atlas-globe-land.js*", lambda route: route.abort())
         def answer_api(route):
             if api_error:
                 route.fulfill(status=403, body='{"message":"denied"}',
@@ -157,15 +116,15 @@ class AtlasBrowserTests(unittest.TestCase):
         page.locator("#atlas-search").fill("bogota")
         expect(page.locator("#atlas-count")).to_have_text("1 caso")
         expect(page.locator(".case-body h3")).to_have_text("Luis Andrés Colmenares")
-        calls = page.evaluate("window.__atlasCalls")
-        self.assertTrue(any(c["method"] == "setView" and
-                            abs(c["coords"][0] - 4.71) < .1 for c in calls), calls)
+        center=float(page.locator("#atlas-map").get_attribute("data-center-lat"))
+        self.assertAlmostEqual(center,4.71,delta=.1)
         context.close()
 
     def test_country_filter_and_clear(self):
         context, page = self.page()
         page.locator("#atlas-country").select_option("Estados Unidos")
         expect(page.locator("#atlas-count")).to_have_text("3 casos")
+        page.locator(".advanced summary").click()
         page.locator("#atlas-city").select_option("Redding")
         expect(page.locator("#atlas-count")).to_have_text("2 casos")
         page.locator("#atlas-clear").click()
@@ -173,24 +132,61 @@ class AtlasBrowserTests(unittest.TestCase):
         self.assertEqual(page.locator("#atlas-country").input_value(), "")
         context.close()
 
-    def test_popup_city_groups_and_case_links(self):
+    def test_globe_country_regions_and_case_links(self):
         context, page = self.page()
-        self.assertEqual(page.evaluate("window.__atlasMarkers.length"), 4)
-        page.evaluate("""() => {
-            const marker = window.__atlasMarkers.find(m => m.coords[0] === 40.58);
-            document.body.append(marker.popup);
-        }""")
-        page.get_by_role("button", name="Ver casos desta cidade").click()
+        expect(page.locator("#atlas-map.globe-ready canvas")).to_have_count(1)
+        marker = page.get_by_role("button", name="Estados Unidos — 3 casos")
+        expect(marker).to_be_visible()
+        marker.click()
+        expect(page.locator("#atlas-count")).to_have_text("3 casos")
+        self.assertEqual(page.locator("#atlas-country").input_value(), "Estados Unidos")
+        page.locator(".advanced summary").click()
+        page.locator("#atlas-region").select_option("Califórnia")
         expect(page.locator("#atlas-count")).to_have_text("2 casos")
-        self.assertEqual(page.locator("#atlas-city").input_value(), "Redding")
         self.assertEqual(page.locator(".case-body a").count(), 2)
         for link in page.locator(".case-body a").all():
             self.assertRegex(link.get_attribute("href"), r"^/arquivo/(caso|garimpo)-\d+\.html$")
         context.close()
 
+    def test_rotation_keyboard_viewport_and_category(self):
+        context,page=self.page()
+        globe=page.locator("#atlas-map")
+        first=float(globe.get_attribute("data-center-lon"))
+        globe.focus()
+        globe.press("ArrowRight")
+        self.assertAlmostEqual(float(globe.get_attribute("data-center-lon")),first+20,delta=.1)
+        page.get_by_role("button",name="Girar para oeste").click()
+        self.assertAlmostEqual(float(globe.get_attribute("data-center-lon")),first-8,delta=.1)
+        page.locator("#atlas-type").select_option("dossie")
+        expect(page.locator("#atlas-count")).to_have_text("1 caso")
+        expect(page.locator(".case-kind")).to_have_text("Dossiê")
+        page.locator("#atlas-clear").click()
+        expect(page.locator("#atlas-count")).to_have_text("5 casos")
+        page.locator("#atlas-period").select_option("2010–2019")
+        expect(page.locator("#atlas-count")).to_have_text("3 casos")
+        page.locator("#atlas-clear").click()
+        page.locator("#atlas-viewport").check()
+        self.assertLess(int(page.locator("#atlas-count").inner_text().split()[0]),5)
+        page.locator("#atlas-rotate").click()
+        expect(page.locator("#atlas-viewport")).not_to_be_checked()
+        expect(page.locator("#atlas-count")).to_have_text("5 casos")
+        context.close()
+
+    def test_drag_changes_globe_orientation(self):
+        context,page=self.page()
+        globe=page.locator("#atlas-map")
+        center=float(globe.get_attribute("data-center-lon"))
+        rect=globe.bounding_box()
+        page.mouse.move(rect["x"]+rect["width"]*.45,rect["y"]+rect["height"]*.53)
+        page.mouse.down()
+        page.mouse.move(rect["x"]+rect["width"]*.60,rect["y"]+rect["height"]*.59,steps=6)
+        page.mouse.up()
+        self.assertNotEqual(float(globe.get_attribute("data-center-lon")),center)
+        context.close()
+
     def test_map_missing_keeps_filters_and_timeline(self):
         context, page = self.page(390, map_mock=False)
-        expect(page.locator("#atlas-map")).to_contain_text("O mapa não carregou")
+        expect(page.locator("#atlas-map")).to_contain_text("O globo não carregou")
         self.assertTrue(page.locator("#atlas-viewport").is_disabled())
         self.assertEqual(page.locator(".case").count(), 5)
         page.locator("#atlas-search").fill("Redding")
@@ -202,6 +198,7 @@ class AtlasBrowserTests(unittest.TestCase):
             page.route(f"https://{lang}.wikipedia.org/w/api.php**", lambda route, _request, entries=entries:
                        route.fulfill(status=status, json={"query": {"pages": entries}},
                                      headers={"Access-Control-Allow-Origin": "*"}))
+        page.locator(".discovery-details > summary").click()
         page.locator("#atlas-place").fill(place)
         page.get_by_role("button", name="Buscar casos no local").click()
         expect(page.locator("#atlas-discovery-results")).to_be_visible()
@@ -222,7 +219,7 @@ class AtlasBrowserTests(unittest.TestCase):
         expect(page.locator("#atlas-discovery-list a")).to_have_attribute(
             "href", "https://pt.wikipedia.org/?curid=41")
         expect(page.locator("#atlas-count")).to_have_text("0 casos")
-        self.assertEqual(page.evaluate("window.__atlasMarkers.length"), 0)
+        expect(page.locator(".globe-marker")).to_have_count(0)
         context.close()
 
     def test_published_case_replaces_its_external_link_only(self):
@@ -258,3 +255,4 @@ class AtlasBrowserTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

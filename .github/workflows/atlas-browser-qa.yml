@@ -4,6 +4,8 @@ on:
     paths:
       - atlas.html
       - js/atlas-criminal.js
+      - js/atlas-globe.js
+      - js/atlas-globe-land.js
       - css/atlas-criminal.css
       - tests/test_atlas_browser.py
       - scripts/qa-atlas-production-browser.py
@@ -13,6 +15,8 @@ on:
     paths:
       - atlas.html
       - js/atlas-criminal.js
+      - js/atlas-globe.js
+      - js/atlas-globe-land.js
       - css/atlas-criminal.css
       - tests/test_atlas_browser.py
       - scripts/qa-atlas-production-browser.py
@@ -67,7 +71,7 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Verificar navegador real no domínio publicado
         run: |
-          python scripts/qa-atlas-production-browser.py --output artifacts/atlas-production-browser
+          python scripts/qa-atlas-production-browser.py --require-globe --output artifacts/atlas-production-browser
       - name: Anexar capturas mobile/desktop e relatório JSON
         if: always()
         uses: actions/upload-artifact@v4
@@ -153,3 +157,4 @@ jobs:
         run: |
           echo 'Falha na homologação de produção: consultar os artefatos e corrigir a causa.' >&2
           exit 1
+
