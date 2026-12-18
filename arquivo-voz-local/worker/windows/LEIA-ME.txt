@@ -1,0 +1,21 @@
+ARQUIVO SOMBRIO - AUDIO ENGINE LOCAL
+Versao piloto. Nao execute antes de o backend ter sido homologado e implantado.
+
+1. Extraia todo o ZIP em uma pasta.
+2. Confirme que o L7 Kokoro Studio gera audio normalmente.
+3. No painel administrativo, em Arquivo Voz, gere um token de hospedeiro.
+4. Abra INSTALAR.bat, cole o token (ele nao aparece na tela) e confirme SIM
+   apenas quando quiser iniciar a fila. O token e salvo com Windows DPAPI,
+   vinculado ao usuario atual. Nao use uma chave service_role.
+5. O Agendador de Tarefas inicia o worker ao entrar na conta Windows.
+   A janela do Studio nao precisa permanecer aberta.
+6. PAUSAR.bat desativa/interrompe a tarefa; RETOMAR.bat reativa e inicia.
+   ABRIR_LOG.bat mostra diagnosticos sem imprimir credenciais.
+7. Somente a geracao e o envio sao automaticos nesta primeira etapa.
+   Narrações ficam em revisao e aparecem no player apos aprovacao editorial.
+   Se o PC desligar, a fila permanece no banco: a concessao do trabalho
+   expirara e ele podera ser gerado novamente, ate tres tentativas locais.
+
+O computador deve ficar ligado, com a sessao Windows iniciada e internet.
+O worker nao acorda o PC suspenso. Nao use duas instancias simultaneas
+do Kokoro Studio em um PC com 8 GB de RAM.

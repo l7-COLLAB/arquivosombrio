@@ -43,3 +43,6 @@ verify_jwt = false # availability is public; playback requires a verified user J
 
 [functions.public-contribution-submit]
 verify_jwt = false # bounded public suggestion/metric ingestion with atomic rate limits
+
+[functions.arquivo-voz-local]
+verify_jwt = false # verified worker token or verified admin session in handler
