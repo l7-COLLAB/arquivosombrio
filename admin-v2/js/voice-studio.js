@@ -262,14 +262,57 @@ async function mountLocalProduction(section, c) {
   head.append(title);section.append(head,hint);
   const status=el("p","Consultando fila…");status.setAttribute("role","status");section.append(status);
   const metrics=el("div");metrics.className="voice-studio-metrics";
-  const devices=el("div"),reviews=el("div"),actions=el("div");actions.className="voice-studio-actions";
+  const devices=el("div"),reviews=el("div"),queue=el("div"),actions=el("div");actions.className="voice-studio-actions";
   const register=el("button","Conectar computador"),refresh=el("button","Atualizar");
   register.type=refresh.type="button";register.className="voice-studio-primary";actions.append(register,refresh);
-  const secretBox=el("div");secretBox.hidden=true;section.append(actions,secretBox,metrics,devices,reviews);
+  const secretBox=el("div");secretBox.hidden=true;section.append(actions,secretBox,queue,metrics,devices,reviews);
   const actionButton=(label,fn)=>{const b=el("button",label);b.type="button";b.onclick=async()=>{b.disabled=true;try{await fn()}catch(e){status.textContent=e.message}finally{b.disabled=false}};return b};
+  // Keep one compact progress bar per case, using server-confirmed coverage.
+  const overall=el("div"),rows=el("div"),filter=el("select"),summary=el("p");
+  filter.setAttribute("aria-label","Filtrar casos da fila");
+  for(const [value,label] of [["all","Todos os casos"],["running","Em produção"],["waiting","Aguardando"],["ready","Áudio pronto"]]){
+    const option=el("option",label);option.value=value;filter.append(option);
+  }
+  rows.style.cssText="max-height:420px;overflow:auto;display:grid;gap:10px;padding:4px 8px 4px 0";
+  queue.append(el("h4","Progresso da fila"),overall,summary,filter,rows);
+  const bar=(value,label)=>{
+    const p=el("progress");p.max=100;p.value=Math.max(0,Math.min(100,Number(value)||0));p.setAttribute("aria-label",label);
+    p.style.cssText="display:block;width:100%;height:8px;accent-color:#d9b449";return p;
+  };
+  let list=[],lastQueue="",lastReviews="",loading=false,rerender=false;
+  const labels={approved:"Publicado",review:"Em revisão",running:"Gerando",pending:"Na fila",missing:"Sem fila",failed:"Falha"};
+  const drawRows=()=>{
+    const picked=filter.value;
+    const visible=list.filter(j=>picked==="all"||picked==="running"&&j.state==="running"||picked==="waiting"&&["pending","missing","failed"].includes(j.state)||picked==="ready"&&["approved","review"].includes(j.state));
+    const scroll=rows.scrollTop;rows.replaceChildren();
+    if(!visible.length)rows.append(el("p","Nenhum caso neste filtro."));
+    for(const j of visible){
+      const row=el("div"),line=el("div"),name=el("span",j.title||j.content_type+" #"+j.content_id);
+      row.style.cssText="padding:6px 0;border-bottom:1px solid var(--border,rgba(128,128,128,.24))";
+      line.style.cssText="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:4px";
+      const pct=el("small",(labels[j.state]||j.state)+" · "+j.progress+"%");
+      line.append(name,pct);row.append(line,bar(j.progress,"Progresso: "+name.textContent));rows.append(row);
+    }
+    rows.scrollTop=scroll;
+  };
+  filter.onchange=drawRows;
+  const drawQueue=data=>{
+    const counts=data.totals||{},total=Object.values(counts).reduce((sum,n)=>sum+Number(n||0),0),ready=Number(counts.approved||0)+Number(counts.review||0);
+    const pct=total?Math.round(ready*100/total):0;
+    overall.replaceChildren(el("strong",pct+"% · "+ready+" de "+total+" casos com áudio pronto"),bar(pct,"Casos com áudio pronto"));
+    summary.textContent=(counts.approved||0)+" publicados · "+(counts.review||0)+" em revisão · "+(counts.running||0)+" em produção";
+    const order={running:0,pending:1,missing:2,failed:3,review:4,approved:5};
+    list=(data.cases||[]).slice().sort((a,b)=>(order[a.state]??9)-(order[b.state]??9)||String(a.title||"").localeCompare(String(b.title||""),"pt-BR"));
+    const signature=JSON.stringify(list);
+    if(signature!==lastQueue){lastQueue=signature;drawRows();}
+  };
   const render=async()=>{
+    if(loading){rerender=true;return;}
+    loading=true;
     try{
       const data=await api("status");
+      if(!section.isConnected)return;
+      drawQueue(data);
       status.textContent="Piloto limitado a um caso por computador. Atualizado às "+new Date().toLocaleTimeString("pt-BR");
       metrics.replaceChildren();
       for(const [key,label] of [["approved","Aprovados"],["review","Em revisão"],["pending","Na fila"],["running","Gerando"],["failed","Falhas"],["missing","Sem fila"]]){
@@ -281,10 +324,13 @@ async function mountLocalProduction(section, c) {
         const row=el("p");const online=worker.enabled&&worker.last_seen&&Date.now()-Date.parse(worker.last_seen)<180000;
         row.append(el("strong",worker.name+" · "+(online?"Online":worker.enabled?"Offline":"Pausado")+(worker.pilot_job_id?" · Caso reservado":" · Aguardando piloto")),document.createTextNode(" "),actionButton(worker.enabled?"Pausar":"Retomar",async()=>{await api("toggle",{worker:worker.id,enabled:!worker.enabled});await render()}));devices.append(row);
       }
-      for(const job of data.jobs){devices.append(el("p",job.content_type+" #"+job.content_id+" · "+job.local_progress+"% · "+job.status))}
+      const pilotReviews=data.reviews.filter(j=>data.workers.some(w=>w.pilot_job_id===j.id));
+      const reviewSignature=JSON.stringify(pilotReviews);
+      if(reviewSignature===lastReviews)return;
+      lastReviews=reviewSignature;
       reviews.replaceChildren(el("h4","Narrações do Kokoro aguardando revisão"));
-      if(!data.reviews.some(j=>data.workers.some(w=>w.pilot_job_id===j.id)))reviews.append(el("p","O áudio do piloto aparecerá aqui após a geração."));
-      for(const job of data.reviews.filter(j=>data.workers.some(w=>w.pilot_job_id===j.id))){
+      if(!pilotReviews.length)reviews.append(el("p","O áudio do piloto aparecerá aqui após a geração."));
+      for(const job of pilotReviews){
         const row=el("div");row.style.cssText="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0";
         row.append(el("strong",job.title||job.content_type+" #"+job.content_id));
         const player=el("audio");player.controls=true;player.preload="none";player.hidden=true;player.style.width="100%";
@@ -298,7 +344,8 @@ async function mountLocalProduction(section, c) {
         row.append(actionButton("Ouvir",async()=>{player.src=(await api("preview",{job:job.id})).url;player.hidden=false;await player.play()}),approve,player);
         reviews.append(row);
       }
-    }catch(e){status.textContent=e.message;register.disabled=true;refresh.disabled=false;}
+    }catch(e){status.textContent=e.message;refresh.disabled=false;}
+    finally{loading=false;if(rerender&&section.isConnected){rerender=false;void render();}}
   };
   register.onclick=async()=>{
     const name=prompt("Nome do computador","Notebook principal");if(!name)return;
@@ -314,6 +361,7 @@ async function mountLocalProduction(section, c) {
   };
   refresh.onclick=()=>render();
   await render();
+  const poll=setInterval(()=>{if(!section.isConnected){clearInterval(poll);return;}void render();},15000);
 }
 
 async function renderPilot(panel){

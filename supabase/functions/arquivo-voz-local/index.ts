@@ -122,7 +122,10 @@ Deno.serve(async(req)=>{
    const candidates=checked(await db.from("arquivo_voz_cloud_jobs").select("id,content_type,content_id,source_hash,local_duration_seconds,updated_at").eq("status","review").not("audio_path","is",null).order("updated_at",{ascending:false}).limit(250));
    const current=new Map((coverage||[]).map(c=>[c.content_type+":"+c.content_id,c]));
    const reviews=(candidates||[]).filter(j=>{const c=current.get(j.content_type+":"+j.content_id);return c?.state==="review"&&c.source_hash===j.source_hash}).map(j=>({id:j.id,title:current.get(j.content_type+":"+j.content_id)?.title,content_type:j.content_type,content_id:j.content_id,duration:j.local_duration_seconds}));
-   return json({totals,workers,jobs,reviews});
+   const active=checked(await db.from("arquivo_voz_cloud_jobs").select("content_type,content_id,source_hash,local_progress").eq("status","running").not("local_worker_id","is",null));
+   const activeByCase=new Map((active||[]).map(j=>[j.content_type+":"+j.content_id+":"+j.source_hash,j.local_progress]));
+   const cases=(coverage||[]).map(c=>({content_type:c.content_type,content_id:c.content_id,title:c.title,state:c.state,progress:c.state==="approved"||c.state==="review"?100:c.state==="running"?Math.max(0,Math.min(99,Number(activeByCase.get(c.content_type+":"+c.content_id+":"+c.source_hash))||0)):0}));
+   return json({totals,workers,jobs,reviews,cases});
   }
   if(action==="preview"||action==="approve"){
    const id=String(b.job||"");if(!uuid.test(id))return json({error:"Trabalho inválido"},400);
