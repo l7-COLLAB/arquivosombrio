@@ -44,8 +44,8 @@ Deno.serve(async(req)=>{
    if(!worker||!worker.enabled)return json({error:"Hospedeiro desativado"},403);
    const wid=worker.id;
    checked(await db.from("arquivo_voz_local_workers").update({last_seen:new Date().toISOString()}).eq("id",wid));
-   if(action==="probe")return json({ok:true});
-   if(action==="sync")return json({inserted:checked(await db.rpc("arquivo_voz_local_sync"))});
+   if(action==="probe")return json({ok:true,pilot:true});
+   if(action==="sync")return json({inserted:0,pilot:true});
    if(action==="claim"){
     // Do not reserve a job if the existing private storage is unavailable.
     storage();
@@ -116,7 +116,7 @@ Deno.serve(async(req)=>{
   }
   if(action==="status"){
    const coverage=checked(await db.from("arquivo_voz_local_coverage").select("content_type,content_id,title,source_hash,state"));
-   const workers=checked(await db.from("arquivo_voz_local_workers").select("id,name,enabled,last_seen").order("created_at",{ascending:false}));
+   const workers=checked(await db.from("arquivo_voz_local_workers").select("id,name,enabled,last_seen,pilot_job_id").order("created_at",{ascending:false}));
    const jobs=checked(await db.from("arquivo_voz_cloud_jobs").select("id,content_type,content_id,status,local_progress,local_attempts,local_duration_seconds,error,updated_at").not("local_worker_id","is",null).order("updated_at",{ascending:false}).limit(20));
    const totals:Record<string,number>={};for(const c of coverage||[])totals[c.state]=(totals[c.state]||0)+1;
    const candidates=checked(await db.from("arquivo_voz_cloud_jobs").select("id,content_type,content_id,source_hash,local_duration_seconds,updated_at").eq("status","review").not("audio_path","is",null).order("updated_at",{ascending:false}).limit(250));
