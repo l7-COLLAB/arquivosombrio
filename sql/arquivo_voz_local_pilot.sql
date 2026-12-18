@@ -7,7 +7,8 @@ create table if not exists public.arquivo_voz_local_workers (
  enabled boolean not null default true,
  created_at timestamptz not null default now(),
  last_seen timestamptz,
- owner_id uuid not null
+ owner_id uuid not null,
+ pilot_job_id uuid references public.arquivo_voz_cloud_jobs(id)
 );
 alter table public.arquivo_voz_local_workers enable row level security;
 revoke all on public.arquivo_voz_local_workers from public, anon, authenticated;
@@ -92,11 +93,13 @@ begin
  select j.id from public.arquivo_voz_cloud_jobs j
  join public.arquivo_voz_local_coverage c on c.content_type=j.content_type and c.content_id=j.content_id and c.source_hash=j.source_hash
  where j.status='pending' and c.state='pending' and j.local_attempts<3 and (j.local_next_attempt is null or j.local_next_attempt<=now())
+ and (select w.pilot_job_id is null or w.pilot_job_id=j.id from public.arquivo_voz_local_workers w where w.id=p_worker)
  and j.source_hash=md5(j.narration_text) and public.is_kokoro_job_snapshot_current(j.id)
- order by j.priority desc,j.created_at,j.id for update of j skip locked limit 1)
+ order by j.priority desc,j.created_at,j.id for update of j skip locked limit 1),
+ bind_pilot as (update public.arquivo_voz_local_workers w set pilot_job_id=candidate.id from candidate where w.id=p_worker returning w.id)
  update public.arquivo_voz_cloud_jobs j set status='running',local_worker_id=p_worker,local_lease=gen_random_uuid(),
  local_lease_until=now()+interval '5 minutes',local_attempts=j.local_attempts+1,attempts=j.attempts+1,local_progress=0,updated_at=now(),error=null
- from candidate where j.id=candidate.id returning j.*;
+ from candidate,bind_pilot where j.id=candidate.id returning j.*;
 end $$;
 
 create or replace function public.arquivo_voz_local_heartbeat(p_worker uuid,p_job uuid,p_lease uuid,p_progress integer)
