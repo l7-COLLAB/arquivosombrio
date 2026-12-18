@@ -85,7 +85,7 @@ try{
  }
  $('cover-diagnostics-refresh').addEventListener('click',loadCampaignDiagnostics);
 
- data.campaigns.forEach((c,i)=>{$('campaign').appendChild(option(String(i),c.title));if(!$('theme').querySelector('option[value="'+c.theme+'"]'))$('theme').appendChild(option(c.theme,c.title+' · tema próprio'));});$('campaign').addEventListener('change',()=>{if(localPreviewUrl)URL.revokeObjectURL(localPreviewUrl);localPreviewUrl=null;$('local-image').value='';render();});render();$('editor').hidden=false;say('Sessão validada. Editor local disponível; nenhuma mudança foi publicada.');void loadCampaignDiagnostics();
+ data.campaigns.forEach((c,i)=>{$('campaign').appendChild(option(String(i),c.title));if(!$('theme').querySelector('option[value="'+c.theme+'"]'))$('theme').appendChild(option(c.theme,c.title+' · tema próprio'));});$('campaign').addEventListener('change',()=>{if(localPreviewUrl)URL.revokeObjectURL(localPreviewUrl);localPreviewUrl=null;$('local-image').value='';render();void preview();});render();$('editor').hidden=false;say('Sessão validada. Editor local disponível; nenhuma mudança foi publicada.');void loadCampaignDiagnostics();
  let previewSequence=0;
  async function resolvePreviewImage(ref,slug){
   const image=String(ref||'');
@@ -114,6 +114,9 @@ try{
    ]);
    if(sequence!==previewSequence)return;
    target.className=(mobileMode?'mobile-mode ':'')+'season-theme-'+c.theme;
+   $('preview-home').setAttribute('aria-pressed',String(previewMode==='home'));
+   $('preview-detail').setAttribute('aria-pressed',String(previewMode==='detail'));
+   $('preview-mobile').setAttribute('aria-pressed',String(mobileMode));
    target.replaceChildren();
    const hero=make('div',{'class':'v2-campaign-hero'}),copy=make('div',{'class':'v2-campaign-copy'});
    const safeHero=heroImage||'/assets/especiais/banner-halloween.svg';
@@ -212,5 +215,11 @@ try{
  $('reload-db').addEventListener('click',async()=>{try{const result=await adminClient.from('editorial_campaigns').select('id,payload');if(result.error)throw result.error;for(const row of result.data||[]){const i=data.campaigns.findIndex(c=>c.id===row.id);if(i>=0)data.campaigns[i]=row.payload;}validate();render();say('Dados administrativos recarregados.');}catch(e){say('Falha ao recarregar: '+e.message,true)}});
  $('validate').addEventListener('click',()=>{try{readForm();say('Manifesto válido. Publicação não realizada.')}catch(e){say(e.message,true)}});
  $('export').addEventListener('click',()=>{try{readForm();const blob=new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='especiais.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);say('Manifesto exportado. Envie-o para revisão no GitHub antes de publicar.')}catch(e){say(e.message,true)}});
+ // Navegação visual: revelar painéis recolhidos, sem modificar dados ou publicação.
+ document.querySelectorAll('.section-nav a[href^="#"]').forEach(link=>link.addEventListener('click',()=>{
+  const target=$(link.getAttribute('href').slice(1));
+  if(target?.tagName==='DETAILS')target.open=true;
+ }));
+ void preview();
 }catch(e){say('Não foi possível abrir o editor: '+e.message,true)}
 })();
