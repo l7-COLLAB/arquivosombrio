@@ -65,7 +65,8 @@ class AtlasBrowserTests(unittest.TestCase):
         cls.server.shutdown()
         cls.server.server_close()
 
-    def page(self, width=1440, map_mock=True, api_error=False):
+    def page(self, width=1440, map_mock=True, api_error=False, rows=None):
+        rows = FIXTURE if rows is None else rows
         context = self.browser.new_context(
             viewport={"width": width, "height": 900 if width >= 768 else 760},
             device_scale_factor=1,
@@ -85,11 +86,11 @@ class AtlasBrowserTests(unittest.TestCase):
                 route.fulfill(status=403, body='{"message":"denied"}',
                               headers={"Access-Control-Allow-Origin":"*", "Content-Type":"application/json"})
             else:
-                route.fulfill(status=200, body=json.dumps(FIXTURE, ensure_ascii=False),
+                route.fulfill(status=200, body=json.dumps(rows, ensure_ascii=False),
                               headers={"Access-Control-Allow-Origin":"*", "Content-Type":"application/json"})
         page.route(API_PATTERN, answer_api)
         page.goto(self.base + "/atlas.html", wait_until="domcontentloaded")
-        expected = "Consulta indisponível" if api_error else f"{len(FIXTURE)} casos"
+        expected = "Consulta indisponível" if api_error else f"{len(rows)} casos"
         expect(page.locator("#atlas-count")).to_have_text(expected, timeout=15000)
         return context, page
 
@@ -170,6 +171,25 @@ class AtlasBrowserTests(unittest.TestCase):
         page.locator("#atlas-rotate").click()
         expect(page.locator("#atlas-viewport")).not_to_be_checked()
         expect(page.locator("#atlas-count")).to_have_text("5 casos")
+        context.close()
+
+    def test_cluster_popup_and_pagination(self):
+        rows=[]
+        for i in range(60):
+            country,region,city,lat,lon = ("Áustria","Viena","Viena",48.2,16.4) if i < 30 else ("Bélgica","Valônia","Charleroi",50.4,4.4)
+            rows.append(dict(source_type="garimpo",source_id=i+200,title=f"Registro de teste {i}",summary="",country=country,state_region=region,city=city,neighborhood=None,latitude=lat,longitude=lon,event_year=2000+i%20,location_precision="metro"))
+        context,page=self.page(rows=rows)
+        expect(page.locator("#atlas-total")).to_have_text("60")
+        expect(page.locator(".case")).to_have_count(12)
+        page.locator("#atlas-more").click()
+        expect(page.locator(".case")).to_have_count(24)
+        marker=page.locator('.globe-marker[data-group-count="2"]')
+        expect(marker).to_have_count(1)
+        marker.click()
+        expect(page.locator(".globe-popup")).to_be_visible()
+        page.get_by_role("button",name="Áustria · 30").click()
+        expect(page.locator("#atlas-count")).to_have_text("30 casos")
+        expect(page.locator(".case")).to_have_count(12)
         context.close()
 
     def test_drag_changes_globe_orientation(self):

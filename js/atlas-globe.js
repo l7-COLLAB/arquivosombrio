@@ -38,7 +38,7 @@
       this.width = this.height = 0;
       this.zoom = 1;
       this.spinning = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      this.frame = null; this.last = 0; this.drag = null;
+      this.frame = null; this.last = 0; this.lastDraw = 0; this.inView=true; this.drag = null;
       this.canvas = make('canvas', 'globe-canvas');
       this.canvas.setAttribute('aria-hidden','true');
       this.ctx = this.canvas.getContext('2d', {alpha:true});
@@ -98,6 +98,14 @@
       });
       this.resizeObserver = new ResizeObserver(() => this.resize());
       this.resizeObserver.observe(root);
+      if (window.IntersectionObserver) {
+        this.intersectionObserver = new IntersectionObserver(entries => {
+          this.inView=entries[0].isIntersecting;
+          if (!this.inView && this.frame !== null) {cancelAnimationFrame(this.frame);this.frame=null;this.last=0;}
+          else this.schedule();
+        });
+        this.intersectionObserver.observe(root);
+      }
       this.updateButtons();
       this.resize();
       this.schedule();
@@ -120,12 +128,12 @@
       if (yes) this.schedule();
     }
     schedule() {
-      if (!this.spinning || this.frame !== null || document.hidden) return;
+      if (!this.spinning || this.frame !== null || document.hidden || !this.inView) return;
       this.frame=requestAnimationFrame(t => {
         this.frame=null;
         if (this.last) this.lon += Math.min(t-this.last,50)*.0055;
         this.last=t;
-        this.draw();
+        if(t-this.lastDraw>=32){this.draw();this.lastDraw=t;}
         this.schedule();
       });
     }
