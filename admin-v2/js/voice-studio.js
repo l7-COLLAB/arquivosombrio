@@ -258,7 +258,7 @@ async function mountLocalProduction(section, c) {
     if(error||data?.error)throw Error(data?.error||"A integração local ainda não está disponível.");
     return data;
   };
-  const head=el("header"),title=el("h3","Produção automática"),hint=el("p","Conecte o Kokoro do computador à fila do acervo. Os áudios permanecem privados até a aprovação.");
+  const head=el("header"),title=el("h3","Produção local · Piloto"),hint=el("p","Conecte o Kokoro para testar um único caso. A fila completa está bloqueada; os áudios permanecem privados até a aprovação.");
   head.append(title);section.append(head,hint);
   const status=el("p","Consultando fila…");status.setAttribute("role","status");section.append(status);
   const metrics=el("div");metrics.className="voice-studio-metrics";
@@ -270,7 +270,7 @@ async function mountLocalProduction(section, c) {
   const render=async()=>{
     try{
       const data=await api("status");
-      status.textContent="A fila é sincronizada pelo hospedeiro ativo. Atualizado às "+new Date().toLocaleTimeString("pt-BR");
+      status.textContent="Piloto limitado a um caso por computador. Atualizado às "+new Date().toLocaleTimeString("pt-BR");
       metrics.replaceChildren();
       for(const [key,label] of [["approved","Aprovados"],["review","Em revisão"],["pending","Na fila"],["running","Gerando"],["failed","Falhas"],["missing","Sem fila"]]){
         const card=el("article");card.append(el("strong",data.totals[key]||0),el("span",label));metrics.append(card);
@@ -279,7 +279,7 @@ async function mountLocalProduction(section, c) {
       if(!data.workers.length)devices.append(el("p","Nenhum computador conectado."));
       for(const worker of data.workers){
         const row=el("p");const online=worker.enabled&&worker.last_seen&&Date.now()-Date.parse(worker.last_seen)<180000;
-        row.append(el("strong",worker.name+" · "+(online?"Online":worker.enabled?"Offline":"Pausado")),document.createTextNode(" "),actionButton(worker.enabled?"Pausar":"Retomar",async()=>{await api("toggle",{worker:worker.id,enabled:!worker.enabled});await render()}));devices.append(row);
+        row.append(el("strong",worker.name+" · "+(online?"Online":worker.enabled?"Offline":"Pausado")+(worker.pilot_job_id?" · Caso reservado":" · Aguardando piloto")),document.createTextNode(" "),actionButton(worker.enabled?"Pausar":"Retomar",async()=>{await api("toggle",{worker:worker.id,enabled:!worker.enabled});await render()}));devices.append(row);
       }
       for(const job of data.jobs){devices.append(el("p",job.content_type+" #"+job.content_id+" · "+job.local_progress+"% · "+job.status))}
       reviews.replaceChildren(el("h4","Narrações do Kokoro aguardando revisão"));
