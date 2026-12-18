@@ -5,29 +5,29 @@
 <title>Leitores e conversão · MIANI</title>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0"></script>
 <script defer src="./leitores.js?v=1"></script>
-<link rel="stylesheet" href="../../edicoes/miani-v2.css?v=20261214-etapa2">
-<link rel="stylesheet" href="./faturamento.css?v=miani-v2">
-<style>
-:root{color-scheme:dark;--muted:#b8bcc3;--line:#34383d;--yellow:#ffda00;--red:#b00015}
-*{box-sizing:border-box}body{margin:0;background:#050608;color:#f5f5f5;font:15px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
-a{color:inherit;text-underline-offset:4px}nav,main{width:min(1160px,92%);margin:auto}nav,.flex,.filters{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}nav{padding:20px 0;border:0}nav .finance-brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:bold 24px Georgia;letter-spacing:normal}main{padding:30px 0 70px}h1,h2,h3,p{margin:0}h1,h2,h3{font:normal clamp(2.1rem,5vw,3.4rem)/1.15 Georgia}h2{font-size:1.7rem}h3{font-size:1.4rem}small,.muted,summary,dt{color:var(--muted);font-size:.88rem}.tag{color:var(--yellow);font-weight:700;font-size:.73rem;letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}select,button{background:#16191e;color:inherit;padding:10px 13px;border:1px solid #656b72;border-radius:5px;font:inherit;cursor:pointer}button{background:var(--red);border-color:var(--red);font-weight:600}button:hover{background:#c00019}#state{margin:8px 0 20px}.filters{margin-left:auto}#state a{color:var(--yellow)}.cards,.spread{display:grid;gap:14px;margin:16px 0}.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.spread{grid-template-columns:repeat(2,minmax(0,1fr))}article,section,details{padding:clamp(15px,2vw,25px);border:1px solid var(--line);background:#101216;border-radius:9px;min-width:0}.cards article:first-child{background:radial-gradient(ellipse at top left,#500009,transparent 85%),#101216}.cards strong{display:block;font:normal clamp(2rem,3vw,3rem) Georgia;margin:.18em 0}section,details{margin-top:16px}.spread section{margin:0}.bar{background:#2c3036;height:7px;border-radius:8px;overflow:hidden;margin:7px 0 16px}.bar i{display:block;height:100%;background:var(--yellow)}.step:first-child,.book{margin-top:20px}.step:last-child .bar i{background:#ee4455}.flex b{font-weight:600}.stat{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}dd{margin:0}dl{margin-bottom:14px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;margin:14px 0;text-align:right}th,td{padding:11px 13px;white-space:nowrap;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:.85rem}td:first-child,th:first-child{text-align:left;padding-left:0}summary{cursor:pointer;color:#fff}details p,section>p{margin-top:10px}details p{color:var(--muted)}:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}[hidden]{display:none!important}
-@media(max-width:830px){.cards{grid-template-columns:1fr 1fr}.spread{grid-template-columns:1fr}nav .flex{font-size:.85rem;gap:10px}}
-@media(max-width:490px){.cards{gap:8px}.cards article{padding:12px}.cards small{font-size:.78rem}.filters{gap:8px}.filters select,.filters button{font-size:.86rem}.step .flex{gap:5px}nav{gap:10px}}
-</style></head>
-<body data-brand="miani" data-page="finance">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="./management.css?v=20261218-admin-1">
+</head>
+<body class="miani-management" data-page="readers">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header class="masthead">
-<nav class="shell topline row" aria-label="Navegação administrativa da MIANI">
-  <a class="finance-brand" href="./"><img src="../../edicoes/assets/miani-selo.webp" width="44" height="34" alt=""><span>MIANI Editora</span></a>
-  <div class="tools"><a href="./">Estúdio editorial</a><a href="./leitura-online.html">Edições digitais</a><a href="./faturamento.html">Faturamento</a><a href="../index.html">Painel principal</a></div>
-</nav>
+<header class="studio-topbar">
+  <a class="studio-brand" href="../index.html" aria-label="Voltar ao painel principal do Arquivo Sombrio">
+    <span class="studio-mark" aria-hidden="true"><i class="fa-solid fa-fingerprint"></i></span>
+    <span><strong>Arquivo Sombrio</strong><small>Estúdio editorial · MIANI</small></span>
+  </a>
+  <nav class="studio-nav" aria-label="Navegação do estúdio">
+    <a href="../index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Painel principal</a>
+    <a href="./"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Manuscritos</a>
+    <a href="./leitura-online.html"><i class="fa-solid fa-book" aria-hidden="true"></i> Edições digitais</a>
+    <a href="./faturamento.html"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Faturamento</a>
+    <a href="./leitores.html" aria-current="page"><i class="fa-solid fa-users" aria-hidden="true"></i> Leitores</a>
+  </nav>
 </header>
 <main class="shell" id="conteudo" tabindex="-1">
-<div class="introduction finance-hero">
-  <p class="eyebrow">Série Helena Ward · Digital</p>
-  <h1>Leitores e conversão</h1>
-</div>
-<div class="row finance-toolbar"><div class="filters"><select aria-label="Período" id="days"><option value="7">Últimos 7 dias</option><option selected value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option></select><button id="refresh">Atualizar</button></div></div>
+<div class="page-heading"><div><h1>Leitores e conversão</h1><p>Série Helena Ward · Digital</p></div><div class="filters"><select aria-label="Período" id="days"><option value="7">Últimos 7 dias</option><option selected value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option></select><button id="refresh">Atualizar</button></div></div>
 <p class="muted" role="status" id="state">Verificando acesso…</p>
 <div id="report" hidden>
 <div class="cards">
@@ -37,13 +37,13 @@ a{color:inherit;text-underline-offset:4px}nav,main{width:min(1160px,92%);margin:
 <article>Conversão<strong id="rate"></strong><small>Sessões com compra aprovada</small></article>
 </div>
 <div class="spread">
-<section><h2>Funil de compra</h2><div id="steps"></div><small>Uma sessão por aba autorizada. As porcentagens usam o total de sessões medidas.</small></section>
-<section><h2>Vitrine e amostras</h2><dl id="sample"></dl><small>Quem chega diretamente à loja pode comprar sem abrir a vitrine ou a amostra. Essas etapas são opcionais.</small></section>
+<section class="surface"><h2>Funil de compra</h2><div id="steps"></div><small>Uma sessão por aba autorizada. As porcentagens usam o total de sessões medidas.</small></section>
+<section class="surface"><h2>Vitrine e amostras</h2><dl id="sample"></dl><small>Quem chega diretamente à loja pode comprar sem abrir a vitrine ou a amostra. Essas etapas são opcionais.</small></section>
 </div>
-<section><h2>Pix por oferta</h2><p class="muted">Todos os pedidos comerciais criados no período, inclusive os de compradores que recusaram métricas.</p>
+<section class="surface"><h2>Pix por oferta</h2><p class="muted">Todos os pedidos comerciais criados no período, inclusive os de compradores que recusaram métricas.</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Oferta</th><th>Gerados</th><th>Aprovados</th><th>Pendentes</th><th>Encerrados</th><th>Aprovação</th></tr></thead><tbody id="orders"></tbody></table></div>
 <small>Encerrados inclui Pix expirados, cancelados, recusados ou devolvidos. O Mercado Pago pode agrupar essas situações. O teste privado e os impressos não entram.</small></section>
-<section><h2>Leitura por livro</h2><p class="muted" id="note"></p><div class="spread" id="books"></div></section>
+<section class="surface"><h2>Leitura por livro</h2><p class="muted" id="note"></p><div class="spread" id="books"></div></section>
 <details><summary>Como interpretar estes indicadores</summary>
 <p>A medição opcional começou em 15/12/2026. A mesma pessoa pode usar várias abas. Sessões com compra consideram apenas o Pix gerado e associado àquela aba. Os números de abertura de amostra e início da compra contam sessões distintas por oferta.</p>
 <p>Leitor ativo é uma conta com progresso registrado no período e medição permitida. Quem lê os dois volumes conta uma vez no total e uma vez em cada livro. Retorno significa atividade em pelo menos dois dias diferentes. Os indicadores de 7 e 30 dias têm janelas fixas.</p>
