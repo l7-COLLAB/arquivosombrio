@@ -85,3 +85,18 @@ test('reformulação visual é carregada após a autenticação, sem novas opera
   assert.match(css, /--as-admin-yellow:#ffcf39/);
   assert.match(css, /--as-admin-ice:#9bdeff/);
 });
+
+test('painel diário evita atalhos duplicados e mantém acesso opcional às funções secundárias', () => {
+  const visual = read('admin-v2/js/admin-visual.js');
+  const css = read('admin-v2/css/admin-visual.css');
+  assert.match(visual,/primaryViews = new Set\(\["overview", "content", "schedule", "voiceStudio"\]\)/);
+  assert.match(visual,/primaryLinks = new Set\(\["\.\/editorial\/", "\.\/campanhas\.html"\]\)/);
+  assert.match(visual,/as-secondary-nav/);
+  assert.match(visual,/syncSecondarySearch/);
+  assert.match(visual,/legacyNarration\.onclick = \(\) => metrics\.narration\.click\(\)/);
+  assert.match(visual,/as-overview-details/);
+  assert.match(visual,/\["users", "community", "content", "narration"\]/);
+  assert.doesNotMatch(visual,/label:"Produção editorial"/);
+  assert.match(css,/as-secondary-nav:not\(\[open\]\)/);
+  assert.match(css,/as-overview-details:not\(\[open\]\)/);
+});
