@@ -1,11 +1,12 @@
 ARQUIVO SOMBRIO - AUDIO ENGINE LOCAL
-Versao piloto. Nao execute antes de o backend ter sido homologado e implantado.
+Versao piloto 2 - token pela area de transferencia.
 
 1. Extraia todo o ZIP em uma pasta.
 2. Confirme que o L7 Kokoro Studio gera audio normalmente.
 3. No painel administrativo, em Arquivo Voz, gere um token de hospedeiro.
-4. Abra INSTALAR.bat, cole o token (ele nao aparece na tela) e confirme SIM
-   apenas quando quiser iniciar a fila. O token e salvo com Windows DPAPI,
+4. Clique em Copiar token no painel. Abra INSTALAR.bat e pressione ENTER
+   quando solicitado. O instalador le a area de transferencia sem exibir o
+   token. Confirme SIM apenas quando quiser iniciar o piloto. O token e salvo com Windows DPAPI,
    vinculado ao usuario atual. Nao use uma chave service_role.
 5. O Agendador de Tarefas inicia o worker ao entrar na conta Windows.
    A janela do Studio nao precisa permanecer aberta.
