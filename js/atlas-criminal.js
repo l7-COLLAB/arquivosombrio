@@ -11,6 +11,8 @@
     city: byId('atlas-city'),
     neighborhood: byId('atlas-neighborhood'),
     search: byId('atlas-search'),
+    type: byId('atlas-type'),
+    period: byId('atlas-period'),
     viewport: byId('atlas-viewport')
   };
   const list = byId('atlas-list');
@@ -36,7 +38,9 @@
   const collator = new Intl.Collator('pt-BR', {sensitivity: 'base'});
   let records = [];
   let map = null;
-  let pointsLayer = null;
+  let visibleLimit = 12;
+  const pageSize = 12;
+  const more = byId('atlas-more');
   let loaded = false;
   let discoveryScope = null;
   let discoveryRequest = null;
@@ -67,6 +71,7 @@
   }
   function updateChoices() {
     optionList(fields.country, records.map(item => item.country), 'Todos os países');
+    optionList(fields.period, records.map(item => Math.floor(item.event_year / 10) * 10 + '–' + (Math.floor(item.event_year / 10) * 10 + 9)), 'Todos os períodos');
     const country = fields.country.value;
     const inCountry = records.filter(item => !country || item.country === country);
     optionList(fields.region, inCountry.map(item => item.state_region), 'Todas as regiões');
@@ -87,6 +92,8 @@
     if (fields.region.value && item.state_region !== fields.region.value) return false;
     if (fields.city.value && item.city !== fields.city.value) return false;
     if (fields.neighborhood.value && item.neighborhood !== fields.neighborhood.value) return false;
+    if (fields.type.value && item.source_type !== fields.type.value) return false;
+    if (fields.period.value && Math.floor(item.event_year / 10) * 10 !== Number(fields.period.value.split('–')[0])) return false;
     const search = normalize(fields.search.value);
     return !search || [item.country, item.state_region, item.city, item.neighborhood, item.title, item.summary].some(value => normalize(value).includes(search));
   }
@@ -94,7 +101,7 @@
     return records.filter(matches);
   }
   function inViewport(item) {
-    return !fields.viewport.checked || !map || map.getBounds().pad(.02).contains([item.latitude, item.longitude]);
+    return !fields.viewport.checked || !map || map.isVisible(item);
   }
   function sortRecords(a,b) {
     return a.event_year - b.event_year || collator.compare(a.title, b.title) || a.source_id - b.source_id;
@@ -109,14 +116,24 @@
     return el;
   }
   function readablePlace(item) {
-    const result = [item.city, item.state_region, item.country].filter(Boolean);
-    return result.join(' · ');
+    return Array.from(new Set([item.state_region, item.country].filter(Boolean))).join(' · ');
+  }
+  function conciseTitle(item) {
+    // Preserve the case's subject without repeating detailed subtitles or article excerpts.
+    return item.title.split(':')[0].trim() || 'Registro do acervo';
+  }
+  function isSomerton(item) { return item.source_type === 'garimpo' && item.source_id === 98; }
+  function renderStats() {
+    const uniqueCases = new Map(records.map(item => [item.source_type + ':' + item.source_id, item]));
+    byId('atlas-total').textContent = uniqueCases.size;
+    byId('atlas-countries').textContent = new Set(records.map(item => item.country)).size;
+    byId('atlas-dossiers').textContent = [...uniqueCases.values()].filter(item => item.source_type === 'dossie').length;
+    byId('atlas-daily').textContent = [...uniqueCases.values()].filter(item => item.source_type === 'garimpo').length;
   }
   function renderList() {
     if (!loaded) return;
     const matching = locationMatches();
     const visible = matching.filter(inViewport).sort(sortRecords);
-    // Um dossiê pode ter várias localidades: liste a publicação uma única vez.
     const seen = new Set();
     const uniqueCases = visible.filter(item => {
       const key = item.source_type + ':' + item.source_id;
@@ -126,101 +143,84 @@
     });
     list.replaceChildren();
     counter.textContent = uniqueCases.length + (uniqueCases.length === 1 ? ' caso' : ' casos');
+    byId('atlas-selection').textContent = fields.city.value || fields.region.value || fields.country.value || 'Visão mundial';
+    byId('atlas-filter-count').textContent = uniqueCases.length + (uniqueCases.length === 1 ? ' caso na seleção' : ' casos na seleção');
+    more.hidden = uniqueCases.length <= visibleLimit;
     if (!uniqueCases.length) {
-      list.append(createElement('p', 'empty', 'Nenhum caso do Arquivo Sombrio nesta seleção. A busca por local também pode encontrar referências na Wikipédia.'));
-      feedback.textContent = !matching.length ?
-        'Nenhum registro corresponde a esta pesquisa ou combinação de filtros. Tente outra cidade ou limpe os filtros.' :
-        fields.viewport.checked ?
-          'Há registros catalogados fora da área visível. Mova ou afaste o mapa, ou desmarque “Resultados na área visível”.' :
-          'Tente outra cidade ou limpe os filtros.';
+      list.append(createElement('p', 'empty', 'Nenhum caso do Arquivo Sombrio nesta seleção.'));
+      feedback.textContent = matching.length ?
+        'Há registros fora do hemisfério visível. Gire o globo ou desmarque a opção de área visível.' :
+        'Tente outra busca ou limpe os filtros.';
       return;
     }
-    feedback.textContent = 'Ordem cronológica: ano inicial do acontecimento, do mais antigo ao mais recente.';
-    uniqueCases.forEach(item => {
+    feedback.textContent = 'Do mais antigo ao mais recente · ' + Math.min(visibleLimit, uniqueCases.length) + ' de ' + uniqueCases.length + ' registros';
+    for (const item of uniqueCases.slice(0,visibleLimit)) {
       const article = createElement('article', 'case');
+      article.dataset.kind = item.source_type;
       const time = createElement('time', 'year', item.event_year);
       time.dateTime = String(item.event_year);
       const rail = createElement('div', 'track');
       rail.setAttribute('aria-hidden', 'true');
       const body = createElement('div', 'case-body');
       const meta = createElement('div', 'case-meta');
-      meta.append(createElement('span', 'case-kind', item.source_type === 'dossie' ? 'DOSSIÊ' : 'GARIMPO'));
-      meta.append(createElement('span', '', readablePlace(item)));
-      if (item.neighborhood) meta.append(createElement('span', '', 'Bairro registrado: ' + item.neighborhood));
-      const heading = createElement('h3', '', item.title);
-      const description = createElement('p', '', item.summary || 'Consulte o registro completo para conhecer o contexto e as fontes.');
-      const link = createElement('a', '', 'Abrir registro completo');
+      meta.append(createElement('span', 'case-kind', item.source_type === 'dossie' ? 'Dossiê' : 'Garimpo'));
+      meta.append(createElement('span', 'case-place', readablePlace(item)));
+      const name = conciseTitle(item);
+      const heading = createElement('h3', '', name);
+      const link = createElement('a', 'case-link', 'Abrir registro completo →');
       link.href = articleUrl(item);
-      link.setAttribute('aria-label', 'Abrir ' + item.title);
-      body.append(meta, heading, description, link);
+      link.setAttribute('aria-label', 'Abrir ' + name);
+      body.append(meta, heading);
+      if(isSomerton(item)) body.append(createElement('p','case-context','Mistério investigativo · não pressupõe crime confirmado.'));
+      body.append(link);
       article.append(time, rail, body);
       list.append(article);
-    });
-  }
-  function groupByCity(items) {
-    const grouped = new Map();
-    items.forEach(item => {
-      const key = [item.country, item.state_region, item.city].map(normalize).join('|');
-      if (!grouped.has(key)) grouped.set(key, {country:item.country, region:item.state_region, city:item.city, latitude:item.latitude, longitude:item.longitude, items:[]});
-      grouped.get(key).items.push(item);
-    });
-    return Array.from(grouped.values());
-  }
-  function markerPopup(group) {
-    const box = createElement('div','atlas-popup');
-    box.append(createElement('strong', '', group.city));
-    box.append(createElement('p', '', group.items.length + (group.items.length === 1 ? ' caso catalogado' : ' casos catalogados') + ' · ' + (group.region || group.country)));
-    const button = createElement('button', '', 'Ver casos desta cidade');
-    button.type = 'button';
-    button.addEventListener('click', () => focusCity(group));
-    box.append(button);
-    return box;
-  }
-  function focusCity(group) {
-    clearDiscovery();
-    placeInput.value = '';
-    fields.country.value = group.country;
-    updateChoices();
-    fields.region.value = group.region || '';
-    updateChoices();
-    fields.city.value = group.city;
-    updateChoices();
-    fields.neighborhood.value = '';
-    fields.search.value = '';
-    if (map) {
-      fields.viewport.checked = true;
-      map.setView([group.latitude, group.longitude], 10, {animate: false});
     }
+  }
+  function groupForGlobe(items) {
+    const grouped = new Map();
+    const countryChosen=Boolean(fields.country.value);
+    const regionChosen=Boolean(fields.region.value);
+    for (const item of items) {
+      const region=countryChosen ? item.state_region : '';
+      const city=countryChosen && (regionChosen || !region) ? item.city : '';
+      const key=[item.country,region,city].map(normalize).join('|');
+      if(!grouped.has(key)) grouped.set(key,{key,country:item.country,region,city,label:city||region||item.country,items:[]});
+      grouped.get(key).items.push(item);
+    }
+    return [...grouped.values()].map(group=>{
+      const [latitude,longitude]=window.atlasGlobeAverage(group.items);
+      // Marker is the group center, deliberately generalized; not an occurrence address.
+      return {...group,latitude:Math.round(latitude*10)/10,longitude:Math.round(longitude*10)/10};
+    });
+  }
+  function focusGroup(group) {
+    clearDiscovery();
+    placeInput.value='';
+    fields.country.value=group.country;
+    updateChoices();
+    fields.region.value=group.region||'';
+    updateChoices();
+    fields.city.value=group.city||'';
+    updateChoices();
+    fields.neighborhood.value='';
+    fields.viewport.checked=false;
+    visibleLimit=pageSize;
     rebuildMarkers();
+    fitItems(locationMatches());
     renderList();
-    byId('atlas-results').scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block:'start'});
   }
   function rebuildMarkers() {
-    if (!map || !pointsLayer) return;
-    pointsLayer.clearLayers();
-    groupByCity(locationMatches()).forEach(group => {
-      const count = group.items.length;
-      const icon = window.L.divIcon({
-        className: 'atlas-point',
-        html: '<span class="atlas-pin"><span>' + count + '</span></span>',
-        iconSize: [40,40],
-        iconAnchor: [20,38]
-      });
-      const marker = window.L.marker([group.latitude,group.longitude], {icon:icon,keyboard:true,title:group.city + ' · ' + count + ' casos',atlasCaseCount:count});
-      marker.bindPopup(markerPopup(group));
-      pointsLayer.addLayer(marker);
-    });
+    if(map) map.setGroups(groupForGlobe(locationMatches()));
   }
   function fitItems(items) {
     if (!map || !items.length) return;
-    const coords = items.map(item => [item.latitude, item.longitude]);
-    if (coords.length === 1) {
-      map.setView(coords[0], 9, {animate:false});
-    } else {
-      map.fitBounds(window.L.latLngBounds(coords),{padding:[35,35],maxZoom:10,animate:false});
-    }
+    if(items.length===records.length && !fields.country.value && !fields.region.value && !fields.city.value &&
+       !fields.search.value && !fields.type.value && !fields.period.value && !discoveryScope) map.world(map.spinning);
+    else map.focus(items);
   }
   function refreshFilters(changed) {
+    visibleLimit=pageSize;
     if (changed === 'country') {
       fields.region.value = '';
       fields.city.value = '';
@@ -238,33 +238,17 @@
     renderList();
   }
   function initMap() {
-    if (!window.L) {
-      const el = byId('atlas-map');
-      el.replaceChildren(createElement('p','map-placeholder','O mapa não carregou. Os casos permanecem acessíveis pelos filtros e pela lista.'));
+    const el=byId('atlas-map');
+    try {
+      map=new window.AtlasGlobe(el,focusGroup,()=>{if(fields.viewport.checked) renderList();});
+    } catch(error) {
+      map=null;
+      el.replaceChildren(createElement('p','map-placeholder','O globo não carregou. Os casos permanecem acessíveis pelos filtros e pela lista.'));
       fields.viewport.checked = false;
       fields.viewport.disabled = true;
+      byId('atlas-globe-controls').hidden=true;
       return;
     }
-    byId('atlas-map').replaceChildren();
-    map = window.L.map('atlas-map', {zoomControl:true,scrollWheelZoom:false,minZoom:1,maxZoom:12,worldCopyJump:true});
-    window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors'
-    }).addTo(map);
-    map.setView([18,-27],2);
-    const canCluster = typeof window.L.markerClusterGroup === 'function';
-    pointsLayer = canCluster ? window.L.markerClusterGroup({
-      maxClusterRadius:55,
-      disableClusteringAtZoom:11,
-      spiderfyOnMaxZoom:true,
-      iconCreateFunction: cluster => {
-        const total = cluster.getAllChildMarkers().reduce((n,marker) => n + Number(marker.options.atlasCaseCount || 1),0);
-        return window.L.divIcon({html:'<span class="atlas-cluster">' + total + '</span>',className:'atlas-point',iconSize:[44,44],iconAnchor:[22,22]});
-      }
-    }) : window.L.featureGroup();
-    pointsLayer.addTo(map);
-    map.on('moveend', renderList);
-    map.on('zoomend', renderList);
   }
   function placeWords(value) {
     return normalize(value).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
@@ -383,14 +367,14 @@
       const item = createElement('li', 'case-body');
       item.append(createElement('span', 'case-meta', match ? 'ARQUIVO SOMBRIO' :
         'FONTE EXTERNA · WIKIPÉDIA (' + candidate.lang.toUpperCase() + ')'));
-      item.append(createElement('h3', '', match?.title || candidate.title));
+      item.append(createElement('h3', '', match ? conciseTitle(match) : candidate.title.split(':')[0].trim()));
       const link = createElement('a', '', match ? 'Ler no Arquivo Sombrio' : 'Abrir referência na Wikipédia');
       link.href = match ? articleUrl(match) : 'https://' + candidate.lang + '.wikipedia.org/?curid=' + candidate.pageid;
       if (!match) {
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
       }
-      link.setAttribute('aria-label', link.textContent + ': ' + (match?.title || candidate.title));
+      link.setAttribute('aria-label', link.textContent + ': ' + (match ? conciseTitle(match) : candidate.title.split(':')[0].trim()));
       item.append(link);
       discoveryList.append(item);
     }
@@ -417,7 +401,7 @@
       return;
     }
     discoveryScope = place;
-    for (const name of ['country','region','city','neighborhood','search']) fields[name].value = '';
+    for (const name of ['country','region','city','neighborhood','search','type','period']) fields[name].value = '';
     refreshFilters();
     byId('atlas-results').scrollIntoView({block:'start'});
     discoveryStatus.textContent = 'Consultando referências para ' + place.label + '…';
@@ -437,7 +421,7 @@
   }
   function bindControls() {
     discovery.addEventListener('submit', discover);
-    ['country','region','city','neighborhood'].forEach(name => {
+    ['country','region','city','neighborhood','type','period'].forEach(name => {
       fields[name].addEventListener('change', () => {
         clearDiscovery();
         placeInput.value = '';
@@ -448,12 +432,20 @@
     fields.search.addEventListener('input', () => {
       clearDiscovery();
       placeInput.value = '';
+      visibleLimit=pageSize;
       rebuildMarkers();
       const matching = locationMatches();
       if (matching.length) fitItems(matching);
       renderList();
     });
-    fields.viewport.addEventListener('change', renderList);
+    fields.viewport.addEventListener('change', () => {
+      if(fields.viewport.checked) map?.setSpinning(false);
+      visibleLimit=pageSize;renderList();
+    });
+    byId('atlas-rotate').addEventListener('click', () => {
+      if(map && !map.spinning && fields.viewport.checked){fields.viewport.checked=false;renderList();}
+    });
+    more.addEventListener('click',()=>{visibleLimit+=pageSize;renderList();});
     form.addEventListener('submit', event => {
       event.preventDefault();
       fitItems(locationMatches());
@@ -464,9 +456,10 @@
       clearDiscovery();
       placeInput.value = '';
       Object.keys(fields).forEach(name => {
-        if (['country','region','city','neighborhood','search'].includes(name)) fields[name].value = '';
+        if (['country','region','city','neighborhood','search','type','period'].includes(name)) fields[name].value = '';
       });
-      fields.viewport.checked = true;
+      fields.viewport.checked = false;
+      visibleLimit=pageSize;
       updateChoices();
       rebuildMarkers();
       fitItems(records);
@@ -503,6 +496,7 @@
         item.title && item.country && item.city
       );
       loaded = true;
+      renderStats();
       initMap();
       updateChoices();
       rebuildMarkers();
@@ -515,7 +509,7 @@
       feedback.textContent = 'Não foi possível consultar os registros geográficos agora. Tente atualizar esta página.';
       list.replaceChildren(createElement('p','empty','O acervo geográfico está temporariamente indisponível. Os demais artigos do site continuam acessíveis.'));
       counter.textContent = 'Consulta indisponível';
-      if (map) map.setView([18,-27],2);
+      byId('atlas-globe-controls').hidden=true;
       console.warn('Atlas Criminal:',error.message);
     }
   }

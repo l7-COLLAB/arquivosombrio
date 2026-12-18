@@ -15,6 +15,7 @@ from playwright.sync_api import sync_playwright, expect
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--origin", default="https://arquivosombrio.net.br")
+    parser.add_argument("--require-globe", action="store_true", help="Exigir a nova versão do globo após publicação")
     parser.add_argument("--output", default="artifacts/atlas-production-browser")
     args = parser.parse_args()
     folder = Path(args.output)
@@ -55,8 +56,16 @@ def main():
                     case_count = page.locator(".case").count()
                     check(label + "_list", case_count >= 1,
                           f"{case_count} casos renderizados")
-                    check(label + "_leaflet", page.locator("#atlas-map.leaflet-container").count() == 1,
-                          "Leaflet inicializou o mapa")
+                    globe_ready = page.locator("#atlas-map.globe-ready canvas").count() == 1
+                    if args.require_globe or "/js/atlas-globe.js?v=" in page.content():
+                        check(label + "_globe", globe_ready, "Globo nativo inicializado")
+                        check(label + "_total", int(page.locator("#atlas-total").inner_text()) >= 60,
+                              "Ao menos 60 casos reais disponíveis")
+                        check(label + "_markers", page.locator(".globe-marker").count() >= 1,
+                              "Marcadores interativos prontos")
+                    else:
+                        check(label + "_leaflet", page.locator("#atlas-map.leaflet-container").count() == 1,
+                              "Mapa anterior disponível para diagnóstico pré-publicação")
                     metrics = page.evaluate("""() => ({
                         width: window.innerWidth,
                         scrollWidth: document.documentElement.scrollWidth,
@@ -103,3 +112,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
