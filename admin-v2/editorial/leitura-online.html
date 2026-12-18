@@ -5,46 +5,53 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <link rel="icon" href="../../favicon.ico">
-  <link rel="stylesheet" href="../../edicoes/miani-public.css?v=20261214">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="./management.css?v=20261218-admin-1"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0" defer></script>
   <script src="./leitura-online.js?v=pos-venda-1" defer></script>
   <title>Edições digitais | Painel MIANI</title>
-<style>#support article,#supplier{border:1px solid #837568;padding:1rem;margin:1rem 0;overflow-wrap:anywhere}#support p{white-space:pre-wrap}#support textarea,#supplier input{width:100%;display:block;box-sizing:border-box;padding:.6rem;margin:.5rem 0;font:inherit}#support button,#supplier button,#reload{cursor:pointer;padding:.7rem}</style></head>
-<body>
+</head>
+<body class="miani-management" data-page="digital">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-  <header class="masthead">
-    <nav class="topline" aria-label="Painel MIANI">
-      <a href="./">← Estúdio MIANI</a>
-      <a href="../">Painel principal</a>
-    <a href="./faturamento.html">Faturamento</a></nav>
-  </header>
+  <header class="studio-topbar">
+  <a class="studio-brand" href="../index.html" aria-label="Voltar ao painel principal do Arquivo Sombrio">
+    <span class="studio-mark" aria-hidden="true"><i class="fa-solid fa-fingerprint"></i></span>
+    <span><strong>Arquivo Sombrio</strong><small>Estúdio editorial · MIANI</small></span>
+  </a>
+  <nav class="studio-nav" aria-label="Navegação do estúdio">
+    <a href="../index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Painel principal</a>
+    <a href="./"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Manuscritos</a>
+    <a href="./leitura-online.html" aria-current="page"><i class="fa-solid fa-book" aria-hidden="true"></i> Edições digitais</a>
+    <a href="./faturamento.html"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Faturamento</a>
+    <a href="./leitores.html"><i class="fa-solid fa-users" aria-hidden="true"></i> Leitores</a>
+  </nav>
+</header>
   <main id="conteudo" class="digital-admin">
-    <header class="introduction">
+    <div class="page-heading"><div>
       <h1>Edições digitais</h1>
       <p>Gerencie os livros e o combo digital. O Mercado Pago confirma o Pix automaticamente. </p>
-    </header>
+    </div></div>
     <p id="admin-notice" role="status">Validando acesso administrativo…</p>
     <div id="digital-workspace" hidden>
-<section><h2>Atendimento ao leitor</h2>
-<p>Priorize desistências. Confira titularidade, referência, valor e eventuais devoluções no Mercado Pago. Solicite a devolução devida imediatamente na operação original e confira a atualização do acesso. Responder aqui apenas publica a mensagem na conta do leitor. Responda em até cinco dias. Monitore também o e-mail da loja.</p>
-<button id="reload">Atualizar atendimentos</button><p role="status" id="queue"></p><div id="support"></div></section>
-<details><summary>Identificação pública do fornecedor</summary>
+<section class="surface digital-offers-panel" aria-labelledby="offers-heading">
+        <h2 id="offers-heading">Configuração dos livros</h2>
+        <div id="digital-offers"></div>
+      </section>
+<section class="surface"><div class="section-top"><h2>Atendimento ao leitor</h2><button id="reload" type="button">Atualizar atendimentos</button></div>
+<details class="help-detail"><summary>Orientações de atendimento</summary><p>Priorize desistências. Confira titularidade, referência, valor e eventuais devoluções no Mercado Pago. Solicite a devolução devida imediatamente na operação original e confira a atualização do acesso. Responder aqui apenas publica a mensagem na conta do leitor. Responda em até cinco dias. Monitore também o e-mail da loja.</p></details><p role="status" id="queue"></p><div id="support"></div></section>
+<section class="surface" aria-labelledby="orders-heading">
+        <div class="section-top"><h2 id="orders-heading">Últimos pedidos Pix</h2><button id="digital-refresh" class="preview-link" type="button">Atualizar pedidos</button></div><p>Confira a situação no Mercado Pago e no histórico. A liberação depende da confirmação automática.</p>
+        <ul id="digital-orders"></ul>
+      </section>
+<details id="supplier-details"><summary>Identificação pública do fornecedor</summary>
 <form id="supplier"><p>Os dois campos serão públicos na loja e nos termos. Cadastre somente dados autorizados para publicação.</p>
 <label>Nome empresarial ou civil<input name="seller" required minlength="3" maxlength="160"></label>
 <label>CPF ou CNPJ aplicável<input name="registration" required maxlength="50"></label>
 
 <button>Publicar dados na loja</button><p role="status"></p></form></details>
-      <section aria-labelledby="offers-heading">
-        <h2 id="offers-heading">Configuração dos livros</h2>
-        <div id="digital-offers"></div>
-      </section>
-      <section aria-labelledby="orders-heading">
-        <h2 id="orders-heading">Últimos pedidos Pix</h2>
-        <p>Confira a situação no Mercado Pago e no histórico. A liberação depende da confirmação automática.</p>
-        <button id="digital-refresh" class="preview-link" type="button">Atualizar pedidos</button>
-        <ul id="digital-orders"></ul>
-      </section>
-    </div>
+</div>
   </main>
 </body>
 </html>
