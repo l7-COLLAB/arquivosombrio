@@ -6,71 +6,58 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <link rel="icon" href="../../favicon.ico">
 <title>Estúdio Editorial · MIANI Editora</title>
-<style>
-:root{color-scheme:dark;--bg:#10100f;--panel:#1c1b19;--border:#514535;--ink:#eee5d7;--dim:#bcb0a1;--accent:#b9966d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
-button,input,textarea,select{font:inherit}button,a{transition:background-color .15s,border-color .15s}
-a{color:var(--accent)}:focus-visible{outline:3px solid #f0c98b;outline-offset:3px}
-header{padding:18px clamp(16px,3vw,38px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-header strong{letter-spacing:.08em}header nav{display:flex;flex-wrap:wrap;gap:18px;font-size:13px}
-main{max-width:1500px;margin:0 auto;padding:25px clamp(16px,3vw,38px)}
-h1{font:500 clamp(2rem,4vw,3rem)/1.1 Georgia,serif;margin:0 0 8px}h2{font:500 1.35rem Georgia,serif;margin:0}
-p{margin:0 0 12px}.muted{color:var(--dim)}.small{font-size:13px}
-[hidden]{display:none!important}#message{margin:16px 0;min-height:1.5em}
-.shell{display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr);gap:22px;align-items:start}
-.sidebar,.editor{border:1px solid var(--border);background:var(--panel);border-radius:8px;padding:20px}
-.sidebar{max-height:76vh;overflow:auto}.list{display:grid;gap:5px;margin-top:15px}
-.chapter{width:100%;text-align:left;background:transparent;color:var(--ink);border:1px solid transparent;padding:11px 9px;border-radius:5px;cursor:pointer;line-height:1.35}
-.chapter:hover,.chapter.active{border-color:#756247;background:#2c2823}.chapter b{display:block;font-size:14px;font-weight:600}.chapter small{display:block;color:var(--dim);font-size:12px;margin-top:4px}
-.control-row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
-button.action{cursor:pointer;background:#332b23;border:1px solid #80654b;color:#f4e7d5;border-radius:5px;padding:10px 15px;font-size:14px}
-button.action:hover{background:#4c3a2d}button.action:disabled{opacity:.55;cursor:not-allowed}.primary{background:#6b3d2d!important;border-color:#b68a68!important}
-label{display:block;font-weight:600;font-size:13px;margin:12px 0 6px}
-input,textarea,select{width:100%;color:var(--ink);background:#11100f;border:1px solid #61513f;border-radius:5px;padding:11px 12px}
-input:focus,textarea:focus,select:focus{border-color:#c5a27b}
-textarea{height:clamp(360px,55vh,780px);font:17px/1.75 Georgia,serif;resize:vertical}
-select{max-width:220px}.editor-header{display:flex;align-items:start;justify-content:space-between;gap:12px;flex-wrap:wrap}
-#preview{background:#eae2d2;color:#25211b;border:1px solid #c1b49e;max-width:160mm;min-height:230mm;padding:22mm 18mm;margin:16px auto;font:12pt/1.65 Georgia,serif;box-shadow:0 12px 30px #0009}
-#preview h2{font:500 22pt/1.2 Georgia,serif;color:#211f1c;margin:0 0 12mm}
-#preview p{text-indent:1.2em;margin:0 0 .65em;white-space:pre-wrap;overflow-wrap:anywhere}
-#preview p:first-of-type{text-indent:0}
-.status{font-size:12px;color:#ccb18e}.fallback{padding:26px;border:1px solid var(--border);max-width:700px}
-@media(max-width:760px){.shell{grid-template-columns:1fr}.sidebar{max-height:300px}.sidebar,.editor{padding:15px}#preview{padding:18mm 14mm;min-height:auto;max-width:100%}}
-@page{size:160mm 230mm;margin:18mm}
-@media print{body{background:white;color:black}header,#editor-intro,.sidebar,.editor,.control-row,#message,.help{display:none!important}main{padding:0;max-width:none}#preview-section{display:block!important}#preview{box-shadow:none;background:white;border:0;min-height:0;max-width:none;margin:0;padding:0;break-after:auto}#preview p{orphans:3;widows:3}#preview h2{break-after:avoid}}
-</style>
-<link rel="stylesheet" href="./miani.css?v=20261105-3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="./miani.css?v=20261218-studio-2">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0" defer></script>
 <script src="./editorial.js?v=3" defer></script>
 </head>
 <body>
-<header><a class="miani-brand" href="./" aria-label="MIANI Editora, Estúdio de livros"><span class="brand-art" role="img" aria-label="MIANI Editora, Mia e Bani em yin-yang"></span></a><span class="header-caption">Casa de histórias · Estúdio de livros</span><nav aria-label="Navegação do estúdio"><a href="../index.html">← Painel principal</a><a href="./leitura-online.html">Edições digitais</a><a href="./faturamento.html">Faturamento</a><a href="./leitores.html">Leitores e conversão</a></nav></header>
+<header class="studio-topbar">
+  <a class="studio-brand" href="../index.html" aria-label="Voltar ao painel principal do Arquivo Sombrio">
+    <span class="studio-mark" aria-hidden="true"><i class="fa-solid fa-fingerprint"></i></span>
+    <span><strong>Arquivo Sombrio</strong><small>Estúdio editorial · MIANI</small></span>
+  </a>
+  <nav class="studio-nav" aria-label="Navegação do estúdio">
+    <a href="../index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Painel principal</a>
+    <a href="./" aria-current="page"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Manuscritos</a>
+    <a href="./leitura-online.html"><i class="fa-solid fa-book" aria-hidden="true"></i> Edições digitais</a>
+    <a href="./faturamento.html"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Faturamento</a>
+    <a href="./leitores.html"><i class="fa-solid fa-users" aria-hidden="true"></i> Leitores</a>
+  </nav>
+</header>
 <main>
-<section id="editor-intro"><p class="eyebrow">MIANI · ESTÚDIO EDITORIAL <span class="private-badge">Acesso privado</span></p><h1 id="book-title">Estúdio de livros</h1><p class="muted" id="book-description">Escrever, revisar e visualizar. O texto não é publicado automaticamente.</p><div id="book-picker" hidden><label for="book-select">Manuscrito em trabalho</label><select id="book-select" style="max-width:100%;width:min(100%,520px)"></select></div></section>
+<section id="editor-intro" aria-labelledby="book-title">
+  <div class="book-heading"><h1 id="book-title">Estúdio de livros</h1><p class="muted" id="book-description">Escrever, revisar e visualizar. O texto não é publicado automaticamente.</p></div>
+  <div id="book-picker" hidden><label for="book-select">Manuscrito em trabalho</label><select id="book-select"></select></div>
+</section>
 <p id="message" role="status" aria-live="polite">Validando acesso administrativo...</p>
 <div id="unauthorized" class="fallback" hidden><h2>Área restrita</h2><p>Entre no painel principal com sua conta administrativa para acessar os manuscritos.</p><a href="../index.html">Abrir Central Administrativa</a></div>
 <div class="shell" id="workspace" hidden>
 <aside class="sidebar" aria-labelledby="chapters-heading">
 <div class="editor-header"><h2 id="chapters-heading">Capítulos</h2><span id="count" class="status"></span></div>
-<p class="small muted">O percurso do seu manuscrito.</p>
 <div id="chapter-list" class="list"></div>
 </aside>
 <section class="editor" aria-label="Editor do capítulo">
-<div class="editor-header"><h2 id="selected-chapter">Selecione um capítulo</h2><span class="status" id="save-state"></span></div>
+<div class="editor-toolbar">
+<div class="editor-header"><h2 id="selected-chapter">Selecione um capítulo</h2><span class="status" id="save-state" aria-live="polite"></span></div>
+<div class="control-row editor-actions">
+<button id="save" type="button" class="action primary" disabled><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Salvar capítulo</button>
+<button id="preview-button" type="button" class="action" disabled><i class="fa-solid fa-eye" aria-hidden="true"></i> Prévia de página</button>
+<button id="download" type="button" class="action" disabled><i class="fa-solid fa-download" aria-hidden="true"></i> Exportar TXT</button>
+</div>
+</div>
 <div class="manuscript-fields"><div><label for="chapter-title">Título do capítulo</label><input id="chapter-title" maxlength="250" disabled>
 </div><div><label for="chapter-status">Etapa editorial</label><select id="chapter-status" disabled>
 <option value="planejado">Planejado</option><option value="a_importar">Texto a importar</option>
 <option value="rascunho">Rascunho</option><option value="revisao">Em revisão</option>
 </select></div></div>
 <label for="chapter-body">Texto do capítulo</label><textarea id="chapter-body" spellcheck="true" placeholder="Cole aqui o manuscrito do capítulo ou comece a escrever." disabled></textarea>
-<div class="control-row">
-<button id="save" type="button" class="action primary" disabled>Salvar capítulo</button>
-<button id="preview-button" type="button" class="action" disabled>Prévia de página</button>
-<button id="download" type="button" class="action" disabled>Exportar TXT</button>
-</div>
-<p class="small muted help">Seu manuscrito permanece privado. Clique em Salvar capítulo para guardar as alterações. O histórico preserva as redações anteriores.</p>
+<p class="small muted help">Salve para guardar as alterações. O histórico preserva as redações anteriores.</p>
 <section id="version-panel" class="version-panel" aria-labelledby="version-heading" hidden>
-<div class="version-heading"><h3 id="version-heading">Histórico do capítulo</h3><p class="small muted">Versões anteriores e alternativas ficam neste capítulo, sem criar outro livro. Restaurar uma versão guarda automaticamente uma cópia da redação substituída.</p></div>
+<div class="version-heading"><h3 id="version-heading">Histórico do capítulo</h3><p class="small muted">Ao restaurar uma versão, o texto vigente é preservado no histórico.</p></div>
 <div class="version-toolbar">
 <div><label for="version-select">Versões preservadas</label><select id="version-select" disabled><option value="">Nenhuma versão anterior</option></select></div>
 <button id="compare-version" type="button" class="action" disabled>Comparar</button>
