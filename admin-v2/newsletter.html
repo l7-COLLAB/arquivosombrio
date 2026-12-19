@@ -5,45 +5,11 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>Newsletter · Estúdio editorial | Arquivo Sombrio V2</title>
 <link rel="icon" href="../favicon.ico">
-<style>
-:root{color-scheme:dark;font-synthesis:none}*{box-sizing:border-box}
-body{margin:0;background:#0b0d10;color:#e8dcc7;font:15px/1.65 Arial,Helvetica,sans-serif}
-a{color:#d8b581;text-underline-offset:3px}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #e7c693;outline-offset:3px}
-.wrap{width:min(calc(100% - 32px),1120px);margin:auto}.top{background:#14171b;border-bottom:1px solid #594938}
-.top-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:20px 0}
-.logo{font:700 16px Georgia,serif;letter-spacing:.14em;text-decoration:none}.top nav{display:flex;gap:16px;flex-wrap:wrap;font-size:12px}
-main{padding:32px 0 80px}.eyebrow{color:#c1a37a;font-size:12px;letter-spacing:.15em;text-transform:uppercase}
-h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:#f0d8b3;line-height:1.3}
-h1{font-size:clamp(1.9rem,4vw,3rem);margin:.4rem 0}h2{font-size:1.55rem}
-.lead{max-width:72ch;color:#cabbab}.warning{padding:16px 20px;margin:22px 0;border-left:3px solid #ac8161;background:#1c1819;color:#e1cab2}
-.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
-.metric{padding:14px 18px;border:1px solid #5a4a38;background:#16191d}
-.metric strong{display:block;font:700 30px Georgia,serif;color:#f0d8b3;line-height:1.35}
-.metric span{font-size:12px;color:#bfa889}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,.92fr);gap:20px;align-items:start}
-.panel{background:#16191d;border:1px solid #574634;padding:20px;min-width:0}
-label{display:grid;gap:7px;margin:14px 0;font-size:13px;font-weight:600;color:#e1d1b8}
-input,textarea,select{width:100%;min-width:0;border:1px solid #675640;background:#0b0d10;color:#f4e8d5;border-radius:0;padding:12px;font:15px/1.5 Arial,sans-serif}
-textarea{resize:vertical;min-height:245px;font-family:Georgia,serif;line-height:1.7}
-fieldset{border:0;margin:0;padding:0;min-width:0}fieldset:disabled{opacity:.65}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-button{border:1px solid #b99a6d;background:#c2a277;color:#151210;padding:10px 15px;font:700 12px Arial,sans-serif;cursor:pointer}
-button.secondary{background:transparent;color:#e2caab}
-button[disabled]{opacity:.55;cursor:default}
-.feedback{min-height:1.35em;color:#d8ba8b;font-size:13px}
-.preview{background:#eee8dc;color:#27221b;padding:26px;margin:12px 0;border:1px solid #c5b28e;overflow-wrap:anywhere}
-.preview strong{font:700 21px Georgia,serif;display:block}.preview .subject{font-size:13px;color:#615543;margin:10px 0}
-.preview .body{white-space:pre-wrap;line-height:1.75;font:16px Georgia,serif}
-.preview a{color:#65491e;overflow-wrap:anywhere}.preview .footer{font:12px/1.6 Arial,sans-serif;border-top:1px solid #c2b6a7;margin-top:24px;padding-top:12px}
-.cards{display:grid;gap:10px;margin-top:16px}
-.item{padding:14px;border:1px solid #504334;background:#101215;display:flex;align-items:flex-start;justify-content:space-between;gap:13px}
-.item h3{font-size:17px;margin:0 0 7px}.item small{font-size:12px;color:#b7a385}
-.item button{flex-shrink:0}.footer-page{border-top:1px solid #4c3f2e;padding:18px 0;color:#b0a088;font-size:12px}
-@media(max-width:800px){.layout{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:520px){.two{grid-template-columns:1fr}.metrics{grid-template-columns:1fr}.item{flex-direction:column}}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="./css/newsletter-workspace.css?v=20261218-1">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0" defer></script>
 <script src="./js/newsletter-editor.js?v=1" defer></script>
 <script src="./js/newsletter-sender-health.js?v=1" defer></script>
@@ -53,110 +19,24 @@ button[disabled]{opacity:.55;cursor:default}
 <script src="./js/newsletter-reconciliation.js?v=1" defer></script>
 <script src="./js/newsletter-activation.js?v=1" defer></script>
 </head>
-<body>
-<header class="top"><div class="wrap top-inner">
-<a class="logo" href="./index.html">ARQUIVO SOMBRIO · V2</a>
-<nav aria-label="Navegação administrativa"><a href="./index.html">Central V2</a><a href="./curadoria-ficcao.html">Curadoria de ficção</a><a href="../participar.html">Página pública</a></nav>
-</div></header>
-<main class="wrap">
-<p class="eyebrow">ESTÚDIO EDITORIAL / NEWSLETTER</p>
-<h1>Edições e assinaturas</h1>
-<p class="lead">Redija edições, acompanhe assinaturas, prepare listas privadas e monitore a distribuição. Envios reais requerem liberação explícita e confirmação administrativa.</p>
-<div class="warning" role="note"><strong>Envio bloqueado por padrão.</strong> Preparar uma fila não envia mensagens. Não há envio automático: a execução de um lote exige domínio e segredos configurados, ativação exclusiva do envio e confirmação manual da administração. Até essa configuração, o botão permanece desativado.</div>
-<p id="page-status" class="feedback" role="status" aria-live="polite">Verificando sua sessão administrativa…</p>
-<section class="panel" id="sender-panel" aria-labelledby="sender-heading" style="margin:20px 0">
-<h2 id="sender-heading">Diagnóstico do remetente</h2>
-<p class="lead">Apenas administradores podem verificar esta configuração. Não são exibidas chaves de API, endereços de assinantes ou mensagens.</p>
-<p id="sender-health" class="feedback" role="status" aria-live="polite">Aguardando validação administrativa…</p>
-<ul id="sender-checks" aria-label="Pré-requisitos de e-mail"></ul>
-<div class="actions">
-<button id="check-sender" type="button" class="secondary" disabled>Verificar novamente</button>
-<a href="https://resend.com/domains" target="_blank" rel="noopener noreferrer">Verificar domínio na Resend</a>
-<a href="https://supabase.com/dashboard/project/iuhotznurbyujzbyhizf/settings/functions" target="_blank" rel="noopener noreferrer">Configurar segredos no Supabase</a>
-</div>
-<p class="lead">A configuração depende de um domínio com envio verificado, dos segredos RESEND_API_KEY e NEWSLETTER_FROM_EMAIL e da liberação explícita NEWSLETTER_ENABLED=true. O diagnóstico não altera esses valores.</p>
-</section>
-<section class="panel" id="newsletter-queue-panel" aria-labelledby="queue-heading" style="margin:20px 0">
-<h2 id="queue-heading">Distribuição segura · preparação da fila</h2>
-<p class="lead">Somente edições aprovadas e assinaturas confirmadas podem compor a fila. Repetir o preparo não duplica destinatários. Após a primeira inclusão, a edição fica congelada para preservar o conteúdo revisado.</p>
-<div class="metrics" aria-label="Estados agregados da distribuição">
-<div class="metric"><strong id="newsletter-queue-prepared">—</strong><span>Na fila, sem envio</span></div>
-<div class="metric"><strong id="newsletter-queue-accepted">—</strong><span>Aceitos/entregues (futuro)</span></div>
-<div class="metric"><strong id="newsletter-queue-cancelled">—</strong><span>Cancelados na fila</span></div>
-</div>
-<label for="newsletter-queue-edition">Edição aprovada
-<select id="newsletter-queue-edition" aria-describedby="newsletter-queue-message"></select>
-</label>
-<div class="actions">
-<button id="newsletter-queue-prepare" type="button" disabled>Preparar fila, sem envio</button>
-<button id="newsletter-queue-refresh" type="button" class="secondary" disabled>Atualizar fila</button>
-</div>
-<p id="newsletter-queue-message" role="status" aria-live="polite" class="feedback">Aguardando sessão administrativa…</p>
-<p class="lead">Um token exclusivo e assinado será exigido no link de descadastro de cada e-mail futuro. A página pública de cancelamento requer a ação explícita do destinatário, nunca o simples carregamento de um link.</p>
-</section>
-<section class="panel" id="newsletter-activation-panel" aria-labelledby="newsletter-activation-title" style="margin:20px 0">
-<h2 id="newsletter-activation-title">Ativação supervisionada · Etapa 12</h2>
-<p class="lead">O primeiro envio deve ser um piloto para um único endereço configurado no servidor, inscrito e confirmado. Por padrão, o sistema nunca envia edições gerais, mesmo depois de configurar a Resend.</p>
-<div class="actions"><button type="button" id="newsletter-activation-refresh" class="secondary">Consultar validação na Resend</button>
-<a href="https://resend.com/domains" rel="noopener noreferrer" target="_blank">Domínios</a>
-<a href="https://resend.com/webhooks" rel="noopener noreferrer" target="_blank">Webhooks</a>
-<a href="https://supabase.com/dashboard/project/iuhotznurbyujzbyhizf/settings/functions" rel="noopener noreferrer" target="_blank">Segredos no Supabase</a>
-</div>
-<div class="two">
-<div><h3>Proteções e credenciais</h3><ul id="newsletter-activation-checks" aria-label="Condições técnicas de ativação"></ul></div>
-<div><h3>Verificação no provedor</h3><ul id="newsletter-activation-provider" aria-label="Verificações diretas na Resend"></ul></div>
-</div>
-<p id="newsletter-activation-result" class="feedback" role="status" aria-live="polite">Aguardando consulta do servidor…</p>
-<p class="lead">A verificação de domínio e webhook usa a API de leitura da Resend. Uma chave limitada a envios pode não permitir essa consulta; nesse caso o resultado será inconclusivo, não aprovado. A operação não cria destinatários, não modifica DNS e não envia mensagens.</p>
-</section>
-<section class="panel" id="newsletter-send-panel" aria-labelledby="newsletter-send-title" style="margin:20px 0">
-<h2 id="newsletter-send-title">Envio controlado · Etapa 10</h2>
-<p class="lead">A edição selecionada na fila acima será utilizada. Confirme a revisão e o consentimento antes de executar um lote. Não há disparo agendado.</p>
-<div class="actions">
-<button id="newsletter-send-check" type="button" class="secondary">Verificar liberação</button>
-<button id="newsletter-send-now" type="button" disabled>Envio bloqueado até a validação</button>
-</div>
-<p id="newsletter-send-status" class="feedback" role="status" aria-live="polite">Verificando habilitação do serviço…</p>
-<p class="lead">O envio utiliza limite de 50 tentativas por 24 horas e intervalo mínimo de 7 dias por leitor entre edições. Estados incertos não são reenviados automaticamente. A confirmação de entrega depende de um evento assinado da Resend.</p>
-</section>
-<section class="panel" id="newsletter-monitor-panel" aria-labelledby="newsletter-monitor-heading" style="margin:20px 0">
-<h2 id="newsletter-monitor-heading">Indicadores e auditoria operacional · Etapa 11</h2>
-<p class="lead">Consulta administrativa sob demanda, sem rastrear aberturas de e-mail e sem expor destinatários individuais. A Resend precisa estar conectada para registrar eventos reais de entrega.</p>
-<div class="metrics" aria-label="Indicadores da newsletter">
-<div class="metric"><strong id="newsletter-monitor-subscribers">—</strong><span>Inscrições confirmadas</span></div>
-<div class="metric"><strong id="newsletter-monitor-attempts">—</strong><span>Tentativas nas últimas 24 horas</span></div>
-<div class="metric"><strong id="newsletter-monitor-remaining">—</strong><span>Cota restante (24 horas)</span></div>
-<div class="metric"><strong id="newsletter-monitor-prepared">—</strong><span>Mensagens preparadas</span></div>
-<div class="metric"><strong id="newsletter-monitor-delivered">—</strong><span>Entregas confirmadas pelo webhook</span></div>
-<div class="metric"><strong id="newsletter-monitor-uncertain">—</strong><span>Resultados de envio incertos</span></div>
-</div>
-<div class="actions"><button id="newsletter-monitor-refresh" type="button" class="secondary">Atualizar indicadores</button></div>
-<p id="newsletter-monitor-status" role="status" aria-live="polite" class="feedback">Aguardando verificação administrativa…</p>
-<div class="two">
-<div><h3>Pré-requisitos de envio</h3><ul id="newsletter-monitor-checks" aria-label="Validação sem segredos"></ul></div>
-<div><h3>Ocorrências para revisão</h3><ul id="newsletter-monitor-warnings" aria-label="Alertas operacionais"></ul></div>
-</div>
-<h3>Simular próximo lote, sem envio</h3>
-<p class="lead">Utiliza a edição selecionada acima, na fila de distribuição. O resultado estima a reserva atual e não cria registros, não envia mensagens e não altera a configuração do remetente.</p>
-<div class="actions"><button id="newsletter-monitor-simulate" type="button" class="secondary">Simular até 5 destinatários</button></div>
-<p id="newsletter-monitor-simulation" role="status" aria-live="polite" class="feedback">Selecione uma edição aprovada e execute a simulação.</p>
-</section>
-<section class="panel" id="newsletter-reconciliation-panel" aria-labelledby="newsletter-reconciliation-heading" style="margin:20px 0">
-<h2 id="newsletter-reconciliation-heading">Ocorrências e reconciliação · Etapa 13</h2>
-<p class="lead">Mensagem sem confirmação pode ter sido recebida pelo provedor. Uma tentativa em processamento há mais de 15 minutos, sem ID da Resend, pode ser encerrada manualmente como <strong>incerta</strong>, nunca reenviada. Não há reenvio ou confirmação artificial de entrega.</p>
-<div class="actions"><button type="button" id="newsletter-incident-refresh" class="secondary">Consultar incidentes</button></div>
-<p id="newsletter-incident-status" class="feedback" role="status" aria-live="polite">Verificando registros privados…</p>
-<div id="newsletter-incident-list" class="cards" aria-label="Tentativas antigas e resultados incertos"></div>
-<p class="lead">Também são exibidas tentativas incertas e mensagens aceitas há mais de 48 horas sem evento de entrega. Esses estados exigem investigação na Resend; não podem ser encerrados como entregues por esta ferramenta. As operações são registradas no histórico e exigem confirmação explícita.</p>
-</section>
-<section class="metrics" aria-label="Inscrições por estado">
+<body class="newsletter-admin">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="studio-topbar">
+ <a class="studio-brand" href="./index.html" aria-label="Voltar ao painel principal do Arquivo Sombrio"><span class="studio-mark" aria-hidden="true"><i class="fa-solid fa-fingerprint"></i></span><span><strong>Arquivo Sombrio</strong><small>Administração · Newsletter</small></span></a>
+ <nav class="studio-nav" aria-label="Navegação administrativa"><a href="./index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Painel principal</a><a href="./newsletter.html" aria-current="page"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Newsletter</a><a href="./curadoria-ficcao.html">Curadoria de ficção</a><a href="../participar.html">Página pública</a></nav>
+</header>
+<main class="wrap" id="conteudo" tabindex="-1">
+ <div class="page-heading"><div><h1>Newsletter</h1><p>Escreva edições, acompanhe assinaturas e prepare a distribuição.</p></div></div>
+ <p id="page-status" class="feedback" role="status" aria-live="polite">Verificando sua sessão administrativa…</p>
+ <section class="subscriber-panel" aria-label="Resumo de assinaturas"><h2>Assinaturas</h2><section class="metrics" aria-label="Inscrições por estado">
 <div class="metric"><strong id="sub-confirmed">—</strong><span>Confirmadas</span></div>
 <div class="metric"><strong id="sub-pending">—</strong><span>Aguardando confirmação</span></div>
 <div class="metric"><strong id="sub-cancelled">—</strong><span>Canceladas</span></div>
 </section>
-<div class="layout">
-<section class="panel" aria-labelledby="editor-heading">
-<h2 id="editor-heading">Editor de edição</h2>
+</section>
+ <nav class="section-nav" aria-label="Seções de trabalho"><a href="#editor-panel">Editor</a><a href="#editions-panel">Edições salvas</a><a href="#preview-panel">Prévia</a><a href="#operations">Operações e envio</a></nav>
+ <div class="layout"><section class="panel editor-panel" id="editor-panel" aria-labelledby="editor-heading">
+<div class="section-top"><h2 id="editor-heading">Editor de edição</h2><span class="editor-label">Rascunho e revisão</span></div>
 <form id="edition-form">
 <fieldset id="edition-fields" disabled>
 <label for="edition-title">Título interno<input id="edition-title" name="title" required minlength="3" maxlength="120" placeholder="Ex.: Os enigmas de novembro"></label>
@@ -173,8 +53,8 @@ button[disabled]{opacity:.55;cursor:default}
 <option value="aprovado">Revisão concluída (não enviada)</option>
 <option value="arquivado">Arquivada</option>
 </select></label>
-<div class="actions">
-<button type="submit" id="edition-save">Salvar edição</button>
+<div class="actions form-actions">
+<button type="submit" id="edition-save" class="primary">Salvar edição</button>
 <button type="button" class="secondary" id="edition-new">Nova edição</button>
 <button type="button" class="secondary" id="edition-preview">Atualizar prévia</button>
 </div>
@@ -182,17 +62,107 @@ button[disabled]{opacity:.55;cursor:default}
 <p class="feedback" id="edition-feedback" role="status" aria-live="polite"></p>
 </form>
 </section>
-<div>
-<section class="panel" aria-labelledby="preview-heading">
+<aside class="editor-sidebar" aria-label="Edições e prévia"><section class="panel editions-panel" id="editions-panel" aria-labelledby="existing-heading">
+<div class="section-top"><h2 id="existing-heading">Edições salvas</h2><button id="refresh-editions" type="button" class="secondary" disabled><i class="fa-solid fa-rotate" aria-hidden="true"></i> Atualizar lista</button></div>
+<div id="edition-list" class="cards" aria-live="polite"><p>Entre como administrador para carregar as edições.</p></div>
+</section>
+<section class="panel preview-panel" id="preview-panel" aria-labelledby="preview-heading">
 <h2 id="preview-heading">Prévia de leitura</h2><p class="lead">Visualização em texto, sem envio. A aparência final dependerá do template de e-mail adotado.</p>
 <div class="preview" id="edition-preview-output" aria-label="Prévia do conteúdo"></div>
 </section>
-<section class="panel" style="margin-top:20px" aria-labelledby="existing-heading">
-<h2 id="existing-heading">Edições salvas</h2><div class="actions"><button id="refresh-editions" type="button" class="secondary" disabled>Atualizar lista</button></div>
-<div id="edition-list" class="cards" aria-live="polite"><p>Entre como administrador para carregar as edições.</p></div>
+</aside></div>
+ <section class="operations" id="operations" aria-labelledby="operations-title">
+  <div class="section-top"><div><h2 id="operations-title">Distribuição e operações</h2><p class="lead">Consulte os controles operacionais quando precisar preparar ou acompanhar um envio.</p></div></div>
+  <div class="warning" role="note"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><div><strong>Envio bloqueado por padrão.</strong> Preparar uma fila não envia mensagens. Não há envio automático: a execução de um lote exige domínio e segredos configurados, ativação exclusiva do envio e confirmação manual da administração. Até essa configuração, o botão permanece desativado.</div></div>
+  <details class="op-group" id="delivery"><summary><span class="group-icon" aria-hidden="true"><i class="fa-solid fa-paper-plane"></i></span><span><strong>Preparar fila e enviar</strong><small>Seleção de edição aprovada, preparo privado e envio controlado.</small></span></summary><div class="op-grid"><section class="panel" id="newsletter-queue-panel" aria-labelledby="queue-heading">
+<h2 id="queue-heading">Preparação da fila</h2>
+<p class="lead">Somente edições aprovadas e assinaturas confirmadas podem compor a fila. Repetir o preparo não duplica destinatários. Após a primeira inclusão, a edição fica congelada para preservar o conteúdo revisado.</p>
+<div class="metrics" aria-label="Estados agregados da distribuição">
+<div class="metric"><strong id="newsletter-queue-prepared">—</strong><span>Na fila, sem envio</span></div>
+<div class="metric"><strong id="newsletter-queue-accepted">—</strong><span>Aceitos ou entregues</span></div>
+<div class="metric"><strong id="newsletter-queue-cancelled">—</strong><span>Cancelados na fila</span></div>
+</div>
+<label for="newsletter-queue-edition">Edição aprovada
+<select id="newsletter-queue-edition" aria-describedby="newsletter-queue-message"></select>
+</label>
+<div class="actions">
+<button id="newsletter-queue-prepare" type="button" disabled>Preparar fila, sem envio</button>
+<button id="newsletter-queue-refresh" type="button" class="secondary" disabled>Atualizar fila</button>
+</div>
+<p id="newsletter-queue-message" role="status" aria-live="polite" class="feedback">Aguardando sessão administrativa…</p>
+<p class="lead">Um token exclusivo e assinado será exigido no link de descadastro de cada e-mail futuro. A página pública de cancelamento requer a ação explícita do destinatário, nunca o simples carregamento de um link.</p>
 </section>
+<section class="panel" id="newsletter-send-panel" aria-labelledby="newsletter-send-title">
+<h2 id="newsletter-send-title">Envio controlado</h2>
+<p class="lead">A edição selecionada na fila de distribuição será utilizada. Confirme a revisão e o consentimento antes de executar um lote. Não há disparo agendado.</p>
+<div class="actions">
+<button id="newsletter-send-check" type="button" class="secondary">Verificar liberação</button>
+<button id="newsletter-send-now" type="button" disabled>Envio bloqueado até a validação</button>
 </div>
+<p id="newsletter-send-status" class="feedback" role="status" aria-live="polite">Verificando habilitação do serviço…</p>
+<p class="lead">O envio utiliza limite de 50 tentativas por 24 horas e intervalo mínimo de 7 dias por leitor entre edições. Estados incertos não são reenviados automaticamente. A confirmação de entrega depende de um evento assinado da Resend.</p>
+</section>
+</div></details>
+  <details class="op-group" id="health"><summary><span class="group-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span><span><strong>Remetente e ativação</strong><small>Domínio, credenciais, verificação no provedor e piloto supervisionado.</small></span></summary><div class="op-grid"><section class="panel" id="sender-panel" aria-labelledby="sender-heading">
+<h2 id="sender-heading">Diagnóstico do remetente</h2>
+<p class="lead">Apenas administradores podem verificar esta configuração. Não são exibidas chaves de API, endereços de assinantes ou mensagens.</p>
+<p id="sender-health" class="feedback" role="status" aria-live="polite">Aguardando validação administrativa…</p>
+<ul id="sender-checks" aria-label="Pré-requisitos de e-mail"></ul>
+<div class="actions">
+<button id="check-sender" type="button" class="secondary" disabled>Verificar novamente</button>
+<a href="https://resend.com/domains" target="_blank" rel="noopener noreferrer">Verificar domínio na Resend</a>
+<a href="https://supabase.com/dashboard/project/iuhotznurbyujzbyhizf/settings/functions" target="_blank" rel="noopener noreferrer">Configurar segredos no Supabase</a>
 </div>
+<p class="lead">A configuração depende de um domínio com envio verificado, dos segredos RESEND_API_KEY e NEWSLETTER_FROM_EMAIL e da liberação explícita NEWSLETTER_ENABLED=true. O diagnóstico não altera esses valores.</p>
+</section>
+<section class="panel" id="newsletter-activation-panel" aria-labelledby="newsletter-activation-title">
+<h2 id="newsletter-activation-title">Ativação supervisionada</h2>
+<p class="lead">O primeiro envio deve ser um piloto para um único endereço configurado no servidor, inscrito e confirmado. Por padrão, o sistema nunca envia edições gerais, mesmo depois de configurar a Resend.</p>
+<div class="actions"><button type="button" id="newsletter-activation-refresh" class="secondary">Consultar validação na Resend</button>
+<a href="https://resend.com/domains" rel="noopener noreferrer" target="_blank">Domínios</a>
+<a href="https://resend.com/webhooks" rel="noopener noreferrer" target="_blank">Webhooks</a>
+<a href="https://supabase.com/dashboard/project/iuhotznurbyujzbyhizf/settings/functions" rel="noopener noreferrer" target="_blank">Segredos no Supabase</a>
+</div>
+<div class="two">
+<div><h3>Proteções e credenciais</h3><ul id="newsletter-activation-checks" aria-label="Condições técnicas de ativação"></ul></div>
+<div><h3>Verificação no provedor</h3><ul id="newsletter-activation-provider" aria-label="Verificações diretas na Resend"></ul></div>
+</div>
+<p id="newsletter-activation-result" class="feedback" role="status" aria-live="polite">Aguardando consulta do servidor…</p>
+<p class="lead">A verificação de domínio e webhook usa a API de leitura da Resend. Uma chave limitada a envios pode não permitir essa consulta; nesse caso o resultado será inconclusivo, não aprovado. A operação não cria destinatários, não modifica DNS e não envia mensagens.</p>
+</section>
+</div></details>
+  <details class="op-group" id="monitoring"><summary><span class="group-icon" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></span><span><strong>Indicadores, simulação e ocorrências</strong><small>Cotas, entregas, auditoria e reconciliação de resultados incertos.</small></span></summary><div class="op-grid"><section class="panel" id="newsletter-monitor-panel" aria-labelledby="newsletter-monitor-heading">
+<h2 id="newsletter-monitor-heading">Indicadores e auditoria operacional</h2>
+<p class="lead">Consulta administrativa sob demanda, sem rastrear aberturas de e-mail e sem expor destinatários individuais. A Resend precisa estar conectada para registrar eventos reais de entrega.</p>
+<div class="metrics" aria-label="Indicadores da newsletter">
+<div class="metric"><strong id="newsletter-monitor-subscribers">—</strong><span>Inscrições confirmadas</span></div>
+<div class="metric"><strong id="newsletter-monitor-attempts">—</strong><span>Tentativas nas últimas 24 horas</span></div>
+<div class="metric"><strong id="newsletter-monitor-remaining">—</strong><span>Cota restante (24 horas)</span></div>
+<div class="metric"><strong id="newsletter-monitor-prepared">—</strong><span>Mensagens preparadas</span></div>
+<div class="metric"><strong id="newsletter-monitor-delivered">—</strong><span>Entregas confirmadas pelo webhook</span></div>
+<div class="metric"><strong id="newsletter-monitor-uncertain">—</strong><span>Resultados de envio incertos</span></div>
+</div>
+<div class="actions"><button id="newsletter-monitor-refresh" type="button" class="secondary">Atualizar indicadores</button></div>
+<p id="newsletter-monitor-status" role="status" aria-live="polite" class="feedback">Aguardando verificação administrativa…</p>
+<div class="two">
+<div><h3>Pré-requisitos de envio</h3><ul id="newsletter-monitor-checks" aria-label="Validação sem segredos"></ul></div>
+<div><h3>Ocorrências para revisão</h3><ul id="newsletter-monitor-warnings" aria-label="Alertas operacionais"></ul></div>
+</div>
+<h3>Simular próximo lote, sem envio</h3>
+<p class="lead">Utiliza a edição selecionada na fila de distribuição. O resultado estima a reserva atual e não cria registros, não envia mensagens e não altera a configuração do remetente.</p>
+<div class="actions"><button id="newsletter-monitor-simulate" type="button" class="secondary">Simular até 5 destinatários</button></div>
+<p id="newsletter-monitor-simulation" role="status" aria-live="polite" class="feedback">Selecione uma edição aprovada e execute a simulação.</p>
+</section>
+<section class="panel" id="newsletter-reconciliation-panel" aria-labelledby="newsletter-reconciliation-heading">
+<h2 id="newsletter-reconciliation-heading">Ocorrências e reconciliação</h2>
+<p class="lead">Mensagem sem confirmação pode ter sido recebida pelo provedor. Uma tentativa em processamento há mais de 15 minutos, sem ID da Resend, pode ser encerrada manualmente como <strong>incerta</strong>, nunca reenviada. Não há reenvio ou confirmação artificial de entrega.</p>
+<div class="actions"><button type="button" id="newsletter-incident-refresh" class="secondary">Consultar incidentes</button></div>
+<p id="newsletter-incident-status" class="feedback" role="status" aria-live="polite">Verificando registros privados…</p>
+<div id="newsletter-incident-list" class="cards" aria-label="Tentativas antigas e resultados incertos"></div>
+<p class="lead">Também são exibidas tentativas incertas e mensagens aceitas há mais de 48 horas sem evento de entrega. Esses estados exigem investigação na Resend; não podem ser encerrados como entregues por esta ferramenta. As operações são registradas no histórico e exigem confirmação explícita.</p>
+</section>
+</div></details>
+ </section>
 </main>
 <footer class="footer-page"><div class="wrap">Arquivo Sombrio · Gestão editorial privada · <a href="../privacidade.html">Privacidade</a></div></footer>
 </body></html>
