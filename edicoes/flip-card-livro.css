@@ -107,3 +107,20 @@
   .flip-livro.is-ready :is(.flip-livro-front,.flip-livro-back) {transform:none!important;backface-visibility:visible;box-shadow:none;background:#fff;color:#000}
   .flip-livro-reveal,.flip-livro-return {display:none!important}
 }
+
+/* O botão de amostra passa a ter volume e resposta tátil, como as outras ações. */
+.flip-livro-preview {
+  border:1px solid #79343c;
+  background:#211719;
+  color:#ede6d6;
+  box-shadow:0 3px 0 #4e161c,0 6px 12px #0005;
+  transform:translateY(-1px);
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.flip-livro-preview:hover,.flip-livro-preview:focus-visible {
+  background:#3b151a;color:#fff;
+  transform:translateY(-3px);
+  box-shadow:0 5px 0 #4e161c,0 9px 15px #0007;
+}
+.flip-livro-preview:active {transform:translateY(2px);box-shadow:0 1px 0 #4e161c}
+@media(prefers-reduced-motion:reduce){.flip-livro-preview{transition:none;transform:none}}
