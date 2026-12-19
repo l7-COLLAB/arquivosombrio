@@ -92,6 +92,8 @@ body[data-brand="miani"][data-page="catalog"] .miani-collage::before,body[data-b
 @media(prefers-reduced-motion:reduce){.miani-collage .collage-cover{transition:none}}
 }
 </style>
+  <link rel="stylesheet" href="./flip-card-livro.css?v=1">
+  <script defer src="./flip-card-livro.js?v=1"></script>
 </head>
 <body data-brand="miani" data-page="catalog">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -125,48 +127,71 @@ body[data-brand="miani"][data-page="catalog"] .miani-collage::before,body[data-b
       </div>
     </section>
 
-    <section class="featured-book" id="livro" aria-labelledby="book-title">
-      <figure class="book-cover-wrap">
-        <a href="./ler-os-dias-de-outubro.html" aria-label="Ler prévia de Os Dias de Outubro"><img class="book-cover-image" src="./assets/os-dias-de-outubro-capa-original.jpg" alt="Capa original de Os Dias de Outubro: mulher de perfil, ilustração em preto, vermelho e tons de pergaminho" width="762" height="1096" decoding="async"></a>
-        <figcaption>Clique na capa para ler a prévia</figcaption>
-      </figure>
-
-      <div class="book-detail">
-        <p class="eyebrow">SÉRIE HELENA WARD · LIVRO I</p>
-        <h2 id="book-title">Os Dias de Outubro</h2>
-        <p class="book-byline">Letícia Sandri</p>
-        <p class="book-description">Nora Whitmore quer estudar restauro em York. Mas reorganizar a própria vida também significa rever o trabalho, as dívidas e os planos de casamento com Adam. Numa quarta-feira chuvosa de outubro, ela avisa que passará no mercado antes de voltar para casa. As horas passam sem uma resposta.</p>
-        <p class="book-description">Para a investigadora Helena Ward, o desaparecimento parece se aproximar de três mortes que inquietam a região. Ao comparar os acontecimentos, porém, ela encontra diferenças que exigem explicação.</p>
-        <div class="book-actions">
-          <a class="buy-link" href="https://loja.uiclap.com/titulo/ua220883/" target="_blank" rel="noopener noreferrer" aria-label="Comprar impresso na UICLAP — Os Dias de Outubro (abre outra aba)">Comprar impresso na UICLAP <span aria-hidden="true">↗</span></a>
-          <a class="preview-link" href="./ler-os-dias-de-outubro.html" aria-label="Ler prévia gratuita de Os Dias de Outubro">Ler prévia gratuita</a>
-          <a class="preview-link" href="./leitura-online.html#os-dias-de-outubro" aria-label="Digital · R$ 25,89 — Os Dias de Outubro">Digital · R$ 25,89</a>
+    <section class="flip-livro-catalog" aria-label="Livros da série Helena Ward">
+      <article class="flip-livro" id="livro" aria-label="Os Dias de Outubro" data-flip-card>
+        <div class="flip-livro-inner">
+          <div class="flip-livro-front" data-flip-front>
+            <span class="flip-livro-badge">Livro I</span>
+            <div class="flip-livro-cover"><img src="./assets/os-dias-de-outubro-capa-original.jpg" alt="Capa de Os Dias de Outubro" width="762" height="1096" loading="lazy" decoding="async"></div>
+            <div class="flip-livro-name"><h2>Os Dias de Outubro</h2><p>Letícia Sandri</p></div>
+            <button class="flip-livro-reveal" data-flip-open type="button" aria-expanded="false" aria-controls="os-dias-de-outubro-detalhes" hidden><span class="flip-hint-mouse">Passe o mouse para ver mais</span><span class="flip-hint-touch">Toque para ver mais</span><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+          </div>
+          <div class="flip-livro-back" data-flip-back id="os-dias-de-outubro-detalhes">
+            <div class="flip-livro-backtop"><span>Livro I</span><button class="flip-livro-return" data-flip-close type="button" aria-label="Voltar à capa de Os Dias de Outubro" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg> Voltar</button></div>
+            <ul class="flip-livro-specs" aria-label="Especificações">
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg><span>256 páginas</span></li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14M3 4h4a5 5 0 0 1 5 3 5 5 0 0 1 5-3h4v16h-4a5 5 0 0 0-5 2 5 5 0 0 0-5-2H3z"/></svg><span>Impresso e digital</span></li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>2026</span></li>
+            </ul>
+            <h3>Sobre o livro</h3>
+            <p class="flip-livro-synopsis">Nora Whitmore quer estudar restauro em York. Numa quarta-feira chuvosa de outubro, ela avisa que passará no mercado antes de voltar para casa. As horas passam sem uma resposta. Para a investigadora Helena Ward, o desaparecimento parece se aproximar de três mortes que inquietam a região. O que realmente aconteceu naquela quarta-feira?</p>
+            <div class="flip-livro-actions">
+              <a class="flip-livro-buy" href="./leitura-online.html#os-dias-de-outubro"><span>Comprar digital</span><strong>R$ 25,89</strong></a>
+              <a class="flip-livro-print" href="https://loja.uiclap.com/titulo/ua220883/" target="_blank" rel="noopener noreferrer"><span>Comprar impresso</span><strong>R$ 51,30</strong></a>
+              <a class="flip-livro-preview" href="./ler-os-dias-de-outubro.html">Ler prévia gratuita <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+            </div>
+          </div>
         </div>
+      </article>
+      <article class="flip-livro" id="fora-da-planta" aria-label="Fora da Planta" data-flip-card>
+        <div class="flip-livro-inner">
+          <div class="flip-livro-front" data-flip-front>
+            <span class="flip-livro-badge">Livro II</span>
+            <div class="flip-livro-cover"><img src="./assets/fora-da-planta-capa-original.jpg" alt="Capa de Fora da Planta" width="692" height="1063" loading="lazy" decoding="async"></div>
+            <div class="flip-livro-name"><h2>Fora da Planta</h2><p>Letícia Sandri</p></div>
+            <button class="flip-livro-reveal" data-flip-open type="button" aria-expanded="false" aria-controls="fora-da-planta-detalhes" hidden><span class="flip-hint-mouse">Passe o mouse para ver mais</span><span class="flip-hint-touch">Toque para ver mais</span><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+          </div>
+          <div class="flip-livro-back" data-flip-back id="fora-da-planta-detalhes">
+            <div class="flip-livro-backtop"><span>Livro II</span><button class="flip-livro-return" data-flip-close type="button" aria-label="Voltar à capa de Fora da Planta" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg> Voltar</button></div>
+            <ul class="flip-livro-specs" aria-label="Especificações">
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg><span>308 páginas</span></li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14M3 4h4a5 5 0 0 1 5 3 5 5 0 0 1 5-3h4v16h-4a5 5 0 0 0-5 2 5 5 0 0 0-5-2H3z"/></svg><span>Impresso e digital</span></li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>2026</span></li>
+            </ul>
+            <h3>Sobre o livro</h3>
+            <p class="flip-livro-synopsis">Laura Bennett e sua filha Hannah saem para uma sessão de cinema em Bramwick. O carro permanece no estacionamento, mas nenhuma das duas volta para casa. A polícia reconstrói os últimos movimentos e cada possibilidade precisa ser examinada antes de se tornar uma certeza. Mas o que realmente aconteceu depois da sessão de cinema?</p>
+            <div class="flip-livro-actions">
+              <a class="flip-livro-buy" href="./leitura-online.html#fora-da-planta"><span>Comprar digital</span><strong>R$ 34,90</strong></a>
+              <a class="flip-livro-print" href="https://loja.uiclap.com/titulo/ua226879" target="_blank" rel="noopener noreferrer"><span>Comprar impresso</span><strong>R$ 55,42</strong></a>
+              <a class="flip-livro-preview" href="./ler-fora-da-planta.html">Ler prévia gratuita <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section class="flip-livro-combo" id="combo-helena-ward" aria-labelledby="combo-title">
+      <div class="flip-combo-covers" aria-hidden="true">
+        <img src="./assets/os-dias-de-outubro-capa-original.jpg" alt="" width="762" height="1096" loading="lazy">
+        <img src="./assets/fora-da-planta-capa-original.jpg" alt="" width="692" height="1063" loading="lazy">
+      </div>
+      <div class="flip-combo-copy">
+        <p class="flip-combo-label">Combo digital · Helena Ward</p>
+        <h2 id="combo-title">Os dois livros</h2>
+        <div class="flip-combo-price"><del>R$ 60,79</del><strong>R$ 54,90</strong></div>
+        <p class="flip-combo-saving">Economize R$ 5,89</p>
+        <a class="flip-livro-buy" href="./leitura-online.html#combo-helena-ward">Comprar combo digital <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
       </div>
     </section>
-    <section class="featured-book" id="fora-da-planta" aria-labelledby="book2-title">
-      <figure class="book-cover-wrap">
-        <a href="./ler-fora-da-planta.html" aria-label="Ler prévia de Fora da Planta"><img class="book-cover-image" src="./assets/fora-da-planta-capa-original.jpg" alt="Capa original de Fora da Planta, com edifício de pedra, túnel ferroviário e folhagem vermelha" width="692" height="1063" loading="lazy" decoding="async"></a>
-        <figcaption>Clique na capa para ler a prévia</figcaption>
-      </figure>
-      <div class="book-detail">
-        <p class="eyebrow">SÉRIE HELENA WARD · LIVRO II</p>
-        <h2 id="book2-title">Fora da Planta</h2>
-        <p class="book-byline">Letícia Sandri</p>
-        <p class="book-description">Laura Bennett e sua filha Hannah saem para uma sessão de cinema em Bramwick. O carro permanece no estacionamento, mas nenhuma das duas volta para casa.</p>
-        <p class="book-description">A polícia começa a reconstruir seus últimos movimentos. Há depoimentos, imagens incompletas e informações que parecem apontar em direções diferentes. Para a investigadora Helena Ward, cada possibilidade precisa ser examinada antes de se tornar uma certeza.</p>
-        <p class="book-description">Enquanto a busca avança, Nathan Bennett tenta conviver com a ausência da mãe e da irmã. As perguntas se acumulam, as respostas demoram, e até os acontecimentos mais comuns daquela última noite passam a adquirir outro significado. Mas o que realmente aconteceu depois da sessão de cinema?</p>
-        <div class="book-actions">
-          <a class="buy-link" href="https://loja.uiclap.com/titulo/ua226879" target="_blank" rel="noopener noreferrer" aria-label="Comprar impresso na UICLAP — Fora da Planta (abre outra aba)">Comprar impresso na UICLAP <span aria-hidden="true">↗</span></a>
-          <a class="preview-link" href="./ler-fora-da-planta.html" aria-label="Ler prévia gratuita de Fora da Planta">Ler prévia gratuita</a>
-          <a class="preview-link" href="./leitura-online.html#fora-da-planta" aria-label="Digital · R$ 34,90 — Fora da Planta">Digital · R$ 34,90</a>
-        </div>
-      </div>
-    </section>
-    <section class="digital-book" style="display:block;margin:2rem 0"><div><p class="eyebrow">COMBO DIGITAL · HELENA WARD</p>
-          <h2>Os dois livros por R$ 54,90</h2>
-          <p>Leia <em>Os Dias de Outubro</em> e <em>Fora da Planta</em> no leitor da MIANI. Separados, custam R$ 60,79. Você economiza R$ 5,89.</p>
-          <a class="preview-link" href="./leitura-online.html#combo-helena-ward">Comprar combo digital</a></div></section>
   </main>
 
   <footer class="site-footer"><p class="miani-help"><a href="./atendimento.html#solicitar">Atendimento ao leitor</a> · <a href="./atendimento.html#reembolso">Reembolso</a> · <a href="./atendimento.html#termos">Termos de aquisição</a></p>
@@ -175,4 +200,5 @@ body[data-brand="miani"][data-page="catalog"] .miani-collage::before,body[data-b
   </footer>
 </body>
 </html>
+
 

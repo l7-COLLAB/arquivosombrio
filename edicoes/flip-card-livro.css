@@ -1,0 +1,109 @@
+/* MIANI — catálogo Helena Ward. Isolado da loja e do leitor. */
+.flip-livro-catalog {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,420px));
+  justify-content:center;
+  align-items:stretch;
+  gap:clamp(16px,4vw,36px);
+  padding-block:clamp(28px,6vw,64px) 28px;
+}
+.flip-livro {
+  --flip-paper:#ede6d6;
+  --flip-muted:#bdb6aa;
+  --flip-line:#3d3636;
+  --flip-red:#c1121f;
+  --flip-accent:#e53935;
+  min-width:0;
+  color:var(--flip-paper);
+  scroll-margin-top:20px;
+  perspective:1300px;
+}
+.flip-livro-inner {display:grid; height:100%; min-width:0}
+.flip-livro-front,.flip-livro-back {
+  min-width:0;
+  padding:clamp(16px,3vw,25px);
+  border:1px solid var(--flip-line);
+  border-radius:24px;
+  background:#0a0a0a;
+  box-shadow:0 12px 35px #0006;
+}
+.flip-livro-front {position:relative;display:flex;flex-direction:column;align-items:center;gap:14px}
+.flip-livro-badge {
+  align-self:flex-start;
+  background:#211719;
+  color:var(--flip-paper);
+  border:1px solid #643237;
+  border-radius:999px;
+  padding:4px 12px;
+  font:600 .77rem/1.5 system-ui;
+}
+.flip-livro-cover {flex:1;display:flex;align-items:center;justify-content:center;width:100%;min-height:0;padding:8px 14px}
+.flip-livro-cover img {display:block;width:auto;height:auto;max-width:100%;max-height:390px;object-fit:contain;box-shadow:7px 12px 25px #000a}
+.flip-livro-name {width:100%;border-top:1px solid var(--flip-line);padding-top:17px}
+.flip-livro-name h2 {font:400 clamp(1.55rem,3.4vw,2rem)/1.15 Georgia,serif;margin:0}
+.flip-livro-name p {margin:5px 0 0;color:var(--flip-muted);font-size:.93rem}
+.flip-livro-reveal,.flip-livro-return {font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.flip-livro-reveal {width:100%;display:flex;align-items:center;justify-content:space-between;padding:5px 0;min-height:44px;color:var(--flip-muted);font-size:.83rem;text-align:left}
+.flip-livro-reveal::before {content:"";position:absolute;inset:0;border-radius:24px}
+.flip-livro-reveal:focus-visible {outline:none!important}
+.flip-livro-reveal:focus-visible::before {outline:3px solid var(--focus);outline-offset:4px}
+.flip-livro-reveal svg,.flip-livro-preview svg {color:var(--flip-accent);flex:none}
+.flip-hint-mouse {display:none}
+@media (hover:hover) and (pointer:fine) { .flip-hint-mouse {display:inline}.flip-hint-touch {display:none} }
+.flip-livro-back {display:flex;flex-direction:column;gap:14px;background:#111010}
+.flip-livro-backtop {display:flex;align-items:center;justify-content:space-between;color:var(--flip-muted);font-size:.8rem}
+.flip-livro-return {display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px}
+.flip-livro-specs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;list-style:none;margin:0;padding:0}
+.flip-livro-specs li {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px 4px;text-align:center;border:1px solid var(--flip-line);border-radius:12px;background:#1a1717;font-size:.75rem;line-height:1.3;overflow-wrap:anywhere}
+.flip-livro-specs svg {color:var(--flip-accent);flex:none}
+.flip-livro-back h3 {font:400 1.5rem/1.2 Georgia,serif;margin:2px 0 0}
+.flip-livro-synopsis {font-size:.89rem;line-height:1.6;color:var(--flip-paper);margin:0;overflow-wrap:break-word}
+.flip-livro-actions {display:grid;gap:8px;margin-top:auto;padding-top:14px;border-top:1px solid var(--flip-line)}
+.flip-livro-buy,.flip-livro-print,.flip-livro-preview {display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:10px 13px;border-radius:10px;text-decoration:none;font-size:.85rem;line-height:1.3;font-weight:600}
+.flip-livro-buy {background:#ede6d6;color:#0a0a0a;border:1px solid #ede6d6}
+.flip-livro-buy:hover {background:#fff;color:#0a0a0a;text-decoration:none}
+.flip-livro-buy strong,.flip-livro-print strong {white-space:nowrap;font-size:.95rem;font-variant-numeric:tabular-nums}
+.flip-livro-print {border:1px solid #65565a;color:var(--flip-paper)}
+.flip-livro-print:hover {border-color:var(--flip-accent);background:#241719}
+.flip-livro-preview {justify-content:center;color:var(--flip-muted);padding-inline:4px}
+.flip-livro-preview:hover {color:var(--flip-paper)}
+.flip-livro [hidden] {display:none!important}
+/* A face mais alta define a altura: nenhuma sinopse é cortada ou exige scroll interno. */
+.flip-livro.is-ready .flip-livro-inner {transform-style:preserve-3d;transition:transform .7s cubic-bezier(.22,.61,.36,1)}
+.flip-livro.is-ready :is(.flip-livro-front,.flip-livro-back) {grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip-livro.is-ready .flip-livro-back {transform:rotateY(180deg)}
+.flip-livro.is-ready.is-flipped .flip-livro-inner {transform:rotateY(180deg)}
+.flip-livro.is-ready [inert] {pointer-events:none}
+.flip-livro-combo {
+  max-width:876px;margin:0 auto clamp(32px,6vw,64px);display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:clamp(16px,4vw,40px);
+  border:1px solid #643237;border-radius:24px;background:#0a0a0a;color:#ede6d6;padding:clamp(20px,4vw,36px)
+}
+.flip-combo-covers {display:flex;align-items:center;justify-content:center;isolation:isolate;padding:12px 8px}
+.flip-combo-covers img {display:block;width:48%;height:auto;max-height:260px;object-fit:contain;box-shadow:5px 10px 20px #000b}
+.flip-combo-covers img:first-child {transform:rotate(-7deg);z-index:1}
+.flip-combo-covers img:last-child {transform:rotate(7deg);margin-left:-9%}
+.flip-combo-label {color:#e53935;font-size:.78rem;font-weight:650;margin:0 0 7px}
+.flip-combo-copy h2 {font:400 clamp(1.8rem,4vw,2.6rem)/1.1 Georgia,serif;margin:0 0 12px}
+.flip-combo-price {display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
+.flip-combo-price del {color:#bdb6aa;font-size:.9rem}
+.flip-combo-price strong {font-size:1.8rem;line-height:1.2}
+.flip-combo-saving {color:#ede6d6;font-size:.86rem;margin:6px 0 18px}
+@media (max-width:700px) {
+  .flip-livro-catalog {grid-template-columns:minmax(0,420px)}
+  .flip-livro-cover img {max-height:360px}
+  .flip-livro-combo {grid-template-columns:minmax(0,1fr);max-width:420px}
+  .flip-combo-covers img {max-height:210px}
+}
+@media (max-width:360px) {
+  .flip-livro-buy,.flip-livro-print {padding-inline:9px;font-size:.8rem}
+  .flip-livro-buy strong,.flip-livro-print strong {font-size:.85rem}
+}
+@media(prefers-reduced-motion:reduce) {
+  .flip-livro.is-ready .flip-livro-inner {transition:none}
+}
+@media print {
+  .flip-livro.is-ready .flip-livro-inner {transform:none!important;display:block}
+  .flip-livro.is-ready :is(.flip-livro-front,.flip-livro-back) {transform:none!important;backface-visibility:visible;box-shadow:none;background:#fff;color:#000}
+  .flip-livro-reveal,.flip-livro-return {display:none!important}
+}
