@@ -68,9 +68,21 @@ def harden_html(text):
         return text[:charset.end()]+'\n'+metas+text[charset.end():]
     return re.sub(r'(<head\b[^>]*>)',lambda m:m[1]+'\n'+metas,text,count=1,flags=re.I)
 
+def add_global_tooltip(text):
+    """Load shared UI only on actual HTML pages, including generated pages."""
+    if not re.search(r'<head\b[^>]*>', text, re.I):
+        return text
+    tags = (
+        '<link data-as-global-tooltip="css" rel="stylesheet" href="/css/global-tooltip.css?v=1">\n'
+        '<script data-as-global-tooltip="js" src="/js/global-tooltip.js?v=1" defer></script>\n'
+    )
+    text = re.sub(r'<link\b[^>]*data-as-global-tooltip="css"[^>]*>\s*', '', text, flags=re.I)
+    text = re.sub(r'<script\b[^>]*data-as-global-tooltip="js"[^>]*>\s*</script>\s*', '', text, flags=re.I)
+    return re.sub(r'</head\s*>', lambda m: tags + m[0], text, count=1, flags=re.I)
+
 def harden_tree(root):
     files=list(Path(root).rglob('*.html'))
-    for path in files:path.write_text(harden_html(path.read_text(encoding='utf-8')),encoding='utf-8')
+    for path in files:path.write_text(harden_html(add_global_tooltip(path.read_text(encoding='utf-8'))),encoding='utf-8')
     print(f'Browser security policy applied to {len(files)} HTML pages')
 
 if __name__=='__main__':harden_tree(sys.argv[1])
