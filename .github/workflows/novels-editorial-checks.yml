@@ -5,6 +5,8 @@ on:
       - 'admin-v2/js/novels-admin.js'
       - 'admin-v2/js/novels-publication-guard.js'
       - 'admin-v2/novels.html'
+      - 'admin-v2/css/novels-workspace.css'
+      - 'tests/novels-admin-workspace.cjs'
       - 'tests/novels-publication-guard.mjs'
       - '.github/workflows/novels-editorial-checks.yml'
   workflow_dispatch:
@@ -32,3 +34,25 @@ jobs:
           assert "publicationGuard.checkBook(" in js
           print("Editorial gate wired into both publication forms.")
           PY
+
+  browser-qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar navegador isolado para QA
+        run: |
+          npm install --prefix "$RUNNER_TEMP/as-novels-qa" --no-package-lock --no-save playwright@1.51.1
+          "$RUNNER_TEMP/as-novels-qa/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Validar catálogo, edição e responsividade com dados fictícios
+        run: NODE_PATH="$RUNNER_TEMP/as-novels-qa/node_modules" NOVELS_QA_SCREENSHOTS=test-results/novels-admin node tests/novels-admin-workspace.cjs
+      - name: Anexar capturas de homologação
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: novels-admin-preview
+          path: test-results/novels-admin
+          if-no-files-found: ignore
