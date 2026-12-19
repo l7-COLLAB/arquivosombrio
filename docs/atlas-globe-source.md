@@ -23,3 +23,7 @@ THIS SOFTWARE.
 
 ## Limites editoriais
 Exibição somente do catálogo publicado e revisado que já serve o Atlas; marcadores representam grupos por país e, após filtro por país, localidades gerais arredondadas. Os títulos resumidos e links remetem aos artigos existentes, sem publicar ou alterar os conteúdos originais. Não é um mapa de criminalidade, risco ou ocorrência em tempo real. Casos de circunstâncias incertas, como Homem de Somerton, permanecem identificados como mistérios investigativos. Não foram incorporadas novas fotografias nem realizada nova análise jurídica dos artigos existentes.
+
+
+## Sincronização das publicações (18/12/2026)
+O esquema privado `atlas_sync` reconhece metadados editoriais de país, região e ano, usando catálogo local Natural Earth (domínio público) e referência regional GeoNames (https://www.geonames.org/). O cron `arquivo_sombrio_atlas_sync_publicacoes` executa a cada minuto. Não há geocodificação externa em tempo de execução. As associações automáticas são de precisão nacional ou regional; não são revisão humana individual dos artigos. Metadados ambíguos permanecem pendentes em `atlas_sync.status`; alterações posteriores de metadados são sinalizadas para curadoria. A automação preserva localidades existentes e exclui rascunhos, publicações futuras e Perícias. O filtro de cidade usa somente registros com precisão de cidade ou metropolitana.

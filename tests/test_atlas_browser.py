@@ -90,7 +90,7 @@ class AtlasBrowserTests(unittest.TestCase):
                               headers={"Access-Control-Allow-Origin":"*", "Content-Type":"application/json"})
         page.route(API_PATTERN, answer_api)
         page.goto(self.base + "/atlas.html", wait_until="domcontentloaded")
-        expected = "Consulta indisponível" if api_error else f"{len(rows)} casos"
+        expected = "Consulta indisponível" if api_error else f"{len({(r['source_type'], r['source_id']) for r in rows})} casos"
         expect(page.locator("#atlas-count")).to_have_text(expected, timeout=15000)
         return context, page
 
@@ -132,6 +132,27 @@ class AtlasBrowserTests(unittest.TestCase):
         expect(page.locator("#atlas-count")).to_have_text("5 casos")
         self.assertEqual(page.locator("#atlas-country").input_value(), "")
         context.close()
+
+    def test_country_and_region_precision_not_listed_as_cities(self):
+        rows = [
+            dict(FIXTURE[0]),
+            dict(FIXTURE[0], source_id=101, title="Registro regional", city="Massachusetts", location_precision="region"),
+            dict(FIXTURE[0], source_id=102, title="Registro nacional", city="Estados Unidos", state_region=None, location_precision="country"),
+            dict(FIXTURE[0], source_id=102, title="Registro nacional", city="Canadá", country="Canadá", state_region=None, location_precision="country"),
+        ]
+        for width in (390, 1440):
+            with self.subTest(width=width):
+                context, page = self.page(width, rows=rows)
+                expect(page.locator("#atlas-total")).to_have_text("3")
+                page.locator("#atlas-country").select_option("Estados Unidos")
+                expect(page.locator("#atlas-count")).to_have_text("3 casos")
+                page.locator(".advanced summary").click()
+                self.assertEqual(page.locator("#atlas-city option").all_text_contents(), ["Todas as cidades", "Fall River"])
+                page.locator("#atlas-city").select_option("Fall River")
+                expect(page.locator("#atlas-count")).to_have_text("1 caso")
+                page.locator("#atlas-clear").click()
+                expect(page.locator("#atlas-count")).to_have_text("3 casos")
+                context.close()
 
     def test_globe_country_regions_and_case_links(self):
         context, page = self.page()
@@ -275,4 +296,3 @@ class AtlasBrowserTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
