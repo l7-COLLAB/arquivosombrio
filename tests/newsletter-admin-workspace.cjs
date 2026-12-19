@@ -21,11 +21,11 @@ const mock = "(function(){\n const isAdmin=!location.search.includes(\"deny=1\")
  const url="http://newsletter.test/admin-v2/newsletter.html";
  const layout=async()=>{assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,"Sem overflow horizontal");assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),"rgb(11, 13, 17)")};
  await page.goto(url+"?deny=1");await page.getByText("Acesso restrito. Entre na Central Administrativa V2",{exact:false}).waitFor();
- assert.equal(await page.locator("#edition-fields").isDisabled(),true);
+ assert.equal(await page.locator("#edition-title").isDisabled(),true);
  assert.equal(await page.evaluate(()=>window.__qa.calls.length),0);
  await page.goto(url);await page.getByText("Edição de teste",{exact:true}).waitFor();
- assert.equal(await page.locator("#edition-fields").isDisabled(),false);
- assert.equal(await page.locator("#sub-confirmed").textContent(),"12");
+ assert.equal(await page.locator("#edition-title").isDisabled(),false);
+ await page.waitForFunction(()=>document.querySelector("#sub-confirmed").textContent==="12");
  assert.equal(await page.locator(".op-group[open]").count(),0);
  assert.equal(await page.locator("#newsletter-send-now").isVisible(),false);
  const positions=await page.evaluate(()=>({editor:document.querySelector("#editor-panel").getBoundingClientRect().top,operations:document.querySelector("#operations").getBoundingClientRect().top,preview:document.querySelector("#preview-panel").getBoundingClientRect().top}));
@@ -44,6 +44,7 @@ const mock = "(function(){\n const isAdmin=!location.search.includes(\"deny=1\")
  await page.getByText("Edição aprovada fictícia",{exact:true}).first().waitFor({state:"visible"});
  await page.locator("#delivery > summary").click();
  await page.locator("#newsletter-queue-edition").waitFor();
+ await page.waitForFunction(()=>document.querySelector("#newsletter-queue-edition").value==="edition-b");
  assert.equal(await page.locator("#newsletter-queue-edition").inputValue(),"edition-b");
  assert.equal(await page.locator("#newsletter-send-now").isDisabled(),true);
  assert.equal(await page.locator("#newsletter-queue-prepared").textContent(),"2");
