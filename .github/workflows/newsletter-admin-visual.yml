@@ -1,0 +1,34 @@
+name: Homologar Newsletter administrativa
+on:
+  pull_request:
+    paths:
+      - 'admin-v2/newsletter.html'
+      - 'admin-v2/css/newsletter-workspace.css'
+      - 'admin-v2/js/newsletter-*.js'
+      - 'tests/newsletter-admin-workspace.cjs'
+      - '.github/workflows/newsletter-admin-visual.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar navegador isolado para QA
+        run: |
+          npm install --prefix "$RUNNER_TEMP/as-newsletter-qa" --no-package-lock --no-save playwright@1.51.1
+          "$RUNNER_TEMP/as-newsletter-qa/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Validar interface com dados fictícios e sem envio
+        run: NODE_PATH="$RUNNER_TEMP/as-newsletter-qa/node_modules" NEWSLETTER_QA_SCREENSHOTS=test-results/newsletter-admin node tests/newsletter-admin-workspace.cjs
+      - name: Anexar capturas de homologação
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newsletter-admin-preview
+          path: test-results/newsletter-admin
+          if-no-files-found: ignore
