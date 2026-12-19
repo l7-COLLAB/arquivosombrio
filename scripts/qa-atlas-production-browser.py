@@ -42,10 +42,25 @@ def main():
                 )
                 page = context.new_page()
                 errors = []
+                api_responses = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
+                page.on("response", lambda response: api_responses.append(response)
+                        if "/rest/v1/case_atlas_public?" in response.url and response.request.method == "GET" else None)
                 try:
-                    response = page.goto(root + "/atlas.html",
-                                         wait_until="domcontentloaded", timeout=45000)
+                    home = page.goto(root + "/", wait_until="domcontentloaded", timeout=45000)
+                    check(label + "_home_http", home is not None and home.status == 200, "Home pública")
+                    if page.locator("#menu-toggle").is_visible():
+                        page.locator("#menu-toggle").click()
+                        nav = page.locator('#sidebar-menu a[href="atlas.html"]')
+                    else:
+                        page.locator(".home-nav-more summary").click()
+                        nav = page.locator('.home-nav-more a[href="atlas.html"]')
+                    expect(nav).to_be_visible(timeout=10000)
+                    check(label + "_public_menu", True, "Atlas disponível no menu sem autenticação")
+                    with page.expect_navigation(wait_until="domcontentloaded", timeout=45000) as navigation:
+                        nav.click()
+                    response = navigation.value
+                    errors.clear()
                     check(label + "_http", response is not None and response.status == 200,
                           f"status={response.status if response else '?'}")
                     expect(page.locator("#atlas-map")).to_be_visible(timeout=15000)
@@ -53,6 +68,17 @@ def main():
                        const node=document.getElementById('atlas-count');
                        return node && /\\d+ casos?/.test(node.textContent)
                     }""", timeout=45000)
+                    check(label + "_anonymous_route", page.url.split("?")[0].endswith("/atlas.html"),
+                          "Sem redirecionamento para login")
+                    total = int(page.locator("#atlas-total").inner_text())
+                    data = [item for response in api_responses for item in response.json()]
+                    public_count = len({(item["source_type"], item["source_id"]) for item in data})
+                    check(label + "_api_count", total == public_count and public_count > 0,
+                          f"{public_count} casos recebidos pela API anônima e exibidos")
+                    check(label + "_count", page.locator("#atlas-count").inner_text() == f"{total} casos",
+                          f"{total} casos únicos na seleção inicial")
+                    check(label + "_stats", total == int(page.locator("#atlas-dossiers").inner_text()) + int(page.locator("#atlas-daily").inner_text()),
+                          "Contagem de editorias confere com total")
                     case_count = page.locator(".case").count()
                     check(label + "_list", case_count >= 1,
                           f"{case_count} casos renderizados")
@@ -90,6 +116,21 @@ def main():
                     check(label + "_country_filter",
                           page.locator(".case").count() >= 1,
                           "Seleção Brasil filtra sem erro")
+                    page.locator("#atlas-clear").click()
+                    if not page.locator("#atlas-type").is_visible():
+                        page.locator(".advanced summary").click()
+                    page.locator("#atlas-type").select_option("dossie")
+                    expect(page.locator("#atlas-count")).to_have_text(page.locator("#atlas-dossiers").inner_text() + " casos")
+                    check(label + "_category_filter", all(t == "Dossiê" for t in page.locator(".case-kind").all_text_contents()),
+                          "Filtro por editoria")
+                    page.locator("#atlas-clear").click()
+                    if '/js/atlas-criminal.js?v=6' in page.content():
+                        if not page.locator("#atlas-city").is_visible():
+                            page.locator(".advanced summary").click()
+                        cities = set(page.locator("#atlas-city option").all_text_contents()[1:])
+                        expected_cities = {row["city"] for row in data
+                                           if row["location_precision"] in ("city", "metro") and row["city"]}
+                        check(label + "_precision", cities == expected_cities, "Somente localidades com precisão de cidade/metropolitana")
                     check(label + "_js_errors", len(errors) == 0, "; ".join(errors[:5]))
                 finally:
                     if (folder / (label + ".png")).exists() is False:
@@ -112,4 +153,3 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
-

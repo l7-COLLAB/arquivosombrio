@@ -1,7 +1,7 @@
 /* Atlas Criminal — locais publicados, não endereços precisos. */
 (() => {
   'use strict';
-  const API = 'https://iuhotznurbyujzbyhizf.supabase.co/rest/v1/case_atlas_public?select=source_type,source_id,title,summary,country,state_region,city,neighborhood,latitude,longitude,event_year,location_precision,wikidata_id&order=event_year.asc&limit=1000';
+  const API = 'https://iuhotznurbyujzbyhizf.supabase.co/rest/v1/case_atlas_public?select=source_type,source_id,title,summary,country,state_region,city,neighborhood,latitude,longitude,event_year,location_precision,wikidata_id&order=event_year.asc,source_type.asc,source_id.asc,country.asc,city.asc&limit=1000';
   // Chave publicável de navegador; acesso efetivo controlado por GRANT, RLS e view security_invoker.
   const KEY = 'sb_publishable_bpAZ5EhYLIuVoE4Q97s_-A_XQwwRxUj';
   const byId = id => document.getElementById(id);
@@ -69,6 +69,9 @@
     });
     select.value = Array.from(select.options).some(option => option.value === current) ? current : '';
   }
+  function hasCity(item) {
+    return ['city', 'metro'].includes(item.location_precision) && Boolean(item.city);
+  }
   function updateChoices() {
     optionList(fields.country, records.map(item => item.country), 'Todos os países');
     optionList(fields.period, records.map(item => Math.floor(item.event_year / 10) * 10 + '–' + (Math.floor(item.event_year / 10) * 10 + 9)), 'Todos os períodos');
@@ -77,20 +80,20 @@
     optionList(fields.region, inCountry.map(item => item.state_region), 'Todas as regiões');
     const region = fields.region.value;
     const inRegion = inCountry.filter(item => !region || item.state_region === region);
-    optionList(fields.city, inRegion.map(item => item.city), 'Todas as cidades');
+    optionList(fields.city, inRegion.filter(hasCity).map(item => item.city), 'Todas as cidades');
     const city = fields.city.value;
-    const inCity = inRegion.filter(item => !city || item.city === city);
+    const inCity = inRegion.filter(item => !city || (hasCity(item) && item.city === city));
     optionList(fields.neighborhood, inCity.map(item => item.neighborhood), 'Todos os bairros');
     fields.country.disabled = !records.length;
     fields.region.disabled = !inCountry.some(item => item.state_region);
-    fields.city.disabled = !inRegion.length;
+    fields.city.disabled = !inRegion.some(hasCity);
     fields.neighborhood.disabled = !inCity.some(item => item.neighborhood);
   }
   function matches(item) {
     if (discoveryScope && !matchesPlace(item, discoveryScope)) return false;
     if (fields.country.value && item.country !== fields.country.value) return false;
     if (fields.region.value && item.state_region !== fields.region.value) return false;
-    if (fields.city.value && item.city !== fields.city.value) return false;
+    if (fields.city.value && (!hasCity(item) || item.city !== fields.city.value)) return false;
     if (fields.neighborhood.value && item.neighborhood !== fields.neighborhood.value) return false;
     if (fields.type.value && item.source_type !== fields.type.value) return false;
     if (fields.period.value && Math.floor(item.event_year / 10) * 10 !== Number(fields.period.value.split('–')[0])) return false;
@@ -116,7 +119,8 @@
     return el;
   }
   function readablePlace(item) {
-    return Array.from(new Set([item.state_region, item.country].filter(Boolean))).join(' · ');
+    const place = Array.from(new Set([item.state_region, item.country].filter(Boolean))).join(' · ');
+    return item.location_precision === 'country' ? place + ' · referência nacional' : place;
   }
   function conciseTitle(item) {
     // Preserve the case's subject without repeating detailed subtitles or article excerpts.
@@ -164,7 +168,8 @@
       const body = createElement('div', 'case-body');
       const meta = createElement('div', 'case-meta');
       meta.append(createElement('span', 'case-kind', item.source_type === 'dossie' ? 'Dossiê' : 'Garimpo'));
-      meta.append(createElement('span', 'case-place', readablePlace(item)));
+      const related = visible.filter(row => row.source_type === item.source_type && row.source_id === item.source_id);
+      meta.append(createElement('span', 'case-place', unique(related.map(readablePlace)).join(' / ')));
       const name = conciseTitle(item);
       const heading = createElement('h3', '', name);
       const link = createElement('a', 'case-link', 'Abrir registro completo →');
@@ -183,7 +188,7 @@
     const regionChosen=Boolean(fields.region.value);
     for (const item of items) {
       const region=countryChosen ? item.state_region : '';
-      const city=countryChosen && (regionChosen || !region) ? item.city : '';
+      const city=countryChosen && (regionChosen || !region) && hasCity(item) ? item.city : '';
       const key=[item.country,region,city].map(normalize).join('|');
       if(!grouped.has(key)) grouped.set(key,{key,country:item.country,region,city,label:city||region||item.country,items:[]});
       grouped.get(key).items.push(item);
@@ -469,10 +474,15 @@
   async function load() {
     bindControls();
     try {
-      const response = await fetch(API,{headers:{apikey:KEY,Accept:'application/json'},credentials:'omit',cache:'no-store'});
-      if (!response.ok) throw new Error('Consulta pública indisponível (' + response.status + ')');
-      const json = await response.json();
-      if (!Array.isArray(json)) throw new Error('Resposta inesperada');
+      const json = [];
+      for (let offset = 0; ; offset += 1000) {
+        const response = await fetch(API + '&offset=' + offset,{headers:{apikey:KEY,Accept:'application/json'},credentials:'omit',cache:'no-store'});
+        if (!response.ok) throw new Error('Consulta pública indisponível (' + response.status + ')');
+        const batch = await response.json();
+        if (!Array.isArray(batch)) throw new Error('Resposta inesperada');
+        json.push(...batch);
+        if (batch.length < 1000) break;
+      }
       records = json.map(item => ({
         source_type:item.source_type,
         source_id:Number(item.source_id),
