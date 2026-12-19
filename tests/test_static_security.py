@@ -17,6 +17,16 @@ class StaticSecurityTests(unittest.TestCase):
         self.assertLess(output.index('Content-Security-Policy'),output.index('<script>'))
         self.assertIn("object-src 'none'",output)
 
+    def test_tooltip_injection_idempotent_and_csp_compatible(self):
+        source='<html><head><meta charset="utf-8"></head><body><button>Salvar</button></body></html>'
+        output=module.harden_html(module.add_global_tooltip(source))
+        output=module.harden_html(module.add_global_tooltip(output))
+        self.assertEqual(output.count('/js/global-tooltip.js?v=1'),1)
+        self.assertEqual(output.count('/css/global-tooltip.css?v=1'),1)
+        self.assertLess(output.index('Content-Security-Policy'),output.index('/js/global-tooltip.js'))
+        self.assertIn('<button>Salvar</button>',output)
+        self.assertEqual(module.add_global_tooltip('google-site-verification: sample'),'google-site-verification: sample')
+
     def test_rebuild_updates_hashes_without_duplicating_policies(self):
         source='<html><head><meta charset="utf-8"><script>one()</script></head></html>'
         output=unescape(module.harden_html(module.harden_html(source).replace('one()','two()')))

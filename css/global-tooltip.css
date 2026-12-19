@@ -1,0 +1,33 @@
+/* Shared, non-layout-changing tooltip: Arquivo Sombrio, Admin and MIANI. */
+#as-global-tooltip {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(260px, calc(100vw - 16px));
+  padding: 5px 9px;
+  border: 1px solid #565452;
+  border-radius: 6px;
+  background: #252525;
+  color: #fff;
+  font: 500 12px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  box-shadow: 0 3px 10px rgba(0,0,0,.22);
+  z-index: 2147483647;
+  opacity: 0;
+  transition: opacity 120ms ease;
+  pointer-events: none;
+}
+#as-global-tooltip[hidden] { display: none !important; }
+#as-global-tooltip[data-visible="true"] { opacity: 1; pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) {
+  #as-global-tooltip { transition: none; }
+}
+@media (forced-colors: active) {
+  #as-global-tooltip { background: Canvas; color: CanvasText; border-color: CanvasText; }
+}
