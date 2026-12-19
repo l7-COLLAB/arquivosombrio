@@ -5,6 +5,7 @@
   const reader = document.querySelector("#digital-reader");
   const formatPrice = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
   let activeUser;
+  let waitingForAccount = false;
 
   let refreshVersion = 0;
 
@@ -18,6 +19,29 @@
   el("next").onclick = () => show(current+1);
   page.onchange = () => show(Number(page.value));
   const combo = "combo-helena-ward";
+  // Accept the explicit checkout URL and legacy links from the free previews.
+  const requested = new URLSearchParams(location.search).get("comprar") || location.hash.slice(1);
+  const selectedCard = cards.find(card => card.id === requested);
+  const checkoutMode = Boolean(selectedCard);
+  if(checkoutMode){
+    document.body.classList.add("miani-checkout");
+    document.title="Finalizar compra | MIANI Editora";
+    document.querySelector(".introduction h1").textContent="Finalizar compra";
+    document.querySelector(".introduction p").textContent="Confira o livro selecionado e pague via Pix. O acesso digital será liberado na conta após a confirmação do pagamento.";
+    el("checkout-navigation").hidden=false;
+    el("meus-livros").hidden=true;
+    el("digital-catalog-title").hidden=true;
+    for(const card of cards)card.hidden=card!==selectedCard;
+    for(const link of selectedCard.querySelectorAll("a")){
+      if(!link.closest("[data-actions]"))link.hidden=true;
+      if(link.parentElement.tagName==="P")link.parentElement.hidden=true;
+    }
+    const seller=el("seller-info"),help=document.querySelector(".miani-help");
+    document.querySelector(".digital-books").after(help,seller);
+    // Old hash links still work, but don't force the visitor to scroll past the heading.
+    if(location.hash==="#"+requested)history.replaceState(null,"",location.pathname+"?comprar="+encodeURIComponent(requested));
+    window.scrollTo(0,0);
+  }
   const count = slug => slug === "fora-da-planta" ? 34 : 33;
   const label = (slug,n) => n===1 ? "Prólogo" : n===count(slug) ? "Epílogo" : "Capítulo "+(n-1);
 
@@ -305,20 +329,23 @@
       if (version !== refreshVersion) return;
       if (catalog.error || orders.error) throw catalog.error || orders.error;
       notice.textContent = "";
-      await library(user,orders.data,version);
+      if(!checkoutMode)await library(user,orders.data,version);
       if(version!==refreshVersion)return;
-      for (const card of cards) {
+      waitingForAccount=false;
+      for (const card of checkoutMode ? [selectedCard] : cards) {
         const slug = card.id;
         const title = card.querySelector("h2").textContent;
         const state = card.querySelector("[data-state]");
         const actions = card.querySelector("[data-actions]");
         const book = catalog.data.find(item => item.slug === slug);
+        if(checkoutMode && book && card.querySelector("strong"))card.querySelector("strong").textContent="Digital · "+formatPrice.format(book.price_cents/100);
         const order = orders.data.find(item => item.book_slug === slug && !["cancelled","rejected"].includes(item.status));
         actions.replaceChildren();
         const bundle=orders.data.find(o=>o.book_slug===combo && o.status==="approved");
         const individual=orders.data.some(o=>o.book_slug!==combo && o.status==="approved");
         if(slug===combo && (bundle||individual)) {
-          state.textContent=bundle ? "Os dois livros estão disponíveis acima." : "Você já tem um título da série. Confira os livros acima.";
+          state.textContent=bundle ? "Os dois livros estão disponíveis na sua conta." : "Você já tem um título da série. Confira seus livros.";
+          if(checkoutMode){const a=line(actions,"a","Ir para Meus livros");a.href="./leitura-online.html#meus-livros";a.className="preview-link"}
         } else if (slug!==combo && (order?.status==="approved" || bundle)) {
           state.textContent = "Disponível na sua conta.";
           const key="miani-section:"+user.id+":"+slug;
@@ -332,12 +359,14 @@
           checkout({slug,price_cents:order.amount_cents},state,actions,true);
         } else if (orders.data.some(o=>o.status==="awaiting_payment" && (o.book_slug===combo || slug===combo))) {
           state.textContent="Há um Pix em aberto para esta série. Consulte o pedido antes de comprar.";
+          if(checkoutMode){const a=line(actions,"a","Consultar pedidos");a.href="./leitura-online.html#meus-livros";a.className="preview-link"}
         } else if (book) {
           state.textContent = formatPrice.format(book.price_cents / 100) + " via Pix";
           if (user?.email_confirmed_at && user.email) {
             state.textContent="Acesso vinculado a "+user.email+". Confira a conta antes de pagar.";
             checkout(book,state,actions);
           } else if(user) {
+            waitingForAccount=true;
             state.textContent="Confirme o e-mail da sua conta e entre novamente para comprar.";
             actions.append(button("Atualizar",refresh));
           } else {
@@ -346,8 +375,11 @@
             signIn.target = "_blank";
             signIn.rel = "noopener";
             signIn.className = "preview-link";
-            signIn.textContent = "Entrar ou criar conta ↗";
-            actions.append(signIn, button("Já entrei", refresh));
+            waitingForAccount=true;
+            if(checkoutMode)state.textContent=formatPrice.format(book.price_cents/100)+" via Pix. Entre ou crie uma conta para concluir a compra deste livro.";
+            signIn.textContent = checkoutMode ? "Entrar ou criar conta para pagar ↗" : "Entrar ou criar conta ↗";
+            actions.append(signIn, button(checkoutMode?"Já entrei · continuar pagamento":"Já entrei", refresh));
+            if(checkoutMode)line(actions,"small","O livro ficará selecionado nesta página. Depois de entrar na outra aba, volte aqui para gerar o Pix.");
           }
         } else {
           state.textContent = "Leitura integral exclusiva para contas com compra aprovada. Venda indisponível.";
@@ -369,6 +401,8 @@
       setTimeout(refresh, 0);
     }
   });
+  window.addEventListener("focus",()=>{if(checkoutMode&&waitingForAccount)refresh()});
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&checkoutMode&&waitingForAccount)refresh()});
   await refresh();
 })();
 
