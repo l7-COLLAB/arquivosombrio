@@ -60,7 +60,7 @@
   });
 
   // Reuse the section picker. Only float it when the visitor scrolls back up.
-  const island = bar.firstElementChild;
+  const island = bar.querySelector(':scope > div');
   const percent = document.createElement('small');
   percent.className = 'as-scroll-percent';
   percent.setAttribute('aria-hidden', 'true');
@@ -136,6 +136,29 @@
 
   // One delegated listener for asynchronously rendered catalog cards.
   const motion = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  // Update a single reflection inside the capsule, only for a fine pointer.
+  let lightFrame = 0;
+  let lightX = 0;
+  function clearReflection() {
+    cancelAnimationFrame(lightFrame);
+    lightFrame = 0;
+    island.style.removeProperty('--glass-light');
+  }
+  island.addEventListener('pointermove', event => {
+    if (!motion.matches || event.pointerType !== 'mouse') return;
+    lightX = event.clientX;
+    if (lightFrame) return;
+    lightFrame = requestAnimationFrame(() => {
+      lightFrame = 0;
+      const bounds = island.getBoundingClientRect();
+      if (!bounds.width) return;
+      const pct = (lightX - bounds.left) * 100 / bounds.width;
+      island.style.setProperty('--glass-light', Math.min(96, Math.max(4, pct)).toFixed(1) + '%');
+    });
+  }, { passive:true });
+  island.addEventListener('pointerleave', clearReflection);
+  island.addEventListener('pointercancel', clearReflection);
+  motion.addEventListener('change', clearReflection);
   const cards = '.case-card,.home-daily-card,.archive-literary-card,.novel-card,.as-result-card,.entries .entry,.timeline .case,.book-card,.comment-card,.season-campaign-card';
   let frame = 0;
   function illuminate(event) {

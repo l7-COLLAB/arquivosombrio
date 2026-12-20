@@ -171,6 +171,20 @@ def check(page, mobile, path, prefix):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), 'overflow before opening'
     assert page.locator('.as-section-bar').evaluate("e => getComputedStyle(e).backgroundColor !== 'rgba(0, 0, 0, 0)'")
     page.screenshot(path=OUT / (prefix + '.png'))
+    shell = page.locator('.as-section-bar > div')
+    assert page.locator('filter#as-refraction feDisplacementMap').count() == 1
+    assert shell.evaluate("e => getComputedStyle(e).backdropFilter.includes('blur') && getComputedStyle(e, '::before').pointerEvents === 'none'")
+    if path == 'index.html':
+        if not mobile:
+            shell.hover(position={'x':90,'y':20})
+            wait_until(page, "document.querySelector('.as-section-bar > div').style.getPropertyValue('--glass-light') !== ''")
+            page.emulate_media(reduced_motion='reduce')
+            wait_until(page, "document.querySelector('.as-section-bar > div').style.getPropertyValue('--glass-light') === ''")
+            page.emulate_media(reduced_motion='no-preference')
+            page.mouse.move(0,0)
+        page.emulate_media(contrast='more')
+        assert shell.evaluate("e => getComputedStyle(e).backdropFilter === 'none' && getComputedStyle(e).backgroundImage === 'none'")
+        page.emulate_media(contrast='no-preference')
     if mobile:
         assert button.bounding_box()['height'] >= 44
         button.tap()
@@ -179,6 +193,8 @@ def check(page, mobile, path, prefix):
     dialog = page.locator('#as-sections')
     dialog.wait_for(state='visible')
     assert dialog.evaluate('e => e.scrollWidth <= e.clientWidth + 1 && e.getBoundingClientRect().bottom <= innerHeight+1')
+    assert dialog.evaluate("e => getComputedStyle(e).backgroundImage.includes('feTurbulence')")
+    assert dialog.locator('form').evaluate("e => getComputedStyle(e,'::after').backgroundImage.includes('repeating-linear-gradient')")
     assert dialog.locator('input:focus').count() == 1
     assert dialog.locator('a:visible').count() == len(PAGES)
     assert dialog.locator('button').bounding_box()['x'] > page.viewport_size['width'] / 2, 'close button alignment'

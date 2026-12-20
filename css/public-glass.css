@@ -1,0 +1,111 @@
+/* Catalog surfaces only. Decorative layers never intercept input. */
+.as-glass-defs {position:absolute;width:0;height:0;pointer-events:none}
+.as-section-bar:not(.is-floating) > div {position:relative}
+@media screen and (forced-colors:none) {
+  .as-section-bar > div, .as-section-bar.is-floating > div {
+    background:#181717;
+    border-color:#a9b7b969;
+    box-shadow:inset 0 1px 0 #fff4,inset 0 -2px 4px #0008,0 5px 14px #0006;
+  }
+  #as-sections {
+    background:#151414;
+    border-radius:16px;
+    border-color:#b7b4aa61;
+    border-top:2px solid var(--catalog-signal);
+    box-shadow:inset 0 1px 0 #fff2,0 4px 12px #0006,0 24px 64px #0009;
+  }
+  #as-sections input {
+    border-radius:7px;
+    background-color:#0a0909;
+    box-shadow:inset 0 2px 6px #0009,0 1px 0 #fff1;
+  }
+  #as-sections a[aria-current] {
+    background:linear-gradient(95deg,#f5cd5517,transparent);
+  }
+  body main :is(.archive-search-panel,.forensic-tools,.filter-panel,.forum-form-panel,.suggestion-form) {
+    border-radius:10px;
+    box-shadow:inset 0 1px 0 #fff1,0 2px 4px #0005,0 12px 28px #0003;
+  }
+  body main :is(.case-card,.home-daily-card,.archive-literary-card,.novel-card,.as-result-card,.entries .entry,.timeline .case,.season-campaign-card) {
+    box-shadow:inset 0 1px 0 #fff1,0 3px 7px #0004,0 11px 24px #0002;
+  }
+  body main :is(.case-card,.home-daily-card,.archive-literary-card,.novel-card,.as-result-card,.entries .entry,.timeline .case,.season-campaign-card):is(:hover,:focus-within) {
+    box-shadow:inset 0 1px 0 #94d7e942,0 6px 12px #0005,0 18px 34px #0006;
+  }
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  @media screen and (forced-colors:none) {
+    :root {
+      --as-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.74' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath d='M0 0h112v112H0z' opacity='.085' filter='url(%23g)'/%3E%3C/svg%3E");
+    }
+    .as-section-bar > div, .as-section-bar.is-floating > div {
+      isolation:isolate;
+      background:
+        radial-gradient(ellipse 42% 100% at var(--glass-light,22%) 0%,#ceeaff28,transparent),
+        linear-gradient(112deg,#401e22ba,#121213d9 45%,#162327bd);
+      border-color:#bbd6df70;
+      -webkit-backdrop-filter:blur(13px) saturate(145%);
+      backdrop-filter:blur(13px) saturate(145%);
+    }
+    /* Refraction is confined to the small capsule, never its labels. */
+    @supports (backdrop-filter:url("#as-refraction")) {
+      .as-section-bar > div,.as-section-bar.is-floating > div {
+        backdrop-filter:url("#as-refraction") blur(10px) saturate(145%);
+      }
+    }
+    .as-section-bar > div::before {
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:-1;
+      border-radius:inherit;
+      pointer-events:none;
+      background:radial-gradient(ellipse 28% 3px at var(--glass-light,22%) 1px,#eafaffbc,transparent),
+                 radial-gradient(ellipse 23% 2px at 78% 100%,#94d7e997,transparent);
+      box-shadow:inset 2px 0 3px #ffd2b61f,inset -2px 0 3px #94d7e92b;
+    }
+    #as-sections {
+      background:var(--as-grain),linear-gradient(138deg,#302323ed,#121112ee 44%,#101a1de8);
+      -webkit-backdrop-filter:blur(18px) saturate(135%);
+      backdrop-filter:blur(18px) saturate(135%);
+    }
+    #as-sections::backdrop {background:#050403a8;backdrop-filter:none}
+    /* The fluted strip occupies only the free space between title and close. */
+    #as-sections form::after {
+      content:"";
+      pointer-events:none;
+      flex:1;
+      height:26px;
+      border-radius:2px;
+      background:
+        repeating-linear-gradient(90deg,#060708a6 0,#d8edfc38 1px,#ffffff12 3px,#0c0a0b2b 6px,#0005 8px),
+        linear-gradient(105deg,#84232b99,transparent 48%,#94d7e947);
+      mask-image:linear-gradient(90deg,transparent,#000 20% 76%,transparent);
+    }
+    #as-sections form button {order:1}
+    body main :is(.archive-search-panel,.forensic-tools,.filter-panel,.forum-form-panel,.suggestion-form) {
+      background:var(--as-grain),linear-gradient(128deg,#241d1be8,#141414f2 48%,#151c1dea);
+      border-color:#cec2b645;
+      -webkit-backdrop-filter:blur(8px);
+      backdrop-filter:blur(8px);
+    }
+  }
+}
+@media (max-width:600px),(pointer:coarse) {
+  #as-sections {border-radius:16px 16px 0 0}
+  body main :is(.archive-search-panel,.forensic-tools,.filter-panel,.forum-form-panel,.suggestion-form) {
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+  }
+}
+@media (prefers-contrast:more),(prefers-reduced-transparency:reduce),(forced-colors:active),print {
+  .as-section-bar > div,.as-section-bar.is-floating > div,#as-sections,
+  body main :is(.archive-search-panel,.forensic-tools,.filter-panel,.forum-form-panel,.suggestion-form) {
+    background:#12100e;
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+    box-shadow:none;
+  }
+  .as-section-bar > div::before,#as-sections form::after {content:none}
+  #as-sections::backdrop {background:#050403ed;backdrop-filter:none}
+}
