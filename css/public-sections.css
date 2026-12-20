@@ -101,9 +101,9 @@ body:has(:is(#daily-case-detail,#literary-detail):not([hidden])) .as-section-bar
   overscroll-behavior:contain;
 }
 #as-sections::backdrop {background:#050403cc;backdrop-filter:blur(5px)}
-#as-sections form {display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
+#as-sections form {display:flex;flex-direction:row;gap:8px;align-items:center;justify-content:space-between;margin:0 0 10px}
 #as-sections strong {font:600 23px/1.2 Georgia,serif}
-#as-sections button {font-size:26px}
+#as-sections button {font-size:26px;flex:0 0 44px}
 #as-sections input {
   width:100%;
   box-sizing:border-box;

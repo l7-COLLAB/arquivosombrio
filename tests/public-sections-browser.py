@@ -53,6 +53,7 @@ def check(page, mobile, path, prefix):
     assert dialog.evaluate('e => e.scrollWidth <= e.clientWidth + 1 && e.getBoundingClientRect().bottom <= innerHeight+1')
     assert dialog.locator('input:focus').count() == 1
     assert dialog.locator('a:visible').count() == len(PAGES)
+    assert dialog.locator('button').bounding_box()['x'] > page.viewport_size['width'] / 2, 'close button alignment'
     if path == 'index.html':
         page.screenshot(path=OUT / (prefix + '-dialog.png'))
     dialog.locator('input').fill('pericia')
@@ -65,6 +66,18 @@ def check(page, mobile, path, prefix):
         assert dialog.locator('a:focus').count() == 1
         page.keyboard.press('Escape')
     dialog.wait_for(state='hidden')
+    if path == 'index.html':
+        if mobile:
+            button.tap()
+        else:
+            button.click()
+        dialog.locator('input').fill('pericia')
+        if mobile:
+            dialog.locator('a:visible').tap()
+        else:
+            page.keyboard.press('Enter')
+        page.wait_for_url(origin + 'pericia.html', wait_until='domcontentloaded')
+        page.locator('[data-as-catalog="pericia.html"]').wait_for()
     if path == 'dossies.html':
         page.evaluate("""() => {
           const card = document.createElement('a');
