@@ -59,6 +59,81 @@
     openSections();
   });
 
+  // Reuse the section picker. Only float it when the visitor scrolls back up.
+  const island = bar.firstElementChild;
+  const percent = document.createElement('small');
+  percent.className = 'as-scroll-percent';
+  percent.setAttribute('aria-hidden', 'true');
+  island.insertBefore(percent, trigger);
+  const beam = document.createElement('div');
+  beam.className = 'as-trace';
+  beam.setAttribute('aria-hidden', 'true');
+  document.body.append(beam);
+  const header = document.querySelector('.main-header,.topbar,.as-search-header,.novel-top,.masthead');
+  let lastY = scrollY;
+  let floating = false;
+  let scheduled = false;
+  let lastProgress = -1;
+  let collapseTimer;
+  const hoverCapable = matchMedia('(hover:hover) and (pointer:fine)');
+  function queueCollapse() {
+    clearTimeout(collapseTimer);
+    if (!floating) return;
+    collapseTimer = setTimeout(() => {
+      if (trigger.matches(':focus-visible') || (hoverCapable.matches && island.matches(':hover'))) return;
+      floating = false;
+      bar.classList.remove('is-floating');
+    }, 3000);
+  }
+  island.addEventListener('pointerleave', queueCollapse);
+  trigger.addEventListener('blur', queueCollapse);
+  function updatePosition() {
+    scheduled = false;
+    const y = Math.max(0, scrollY);
+    const travel = document.documentElement.scrollHeight - innerHeight;
+    const locked = wall && !wall.hidden;
+    const active = !locked && travel > 1 && bar.getClientRects().length > 0;
+    const progress = active ? Math.min(1, y / travel) : 0;
+    const headerBottom = header && ['sticky', 'fixed'].includes(getComputedStyle(header).position)
+      ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+    const away = active && bar.getBoundingClientRect().bottom < headerBottom - 48;
+    const focused = trigger.matches(':focus-visible');
+    if (!away || (!focused && y > lastY + 5)) floating = false;
+    else if (focused || y < lastY - 5) floating = true;
+    if (Math.abs(y - lastY) > 5 || !away) lastY = y;
+    if (floating) {
+      const top = Math.ceil(headerBottom + 8) + 'px';
+      if (island.style.top !== top) island.style.top = top;
+    }
+    bar.classList.toggle('is-floating', floating);
+    queueCollapse();
+    beam.hidden = !active;
+    if (progress !== lastProgress) {
+      beam.style.setProperty('--trace', progress);
+      const value = Math.floor(progress * 100) + '%';
+      if (percent.textContent !== value) percent.textContent = value;
+      lastProgress = progress;
+    }
+  }
+  function schedulePosition() {
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(updatePosition);
+    }
+  }
+  addEventListener('scroll', schedulePosition, { passive: true });
+  addEventListener('resize', schedulePosition);
+  addEventListener('pageshow', schedulePosition);
+  trigger.addEventListener('focus', schedulePosition);
+  trigger.addEventListener('blur', schedulePosition);
+  if ('ResizeObserver' in window) {
+    const layout = new ResizeObserver(schedulePosition);
+    layout.observe(document.body);
+    layout.observe(bar);
+    if (header) layout.observe(header);
+  }
+  updatePosition();
+
   // One delegated listener for asynchronously rendered catalog cards.
   const motion = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
   const cards = '.case-card,.home-daily-card,.archive-literary-card,.novel-card,.as-result-card,.entries .entry,.timeline .case,.book-card,.comment-card,.season-campaign-card';
