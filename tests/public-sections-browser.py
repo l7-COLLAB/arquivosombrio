@@ -76,6 +76,10 @@ def effects(page, mobile, path, prefix):
     if path in ('index.html','edicoes/index.html','pericia.html','atlas.html'):
         page.wait_for_timeout(250)
         page.screenshot(path=OUT / (prefix+'-floating.png'))
+    if path == 'pericia.html':
+        page.locator('.as-section-bar.is-floating').wait_for(state='detached', timeout=5000)
+        page.evaluate("window.scrollTo(0, 520)")
+        page.locator('.as-section-bar.is-floating').wait_for()
     button = bar.locator('button')
     if mobile:
         button.tap()

@@ -74,6 +74,19 @@
   let floating = false;
   let scheduled = false;
   let lastProgress = -1;
+  let collapseTimer;
+  const hoverCapable = matchMedia('(hover:hover) and (pointer:fine)');
+  function queueCollapse() {
+    clearTimeout(collapseTimer);
+    if (!floating) return;
+    collapseTimer = setTimeout(() => {
+      if (trigger.matches(':focus-visible') || (hoverCapable.matches && island.matches(':hover'))) return;
+      floating = false;
+      bar.classList.remove('is-floating');
+    }, 3000);
+  }
+  island.addEventListener('pointerleave', queueCollapse);
+  trigger.addEventListener('blur', queueCollapse);
   function updatePosition() {
     scheduled = false;
     const y = Math.max(0, scrollY);
@@ -93,6 +106,7 @@
       if (island.style.top !== top) island.style.top = top;
     }
     bar.classList.toggle('is-floating', floating);
+    queueCollapse();
     beam.hidden = !active;
     if (progress !== lastProgress) {
       beam.style.setProperty('--trace', progress);
