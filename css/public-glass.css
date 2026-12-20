@@ -1,6 +1,6 @@
 /* Catalog surfaces only. Decorative layers never intercept input. */
 .as-glass-defs {position:absolute;width:0;height:0;pointer-events:none}
-.as-section-bar:not(.is-floating) > div {position:relative}
+.as-section-bar:not(.is-floating) > div {position:relative;top:auto}
 @media screen and (forced-colors:none) {
   .as-section-bar > div, .as-section-bar.is-floating > div {
     background:#181717;

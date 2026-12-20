@@ -95,6 +95,13 @@ def effects(page, mobile, path, prefix):
     wait_until(page, "!document.querySelector('.as-section-bar').classList.contains('is-floating')")
     page.evaluate("window.scrollTo(0, 0); document.querySelector('#qa-height').remove()")
     wait_until(page, 'scrollY === 0')
+    wait_until(page, '''() => {
+        const slot = document.querySelector('.as-section-bar');
+        const capsule = slot.querySelector(':scope > div');
+        const box = capsule.getBoundingClientRect();
+        return !slot.classList.contains('is-floating') && !capsule.style.top &&
+               box.top >= slot.getBoundingClientRect().top - 1 && box.bottom <= slot.getBoundingClientRect().bottom + 1;
+    }''')
 
 
 def check_buttons(page, mobile, path, prefix):

@@ -82,6 +82,7 @@
     collapseTimer = setTimeout(() => {
       if (trigger.matches(':focus-visible') || (hoverCapable.matches && island.matches(':hover'))) return;
       floating = false;
+      island.style.removeProperty('top');
       bar.classList.remove('is-floating');
     }, 3000);
   }
@@ -104,6 +105,8 @@
     if (floating) {
       const top = Math.ceil(headerBottom + 8) + 'px';
       if (island.style.top !== top) island.style.top = top;
+    } else {
+      island.style.removeProperty('top');
     }
     bar.classList.toggle('is-floating', floating);
     queueCollapse();
