@@ -1,0 +1,34 @@
+name: Seções públicas — desktop e celular
+on:
+  pull_request:
+    paths:
+      - 'scripts/harden-static-html.py'
+      - 'css/public-sections.css'
+      - 'js/public-sections.js'
+      - 'tests/public-sections-browser.py'
+      - '.github/workflows/qa-public-sections.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python tests/test_public_sections.py
+          python tests/test_static_security.py
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - run: python -u tests/public-sections-browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-sections-qa
+          path: qa-public/
+          retention-days: 7

@@ -1,0 +1,36 @@
+from pathlib import Path
+import runpy
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+build = runpy.run_path(str(ROOT / 'scripts/harden-static-html.py'))
+inject = build['add_public_sections']
+
+
+class PublicSections(unittest.TestCase):
+    def test_real_catalogs(self):
+        for path in build['PUBLIC_SECTIONS']:
+            with self.subTest(path=path):
+                source = (ROOT / path).read_text(encoding='utf-8')
+                output = inject(source, path)
+                self.assertEqual(inject(output, path), output)
+                output = build['harden_html'](build['add_global_tooltip'](output))
+                for asset in ('public-sections.js', 'public-sections.css', 'global-tooltip.js'):
+                    self.assertEqual(output.count(asset), 1)
+                    self.assertLess(output.index('Content-Security-Policy'), output.index(asset))
+                self.assertEqual(output.count('data-as-catalog='), 1)
+                picker = output.split('<dialog id="as-sections"', 1)[1].split('</dialog>', 1)[0]
+                self.assertEqual(picker.count('aria-current="page"'), 1)
+                for target in build['PUBLIC_SECTIONS']:
+                    href = '/' + target.removesuffix('index.html')
+                    self.assertIn(f'href="{href}"', picker)
+
+    def test_no_nested_or_reader_pages(self):
+        source = '<html><head></head><body><main></main></body></html>'
+        for path in ('admin/index.html', 'novel.html', 'edicoes/checkout.html',
+                     'lite/index.html', 'edicoes/leitor.html', 'caso/index.html'):
+            self.assertEqual(inject(source, path), source)
+
+
+if __name__ == '__main__':
+    unittest.main()

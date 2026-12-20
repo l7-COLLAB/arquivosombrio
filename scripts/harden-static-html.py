@@ -80,9 +80,63 @@ def add_global_tooltip(text):
     text = re.sub(r'<script\b[^>]*data-as-global-tooltip="js"[^>]*>\s*</script>\s*', '', text, flags=re.I)
     return re.sub(r'</head\s*>', lambda m: tags + m[0], text, count=1, flags=re.I)
 
+# Only catalog entry points. Never match a reader or admin by basename.
+PUBLIC_SECTIONS = {
+    'index.html': 'Início',
+    'dossies.html': 'Dossiês',
+    'garimpo.html': 'Garimpo Sombrio',
+    'pericia.html': 'Perícia Forense',
+    'atualizacoes.html': 'Atualizações de casos',
+    'atlas.html': 'Atlas Criminal',
+    'indices.html': 'Índices do acervo',
+    'especiais/index.html': 'Especiais',
+    'lendas.html': 'Lendas',
+    'creepypastas.html': 'Creepypastas',
+    'novels.html': 'Biblioteca de Novels',
+    'edicoes/index.html': 'Editora MIANI',
+    'forum.html': 'Fórum',
+    'sugerir.html': 'Sugerir um caso',
+    'pesquisa.html': 'Pesquisar no acervo',
+    'meu-arquivo.html': 'Meu Arquivo',
+}
+
+
+def add_public_sections(text, path):
+    if path not in PUBLIC_SECTIONS or 'data-as-catalog=' in text:
+        return text
+    if not all(re.search(pattern, text, re.I) for pattern in (r'</head>', r'<main\b', r'</body>')):
+        return text
+    assets = ('<link rel="stylesheet" href="/css/public-sections.css?v=1">\n'
+              '<script src="/js/public-sections.js?v=1" defer></script>\n')
+    links = []
+    for filename, label in PUBLIC_SECTIONS.items():
+        href = '/' + filename.removesuffix('index.html')
+        current = ' aria-current="page"' if path == filename else ''
+        links.append(f'<a href="{href}"{current}>{escape(label)}</a>')
+    bar = f'''<div class="as-section-bar" data-as-catalog="{path}">
+    <div><span>{escape(PUBLIC_SECTIONS[path])}</span>
+    <button type="button" hidden aria-label="Seções do Arquivo Sombrio" aria-haspopup="dialog" aria-controls="as-sections">Seções <kbd aria-hidden="true">Ctrl K</kbd></button></div>
+</div>
+'''
+    picker = f'''<dialog id="as-sections" aria-labelledby="as-sections-title">
+    <form method="dialog"><strong id="as-sections-title">Explorar o arquivo</strong>
+    <button type="submit" aria-label="Fechar seções">×</button></form>
+    <input type="search" aria-label="Filtrar seções" placeholder="Filtrar seções" autofocus>
+    <div class="as-section-links">{''.join(links)}</div>
+    <p role="status" hidden>Nenhuma seção encontrada.</p>
+</dialog>
+'''
+    text = re.sub(r'</head>', lambda m: assets + m[0], text, count=1, flags=re.I)
+    text = re.sub(r'<main\b', lambda m: bar + m[0], text, count=1, flags=re.I)
+    return re.sub(r'</body>', lambda m: picker + m[0], text, count=1, flags=re.I)
+
+
 def harden_tree(root):
     files=list(Path(root).rglob('*.html'))
-    for path in files:path.write_text(harden_html(add_global_tooltip(path.read_text(encoding='utf-8'))),encoding='utf-8')
+    for path in files:
+        source = path.read_text(encoding='utf-8')
+        source = add_public_sections(source, path.relative_to(root).as_posix())
+        path.write_text(harden_html(add_global_tooltip(source)), encoding='utf-8')
     print(f'Browser security policy applied to {len(files)} HTML pages')
 
 if __name__=='__main__':harden_tree(sys.argv[1])
