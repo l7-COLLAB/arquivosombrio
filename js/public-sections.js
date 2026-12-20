@@ -255,6 +255,7 @@
     beam.hidden = !active;
     if (progress !== lastProgress) {
       beam.style.setProperty('--trace', progress);
+      percent.style.setProperty('--read', (progress * 100).toFixed(2) + '%');
       const value = Math.floor(progress * 100) + '%';
       if (percent.textContent !== value) percent.textContent = value;
       lastProgress = progress;

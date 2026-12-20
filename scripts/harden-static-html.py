@@ -72,6 +72,7 @@ def add_global_tooltip(text):
     """Load shared UI only on actual HTML pages, including generated pages."""
     if not re.search(r'<head\b[^>]*>', text, re.I):
         return text
+    text = re.sub(r'(public-narration[.](?:css|js))[?]v=[a-zA-Z0-9_-]+', r'\1?v=wave-1', text)
     tags = (
         '<link data-as-global-tooltip="css" rel="stylesheet" href="/css/global-tooltip.css?v=1">\n'
         '<script data-as-global-tooltip="js" src="/js/global-tooltip.js?v=1" defer></script>\n'
@@ -107,12 +108,14 @@ def add_public_sections(text, path):
     if not all(re.search(pattern, text, re.I) for pattern in (r'</head>', r'<main\b', r'</body>')):
         return text
     assets = ('<link rel="stylesheet" href="/css/public-sections.css?v=3">\n'
-              '<script src="/js/public-sections.js?v=4" defer></script>\n'
+              '<script src="/js/public-sections.js?v=5" defer></script>\n'
               '<link rel="stylesheet" href="/css/public-buttons.css?v=1">\n'
               '<link rel="stylesheet" href="/css/public-glass.css?v=1">\n'
               '<link rel="stylesheet" href="/css/public-cards.css?v=1">\n'
               '<script src="/js/public-cards.js?v=1" defer></script>\n'
               '<link rel="stylesheet" href="/css/public-navigation.css?v=1">\n'
+              '<link rel="stylesheet" href="/css/public-feedback.css?v=1">\n'
+              '<script src="/js/public-feedback.js?v=1" defer></script>\n'
               '<script src="/js/public-buttons.js?v=1" defer></script>\n')
     links = []
     for filename, label in PUBLIC_SECTIONS.items():
