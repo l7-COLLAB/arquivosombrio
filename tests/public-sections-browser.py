@@ -97,6 +97,69 @@ def effects(page, mobile, path, prefix):
     wait_until(page, 'scrollY === 0')
 
 
+def check_buttons(page, mobile, path, prefix):
+    if path not in ('index.html', 'dossies.html', 'edicoes/index.html', 'atlas.html'):
+        return
+    page.emulate_media(reduced_motion='no-preference')
+    if path == 'dossies.html':
+        chip = page.locator('button[data-filtro="solucionado"]')
+        chip.scroll_into_view_if_needed()
+        chip.evaluate("e=>e.scrollIntoView({block:'center', behavior:'instant'})")
+        if mobile:
+            chip.tap()
+        else:
+            chip.click()
+        wave = chip.locator('.as-ripple-clip')
+        assert wave.count() == 1, 'missing ripple'
+        assert wave.evaluate("e=>getComputedStyle(e,'::before').animationName === 'as-ripple' && getComputedStyle(e).pointerEvents === 'none'")
+        page.screenshot(path=OUT / (prefix + '-ripple.png'))
+        wave.wait_for(state='detached')
+        assert chip.evaluate("e=>e.classList.contains('active')"), 'filter not selected'
+        all_cases = page.locator('button[data-filtro="todos"]')
+        all_cases.press('Enter')
+        assert all_cases.locator('.as-ripple-clip').count() == 1
+        assert all_cases.evaluate("e=>e.classList.contains('active')")
+        page.emulate_media(reduced_motion='reduce')
+        chip.press('Enter')
+        assert not wave.count()
+        return
+    selector = {'index.html':'.gabinete-action-primary','edicoes/index.html':'.miani-collage .buy-link',
+                'atlas.html':'#atlas-main .primary-action'}[path]
+    cta = page.locator(selector)
+    cta.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+    assert cta.evaluate("e=>getComputedStyle(e).position !== 'static'"), 'beam needs local positioning'
+    assert cta.evaluate("e=>getComputedStyle(e,'::before').animationName.startsWith('as-beam')"), 'beam'
+    rect = cta.bounding_box()
+    page.mouse.move(rect['x'] + rect['width'] * .78, rect['y'] + rect['height'] / 2)
+    page.wait_for_timeout(200)
+    if mobile:
+        assert not cta.evaluate("e=>e.style.getPropertyValue('--as-mx')"), 'magnetic on touch'
+    else:
+        assert cta.evaluate("e=>parseFloat(e.style.getPropertyValue('--as-mx')) > 0"), 'no attraction'
+        assert abs(cta.bounding_box()['x'] - rect['x']) <= 4.1, 'too much attraction'
+    page.screenshot(path=OUT / (prefix + '-beam.png'))
+    page.mouse.move(1, 1)
+    assert not cta.evaluate("e=>e.style.getPropertyValue('--as-mx')"), 'magnetic reset'
+    if path == 'index.html':
+        secondary = page.locator('.gabinete-action-secondary')
+        page.keyboard.press('Tab')
+        secondary.focus()
+        if not mobile:
+            secondary.hover()
+        assert secondary.evaluate("e=>getComputedStyle(e,'::before').animationName === 'as-shine'"), 'shine'
+        page.wait_for_timeout(160)
+        page.screenshot(path=OUT / (prefix + '-shine.png'))
+        page.emulate_media(reduced_motion='reduce')
+        assert secondary.evaluate("e=>getComputedStyle(e,'::before').animationName === 'none'")
+        assert cta.evaluate("e=>getComputedStyle(e,'::before').animationName === 'none'")
+        page.emulate_media(reduced_motion='no-preference')
+        if mobile:
+            cta.tap()
+        else:
+            cta.click()
+        page.wait_for_url(origin + 'dossies.html*', wait_until='domcontentloaded')
+
+
 def check(page, mobile, path, prefix):
     page.goto(origin + path, wait_until='domcontentloaded')
     button = page.locator('.as-section-bar button')
@@ -177,6 +240,9 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Server,
                 name = str(width) + '-' + path.replace('/', '-')
                 try:
                     check(tab, mobile, path, name)
+                    if path in ('index.html','dossies.html','edicoes/index.html','atlas.html'):
+                        tab.goto(origin + path, wait_until='domcontentloaded')
+                        check_buttons(tab, mobile, path, name)
                     print('OK', name)
                 except Exception as exc:
                     failures.append(name)
