@@ -107,8 +107,9 @@ def add_public_sections(text, path):
     if not all(re.search(pattern, text, re.I) for pattern in (r'</head>', r'<main\b', r'</body>')):
         return text
     assets = ('<link rel="stylesheet" href="/css/public-sections.css?v=2">\n'
-              '<script src="/js/public-sections.js?v=2" defer></script>\n'
+              '<script src="/js/public-sections.js?v=3" defer></script>\n'
               '<link rel="stylesheet" href="/css/public-buttons.css?v=1">\n'
+              '<link rel="stylesheet" href="/css/public-glass.css?v=1">\n'
               '<script src="/js/public-buttons.js?v=1" defer></script>\n')
     links = []
     for filename, label in PUBLIC_SECTIONS.items():
@@ -116,6 +117,12 @@ def add_public_sections(text, path):
         current = ' aria-current="page"' if path == filename else ''
         links.append(f'<a href="{href}"{current}>{escape(label)}</a>')
     bar = f'''<div class="as-section-bar" data-as-catalog="{path}">
+    <svg class="as-glass-defs" aria-hidden="true" focusable="false" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+      <defs><filter id="as-refraction" x="-8%" y="-20%" width="116%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency=".015 .045" numOctaves="1" seed="7" result="texture"/>
+        <feDisplacementMap in="SourceGraphic" in2="texture" scale="11" xChannelSelector="R" yChannelSelector="G"/>
+      </filter></defs>
+    </svg>
     <div><span>{escape(PUBLIC_SECTIONS[path])}</span>
     <button type="button" hidden aria-label="Seções do Arquivo Sombrio" aria-haspopup="dialog" aria-controls="as-sections">Seções <kbd aria-hidden="true">Ctrl K</kbd></button></div>
 </div>
