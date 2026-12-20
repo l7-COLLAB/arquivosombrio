@@ -1,0 +1,89 @@
+/* Public catalogs only. Reserve the moving border for primary actions. */
+@property --as-beam-angle {
+  syntax:"<angle>";
+  inherits:false;
+  initial-value:0deg;
+}
+@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  :where(.gabinete-action, .miani-collage .buy-link, #atlas-main .primary-action,
+         .as-search-input-row button, main .archive-back, main .season-back,
+         .anchors a, button.filter-chip, .quick-filters button, .updates-tools button,
+         .season-filter button, .as-search-filters button, .advanced-filter-button,
+         .reset-filters-button, #atlas-more, #atlas-clear) {
+    position:relative;
+  }
+
+  @supports (mask-composite:exclude) {
+    :is(.gabinete-action-primary,.miani-collage .buy-link,#atlas-main .primary-action,
+        .as-search-input-row button):not(:disabled,[aria-disabled=true],[aria-busy=true])::before {
+      content:"";
+      position:absolute;
+      pointer-events:none;
+      inset:-1px;
+      border-radius:inherit;
+      padding:2px;
+      background:conic-gradient(from var(--as-beam-angle),transparent 68%,#ff4b45 84%,#ffcf59 96%,#fff5d7 99%,transparent);
+      mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+      mask-composite:exclude;
+      opacity:0;
+      animation:as-beam-entry 1.85s .18s ease-in-out;
+    }
+    :is(.gabinete-action-primary,.miani-collage .buy-link,#atlas-main .primary-action,
+        .as-search-input-row button):not(:disabled,[aria-disabled=true],[aria-busy=true]):is(:hover,:focus-visible,:active)::before {
+      animation:as-beam-action 1.35s ease-in-out;
+    }
+  }
+  @keyframes as-beam-entry {
+    0% {--as-beam-angle:0deg;opacity:0}
+    15%,80% {opacity:.95}
+    100% {--as-beam-angle:360deg;opacity:0}
+  }
+  @keyframes as-beam-action {
+    0% {--as-beam-angle:0deg;opacity:0}
+    12%,86% {opacity:1}
+    100% {--as-beam-angle:360deg;opacity:0}
+  }
+
+  /* Sweep only the highlight, leaving focus outlines and icons unclipped. */
+  :is(.gabinete-action-secondary,main .archive-back,main .season-back,.anchors a,
+      .advanced-filter-button,.reset-filters-button,#atlas-more,#atlas-clear):not(:disabled,[aria-disabled=true],[aria-busy=true]):is(:hover,:focus-visible,:active)::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    pointer-events:none;
+    background:linear-gradient(110deg,transparent 39%,#94d7e913 46%,#fff9e443 50%,#94d7e913 54%,transparent 61%) 110% 0/310% 100% no-repeat;
+    animation:as-shine .64s ease-out both;
+  }
+  @keyframes as-shine {to {background-position:-10% 0}}
+
+  .as-ripple-clip {
+    display:block;
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    border-radius:inherit;
+    pointer-events:none;
+  }
+  .as-ripple-clip::before {
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    width:var(--wave-size);
+    height:var(--wave-size);
+    left:var(--wave-x);
+    top:var(--wave-y);
+    background:radial-gradient(circle,#94d7e918 10%,#f6ecd44a 68%,transparent 71%);
+    animation:as-ripple .48s ease-out both;
+  }
+  @keyframes as-ripple {
+    from {transform:translate(-50%,-50%) scale(.04);opacity:1}
+    to {transform:translate(-50%,-50%) scale(1);opacity:0}
+  }
+}
+@media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  :is(.gabinete-action,.miani-collage .buy-link,#atlas-main .primary-action) {
+    translate:var(--as-mx,0px) var(--as-my,0px);
+    transition:translate .16s ease-out,background-color .2s ease,border-color .2s ease,color .2s ease;
+  }
+}
