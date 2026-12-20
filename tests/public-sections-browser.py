@@ -32,6 +32,58 @@ class Server(http.server.SimpleHTTPRequestHandler):
         self.wfile.write(source.encode())
 
 
+def effects(page, mobile, path, prefix):
+    bar = page.locator('.as-section-bar')
+    trace = page.locator('.as-trace')
+    assert page.evaluate("""() => {
+        const grain = getComputedStyle(document.body, '::before');
+        return grain.backgroundImage.includes('feTurbulence') && grain.pointerEvents === 'none';
+    }"""), 'grain'
+    if path == 'meu-arquivo.html':
+        assert trace.is_hidden()
+        return
+    # Give sparse offline catalogs enough height to exercise scroll in both directions.
+    page.evaluate("""() => {
+        const filler = document.createElement('div');
+        filler.id = 'qa-height';
+        filler.style.height = '240vh';
+        document.body.append(filler);
+        document.documentElement.style.scrollBehavior = 'auto';
+        window.scrollTo(0, 930);
+    }""")
+    page.wait_for_function("scrollY >= 920 && !document.querySelector('.as-trace').hidden")
+    page.wait_for_function("parseFloat(document.querySelector('.as-trace').style.getPropertyValue('--trace')) > 0")
+    page.evaluate("window.scrollTo(0, 610)")
+    page.locator('.as-section-bar.is-floating').wait_for()
+    page.wait_for_function("""() => {
+        const progress = scrollY / (document.documentElement.scrollHeight - innerHeight);
+        return Math.abs(parseFloat(document.querySelector('.as-trace').style.getPropertyValue('--trace')) - progress) < 0.002;
+    }""")
+    assert trace.evaluate("e=>getComputedStyle(e).pointerEvents === 'none'")
+    capsule = bar.locator('div')
+    if mobile:
+        assert capsule.evaluate("e=>getComputedStyle(e).animationName === 'none'")
+    assert capsule.evaluate("e=>e.scrollWidth <= e.clientWidth+1")
+    if path in ('index.html','edicoes/index.html','pericia.html','atlas.html'):
+        page.wait_for_timeout(250)
+        page.screenshot(path=OUT / (prefix+'-floating.png'))
+    button = bar.locator('button')
+    if mobile:
+        button.tap()
+    else:
+        button.click()
+    page.locator('#as-sections').wait_for()
+    page.keyboard.press('Escape')
+    page.locator('#as-sections').wait_for(state='hidden')
+    page.evaluate("""() => {
+        document.activeElement.blur();
+        window.scrollTo(0, 980);
+    }""")
+    page.wait_for_function("!document.querySelector('.as-section-bar').classList.contains('is-floating')")
+    page.evaluate("window.scrollTo(0, 0); document.querySelector('#qa-height').remove()")
+    page.wait_for_function('scrollY === 0')
+
+
 def check(page, mobile, path, prefix):
     page.goto(origin + path, wait_until='domcontentloaded')
     button = page.locator('.as-section-bar button')
@@ -66,6 +118,7 @@ def check(page, mobile, path, prefix):
         assert dialog.locator('a:focus').count() == 1
         page.keyboard.press('Escape')
     dialog.wait_for(state='hidden')
+    effects(page, mobile, path, prefix)
     if path == 'index.html':
         if mobile:
             button.tap()

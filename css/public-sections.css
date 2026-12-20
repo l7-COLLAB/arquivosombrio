@@ -202,3 +202,111 @@ body main :is(.case-card,.home-daily-card,.archive-literary-card,.novel-card,.as
 #arquivo-auth-wall {overflow-y:auto;align-items:safe center}
 #arquivo-auth-wall .arquivo-auth-document {min-width:0;max-width:100%}
 #arquivo-auth-wall .as-section-bar {margin-bottom:16px;text-align:left}
+
+/* One monochrome grain tile, replacing the older body texture on catalog pages. */
+body:has([data-as-catalog]):not(:has(:is(#daily-case-detail,#literary-detail):not([hidden])))::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:80;
+  pointer-events:none;
+  opacity:.056;
+  background:repeat 0 0/160px 160px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch' seed='17'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23g)' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+}
+
+/* A stable slot prevents the page jumping as the island detaches. */
+.as-section-bar {
+  min-height:48px;
+  padding:5px 0;
+  box-sizing:content-box;
+  background:var(--catalog-ink);
+  border-bottom:0;
+}
+.as-section-bar > div {
+  min-height:48px;
+  width:min(416px,100% - 24px);
+  border:1px solid #d8d0bd42;
+  border-radius:28px;
+  padding:0 12px 0 18px;
+  background:linear-gradient(165deg,#211d19f5,#0c0b0af7);
+  box-shadow:inset 0 1px #ffffff0e,0 5px 16px #0003;
+}
+.as-section-bar span {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  border:0;
+  padding:0;
+  overflow-wrap:anywhere;
+}
+.as-section-bar span::before {
+  content:"";
+  flex:0 0 7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--catalog-signal);
+  box-shadow:0 0 0 3px #ef41491f,0 0 10px #ef414955;
+}
+.as-section-bar button {white-space:nowrap;flex:none}
+.as-section-bar button::after {inset:auto 8px 3px}
+.as-section-bar button:focus-visible {border-radius:22px}
+.as-scroll-percent {display:none}
+.as-section-bar.is-floating > div {
+  position:fixed;
+  inset-inline:0;
+  z-index:450;
+  width:min(340px,100% - 24px);
+  border-color:#94d7e956;
+  box-shadow:0 5px 18px #0008,inset 0 1px #ffffff12;
+  backdrop-filter:blur(12px);
+}
+.as-section-bar.is-floating kbd {display:none}
+.as-section-bar.is-floating .as-scroll-percent {
+  display:block;
+  margin-left:auto;
+  color:var(--catalog-ice);
+  font:600 12px/1.1 monospace;
+  font-variant-numeric:tabular-nums;
+}
+.as-section-bar.is-floating span {letter-spacing:.03em}
+:is(.menu-open,.garimpo-story-open,body:has(dialog[open],.sidebar-menu.active,[aria-modal=true]:not([hidden]).active)) .as-section-bar.is-floating > div {
+  visibility:hidden;
+}
+.as-trace {
+  position:fixed;
+  inset:0 auto 0 5px;
+  width:2px;
+  pointer-events:none;
+  z-index:460;
+  background:#e8e1d310;
+}
+.as-trace::before,.as-trace::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  transform-origin:top;
+  transform:scaleY(var(--trace,0));
+  background:linear-gradient(#85141c 0%,#ef4149 85%,#f5cd55);
+}
+.as-trace::after {
+  inset:0 -1px;
+  height:100%;
+  background:linear-gradient(transparent calc(100% - 6px),#fff1bb);
+  filter:drop-shadow(0 0 3px #ef4149);
+}
+@media (max-width:600px) {
+  .as-trace {left:1px}
+  .as-section-bar > div {gap:6px;padding-inline:14px 6px}
+  .as-section-bar span {font-size:11px;letter-spacing:.015em}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .as-section-bar.is-floating > div {animation:as-island-enter .2s ease-out}
+  @keyframes as-island-enter {
+    from {opacity:0;transform:translateY(-6px) scale(.96)}
+    to {opacity:1;transform:none}
+  }
+}
+@media print, (forced-colors:active), (prefers-contrast:more), (prefers-reduced-transparency:reduce) {
+  body:has([data-as-catalog])::before,.as-trace {display:none!important}
+}
+@media print {.as-section-bar {display:none}}
