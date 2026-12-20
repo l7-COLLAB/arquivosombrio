@@ -333,7 +333,8 @@ def check_cards(page, mobile, path, prefix):
         # Move across the cover after layout and the previous page's hover have settled.
         page.mouse.move(1,1)
         item.hover(position={'x':55,'y':80})
-        item.hover(position={'x':85,'y':95})
+        rect = item.bounding_box()
+        page.mouse.move(rect['x']+105,rect['y']+100,steps=8)
         page.locator('#qa-catalog .as-tilting').wait_for()
         assert item.evaluate("e=>getComputedStyle(e).transform!=='none' && getComputedStyle(e,'::after').pointerEvents==='none'")
         assert image.evaluate("e=>getComputedStyle(e).translate!=='none'")
@@ -499,7 +500,9 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Server,
                         tab.goto(origin + path, wait_until='domcontentloaded')
                         check_buttons(tab, mobile, path, name)
                     if path in ('dossies.html','pericia.html','lendas.html','creepypastas.html','edicoes/index.html'):
-                        tab.goto(origin + path, wait_until='domcontentloaded')
+                        # Initialize pointer listeners with the intended preference before any deferred scripts.
+                        tab.emulate_media(reduced_motion='no-preference')
+                        tab.goto(origin + path, wait_until='load')
                         check_cards(tab, mobile, path, name)
                     if path == 'dossies.html':
                         tab.goto(origin + path, wait_until='domcontentloaded')
