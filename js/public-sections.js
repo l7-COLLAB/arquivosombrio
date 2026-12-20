@@ -176,7 +176,8 @@
   const main = document.querySelector('main');
   function collectTopics() {
     topics = [...main.querySelectorAll(':scope > section,section.index')].map(section => ({
-      section, heading:section.querySelector('h2'),
+      section, heading:[...section.querySelectorAll('h2')].find(h =>
+        h.closest('section') === section && !h.closest('dialog,[role=dialog],[aria-modal=true],.case-card,article')),
       anchor:section.id && [...main.querySelectorAll('.anchors a')].find(a => a.hash === '#' + section.id)
     })).filter(t => t.heading);
     schedulePosition();
@@ -185,15 +186,19 @@
     let current;
     for (const item of topics) {
       const bounds = item.section.getBoundingClientRect();
-      if (bounds.height && bounds.top <= limit && bounds.bottom > limit) current = item;
+      if (bounds.height && bounds.top <= limit && bounds.bottom > limit &&
+          item.heading.getClientRects().length && getComputedStyle(item.heading).visibility === 'visible') {
+        current = item;
+      }
     }
     const title = current?.heading.textContent.trim().replace(/\s+/g,' ') || original;
     const value = floating ? title : original;
     if (label.textContent !== value) label.textContent = value;
     for (const item of topics) {
       if (!item.anchor) continue;
-      if (item === current) item.anchor.setAttribute('aria-current','location');
-      else item.anchor.removeAttribute('aria-current');
+      if (item === current) {
+        if (!item.anchor.hasAttribute('aria-current')) item.anchor.setAttribute('aria-current','location');
+      } else if (item.anchor.hasAttribute('aria-current')) item.anchor.removeAttribute('aria-current');
     }
   }
   const percent = document.createElement('small');

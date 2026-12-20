@@ -77,12 +77,13 @@ def effects(page, mobile, path, prefix):
         page.wait_for_timeout(250)
         page.screenshot(path=OUT / (prefix+'-floating.png'))
     assert bar.locator('a[href="/pesquisa.html"]').is_visible()
+    assert 'Compartilhar arquivo' not in bar.locator('span').inner_text()
     if path == 'index.html':
         page.evaluate('''() => {
           const topic = document.createElement('section');
           topic.id='qa-topic';
           topic.style.cssText='display:block;height:1500px';
-          topic.innerHTML='<h2>Em análise</h2>';
+          topic.innerHTML='<dialog><h2>Compartilhar arquivo</h2></dialog><h2>Em análise</h2>';
           document.querySelector('main').append(topic);
           scrollBy(0,topic.getBoundingClientRect().top+510);
         }''')
@@ -261,7 +262,10 @@ def check_cards(page, mobile, path, prefix):
     image = item.locator('img').first
     assert image.evaluate("async e=>{await e.decode();return e.naturalWidth>0}")
     if not mobile:
-        item.hover(position={'x':30,'y':65})
+        # Move across the cover after layout and the previous page's hover have settled.
+        page.mouse.move(1,1)
+        item.hover(position={'x':55,'y':80})
+        item.hover(position={'x':85,'y':95})
         page.locator('#qa-catalog .as-tilting').wait_for()
         assert item.evaluate("e=>getComputedStyle(e).transform!=='none' && getComputedStyle(e,'::after').pointerEvents==='none'")
         assert image.evaluate("e=>getComputedStyle(e).translate!=='none'")
