@@ -219,6 +219,10 @@ def feedback(page, mobile, prefix):
     page.locator('.as-feedback-toast svg').wait_for()
     assert page.locator('#busca-casos').input_value() == ''
     page.wait_for_timeout(400)
+    assert page.locator('.as-feedback-toast').evaluate('''e=>{
+      const r=e.getBoundingClientRect(), h=document.querySelector('.main-header');
+      return r.top>=Math.max(0,h?.getBoundingClientRect().bottom||0) && r.bottom<innerHeight && r.left>=0;
+    }'''), 'toast placement'
     page.screenshot(path=OUT / (prefix+'-confirmation.png'))
 
 
@@ -503,6 +507,8 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Server,
                     print('OK', name)
                 except Exception as exc:
                     failures.append(name)
+                    import traceback
+                    traceback.print_exc()
                     print('FAIL', name, str(exc)[:1400], tab.evaluate("""() => [innerWidth,document.documentElement.scrollWidth,
                       [...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1)
                       .slice(0,6).map(e=>[e.tagName,e.className,e.getBoundingClientRect().right])]"""))

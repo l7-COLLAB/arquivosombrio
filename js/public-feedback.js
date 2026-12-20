@@ -3,8 +3,8 @@
   const main = document.querySelector('main');
   if (!main || !document.querySelector('[data-as-catalog]')) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const counters = '#contador-casos,#forensic-results-status,.as-discovery-count,#as-results-count';
-  const states = '.loading-state,.home-preview-loading,.archive-no-results,.empty-state,.archive-literary-empty,#novel-grid .empty,#as-search-message';
+  const counters = '#atlas-main .stats strong,#atlas-count,#contador-casos,#forensic-results-status,.as-discovery-count,#as-results-count';
+  const states = '.loading-state,.home-preview-loading,.archive-no-results,.arquivo-empty-state,.empty-state,.archive-literary-empty,#novel-grid .empty,#as-search-message';
   const animations = new WeakMap();
   // Keep the real value in the live region. Only the visual overlay counts up.
   function count(node) {
@@ -66,6 +66,10 @@
   let timer;
   function confirmReset() {
     clearTimeout(timer);
+    const header = document.querySelector('.main-header,.topbar,.as-search-header');
+    const edge = header && ['sticky','fixed'].includes(getComputedStyle(header).position)
+      ? Math.max(0,header.getBoundingClientRect().bottom) : 0;
+    toast.style.setProperty('--header-edge', Math.ceil(edge) + 'px');
     const icon = document.createElementNS('http://www.w3.org/2000/svg','svg');
     icon.setAttribute('viewBox','0 0 24 24');
     icon.setAttribute('aria-hidden','true');
@@ -76,17 +80,19 @@
   // Confirm a real change after the catalog's own click handler has run.
   const defaults = {
     'resetar-filtros': {'busca-casos':'','filtro-status':'','filtro-crime':'','filtro-autor':'','filtro-pais':'','filtro-acompanhamento':'','ordenar-casos':'padrao'},
+    'atlas-clear': {'atlas-search':'','atlas-country':'','atlas-type':'','atlas-period':'','atlas-region':'','atlas-city':'','atlas-neighborhood':''},
     'forensic-clear': {'forensic-search':'','forensic-type':'todos','forensic-order':'recentes'},
     literary: {'literary-search':'','.as-discovery-literary select':''}
   };
   main.addEventListener('click', event => {
-    const reset = event.target.closest('#resetar-filtros,#forensic-clear,.as-discovery-clear');
+    const reset = event.target.closest('#atlas-clear,#resetar-filtros,#forensic-clear,.as-discovery-clear');
     if (!reset) return;
     const controls = Object.entries(defaults[reset.id] || defaults.literary);
     const active = () => controls.some(([key,value]) => {
       const field = key.startsWith('.') ? main.querySelector(key) : document.getElementById(key);
       return field && field.value !== value;
-    }) || (reset.id === 'resetar-filtros' && main.querySelector('.filter-chip.active:not([data-filtro="todos"])'));
+    }) || (reset.id === 'atlas-clear' && document.getElementById('atlas-viewport')?.checked)
+      || (reset.id === 'resetar-filtros' && main.querySelector('.filter-chip.active:not([data-filtro="todos"])'));
     if (active()) requestAnimationFrame(() => { if (!active()) confirmReset(); });
   }, true);
 })();
