@@ -284,7 +284,7 @@
     box.className="public-narration-player";
     box.innerHTML=`
       <button type="button" class="public-narration-main" aria-label="Ouvir este arquivo">
-        <span class="public-narration-icon"><i class="fa-solid fa-headphones"></i></span>
+        <span class="public-narration-icon"><i class="fa-solid fa-headphones"></i><span class="as-wave" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span></span>
         <span class="public-narration-copy">
           <small>ÁUDIO DOCUMENTAL</small>
           <strong>Ouvir este arquivo</strong>
@@ -346,7 +346,13 @@
       const current=chunkCache.get(index);
       const url=typeof current==="string"?current:null;
       if(!url)return;
+      box.removeAttribute("data-audible");
       audio=new Audio(url);
+      for(const event of ["playing","pause","waiting","ended","error","emptied"]){
+        audio.addEventListener(event,e=>{
+          if(e.target===audio)box.toggleAttribute("data-audible",event==="playing");
+        });
+      }
       audio.preload="auto";
       audio.playbackRate=Number(speed.value);
       audio.addEventListener("loadedmetadata",()=>{

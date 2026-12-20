@@ -38,7 +38,10 @@
   list.before(strip, preview);
   list.id = 'as-destinations';
   list.setAttribute('role','tabpanel');
+  let displayedPreview;
   function showPreview(link) {
+    if (displayedPreview === link) return;
+    displayedPreview = link;
     if (!link) {
       preview.replaceChildren();
       return;
@@ -56,7 +59,8 @@
     info.setAttribute('aria-label','Prévia de ' + link.textContent);
     link.before(row);
     row.append(link, info);
-    link.addEventListener('pointerenter', e => {
+    // A tab switch can move a link under a stationary mouse. Keep keyboard focus authoritative.
+    link.addEventListener('pointermove', e => {
       if (e.pointerType !== 'touch') showPreview(link);
     });
     link.addEventListener('focus', () => showPreview(link));
@@ -255,6 +259,7 @@
     beam.hidden = !active;
     if (progress !== lastProgress) {
       beam.style.setProperty('--trace', progress);
+      percent.style.setProperty('--read', (progress * 100).toFixed(2) + '%');
       const value = Math.floor(progress * 100) + '%';
       if (percent.textContent !== value) percent.textContent = value;
       lastProgress = progress;

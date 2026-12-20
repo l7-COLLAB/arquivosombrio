@@ -69,6 +69,7 @@ def effects(page, mobile, path, prefix):
         return Math.abs(parseFloat(document.querySelector('.as-trace').style.getPropertyValue('--trace')) - progress) < 0.002;
     }""")
     assert trace.evaluate("e=>getComputedStyle(e).pointerEvents === 'none'")
+    assert bar.locator('.as-scroll-percent').evaluate("e=>getComputedStyle(e,'::before').backgroundImage.includes('conic-gradient')")
     capsule = bar.locator('div')
     if mobile:
         assert capsule.evaluate("e=>getComputedStyle(e).animationName === 'none'")
@@ -186,6 +187,73 @@ def check_buttons(page, mobile, path, prefix):
         page.wait_for_url(origin + 'dossies.html*', wait_until='domcontentloaded')
 
 
+def feedback(page, mobile, prefix):
+    page.emulate_media(reduced_motion='reduce' if mobile else 'no-preference')
+    page.evaluate("""() => {
+        const fixture = document.createElement('section');
+        fixture.id='qa-states';
+        fixture.style.cssText='width:90%;max-width:660px;margin:60px auto;display:block';
+        fixture.innerHTML='<div class="loading-state">Abrindo arquivos...</div><output class="as-discovery-count">27 registros</output>';
+        document.querySelector('main').prepend(fixture);
+    }""")
+    loading = page.locator('#qa-states [data-as-state=loading]')
+    loading.wait_for()
+    assert loading.evaluate("e=>getComputedStyle(e,'::before').backgroundImage.includes('linear-gradient')")
+    assert loading.evaluate("e=>getComputedStyle(e,'::before').animationName") == ('none' if mobile else 'as-lookup')
+    counter = page.locator('#qa-states output')
+    counter.evaluate("e=>e.textContent='50 registros'")
+    if not mobile:
+        page.locator('#qa-states [data-as-value]').wait_for(state='attached')
+    page.locator('#qa-states [data-as-value]').wait_for(state='detached')
+    assert counter.text_content() == '50 registros'
+    page.locator('#qa-states').screenshot(path=OUT / (prefix+'-loading.png'))
+    loading.evaluate("e=>{e.className='empty-state';e.textContent='Nenhum arquivo encontrado'}")
+    page.locator('#qa-states [data-as-state=empty]').wait_for()
+    page.locator('#qa-states').evaluate('e=>e.remove()')
+    page.locator('#busca-casos').fill('qa-nao-existe-991002')
+    page.locator('#grid-casos [data-as-state=empty]').wait_for()
+    page.locator('#abrir-filtros-avancados').press('Enter')
+    reset = page.locator('#resetar-filtros')
+    reset.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+    reset.tap() if mobile else reset.click()
+    page.locator('.as-feedback-toast svg').wait_for()
+    assert page.locator('#busca-casos').input_value() == ''
+    page.wait_for_timeout(400)
+    assert page.locator('.as-feedback-toast').evaluate('''e=>{
+      const r=e.getBoundingClientRect(), h=document.querySelector('.main-header');
+      return r.top>=Math.max(0,h?.getBoundingClientRect().bottom||0) && r.bottom<innerHeight && r.left>=0;
+    }'''), 'toast placement'
+    page.screenshot(path=OUT / (prefix+'-confirmation.png'))
+
+
+def playback(page, width):
+    # Isolated player, local media events, no live account or network calls.
+    page.route('**/caso.html?id=808', lambda route: route.fulfill(
+        content_type='text/html',body="""<link rel="stylesheet" href="/css/public-narration.css">
+        <div class="case-reader-toolbar"></div><script>
+        window.obterClienteSupabase=async()=>({auth:{getSession:async()=>({data:{session:{user:{},access_token:'offline'}}})}});
+        window.fetch=async()=>({ok:true,json:async()=>({available:true,total_chunks:1,url:'offline'})});
+        window.Audio=class extends EventTarget {
+          constructor(){super();window.track=this;this.currentTime=1;this.duration=30;this.paused=true}
+          async play(){this.paused=false;this.dispatchEvent(new Event('playing'))}
+          pause(){this.paused=true;this.dispatchEvent(new Event('pause'))}
+        };
+        </script><script defer src="/js/public-narration.js"></script>"""))
+    page.goto(origin + 'caso.html?id=808')
+    button = page.locator('.public-narration-main')
+    button.click()
+    wave = page.locator('.as-wave')
+    wave.wait_for()
+    assert wave.locator('b').first.evaluate("e=>getComputedStyle(e).animationName") == ('none' if width<600 else 'as-playback')
+    page.evaluate("track.dispatchEvent(new Event('waiting'))")
+    wave.wait_for(state='hidden')
+    page.evaluate("track.dispatchEvent(new Event('playing'))")
+    wave.wait_for()
+    button.click()
+    wave.wait_for(state='hidden')
+    print('Playback OK',width)
+
+
 def check_reader_font(page, width):
     # Use a local dossier fixture without a network, authentication or production writes.
     page.route('**/js/case-tracking.js*', lambda route: route.fulfill(
@@ -265,7 +333,8 @@ def check_cards(page, mobile, path, prefix):
         # Move across the cover after layout and the previous page's hover have settled.
         page.mouse.move(1,1)
         item.hover(position={'x':55,'y':80})
-        item.hover(position={'x':85,'y':95})
+        rect = item.bounding_box()
+        page.mouse.move(rect['x']+105,rect['y']+100,steps=8)
         page.locator('#qa-catalog .as-tilting').wait_for()
         assert item.evaluate("e=>getComputedStyle(e).transform!=='none' && getComputedStyle(e,'::after').pointerEvents==='none'")
         assert image.evaluate("e=>getComputedStyle(e).translate!=='none'")
@@ -431,11 +500,18 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Server,
                         tab.goto(origin + path, wait_until='domcontentloaded')
                         check_buttons(tab, mobile, path, name)
                     if path in ('dossies.html','pericia.html','lendas.html','creepypastas.html','edicoes/index.html'):
-                        tab.goto(origin + path, wait_until='domcontentloaded')
+                        # Initialize pointer listeners with the intended preference before any deferred scripts.
+                        tab.emulate_media(reduced_motion='no-preference')
+                        tab.goto(origin + path, wait_until='load')
                         check_cards(tab, mobile, path, name)
+                    if path == 'dossies.html':
+                        tab.goto(origin + path, wait_until='domcontentloaded')
+                        feedback(tab, mobile, name)
                     print('OK', name)
                 except Exception as exc:
                     failures.append(name)
+                    import traceback
+                    traceback.print_exc()
                     print('FAIL', name, str(exc)[:1400], tab.evaluate("""() => [innerWidth,document.documentElement.scrollWidth,
                       [...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1)
                       .slice(0,6).map(e=>[e.tagName,e.className,e.getBoundingClientRect().right])]"""))
@@ -445,6 +521,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Server,
             reader = context.new_page()
             reader.set_default_timeout(5500)
             check_reader_font(reader, width)
+            playback(reader,width)
             context.close()
         browser.close()
     server.shutdown()

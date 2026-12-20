@@ -203,3 +203,20 @@ body.case-reading .case-reader-toolbar .public-narration-player{margin:2px auto 
 .public-narration-expand[hidden],.public-narration-progress[hidden]{display:none!important}
 .public-narration-progress{padding:4px 10px 9px}
 body.case-reading .case-reader-toolbar .public-narration-player{flex:0 1 500px;width:min(100%,500px);margin:2px auto!important}
+
+/* Playback indicator, independent of the audio source and volume. */
+.public-narration-icon .as-wave {display:none}
+.public-narration-player[data-audible] .public-narration-icon > i {display:none}
+.public-narration-player[data-audible] .as-wave {
+    display:flex;align-items:center;justify-content:center;gap:2px;height:20px;
+    color:var(--reader-fg,#94d7e9);
+}
+.as-wave b {width:2px;height:9px;border-radius:2px;background:currentColor}
+.as-wave b:nth-child(2) {height:16px;animation-delay:-.28s}
+.as-wave b:nth-child(3) {height:12px;animation-delay:-.45s}
+.as-wave b:nth-child(4) {height:19px;animation-delay:-.18s}
+.as-wave b:nth-child(5) {height:7px;animation-delay:-.54s}
+@media(prefers-reduced-motion:no-preference) {
+    .as-wave b {animation:as-playback .64s ease-in-out infinite alternate}
+    @keyframes as-playback {from{transform:scaleY(.28)}to{transform:scaleY(1)}}
+}
