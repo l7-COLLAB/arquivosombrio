@@ -76,6 +76,24 @@ def effects(page, mobile, path, prefix):
     if path in ('index.html','edicoes/index.html','pericia.html','atlas.html'):
         page.wait_for_timeout(250)
         page.screenshot(path=OUT / (prefix+'-floating.png'))
+    assert bar.locator('a[href="/pesquisa.html"]').is_visible()
+    if path == 'index.html':
+        page.evaluate('''() => {
+          const topic = document.createElement('section');
+          topic.id='qa-topic';
+          topic.style.cssText='display:block;height:1500px';
+          topic.innerHTML='<h2>Em análise</h2>';
+          document.querySelector('main').append(topic);
+          scrollBy(0,topic.getBoundingClientRect().top+510);
+        }''')
+        wait_until(page, "document.querySelector('#qa-topic').getBoundingClientRect().top < -450")
+        page.wait_for_timeout(150)
+        page.evaluate("scrollBy(0,-250)")
+        wait_until(page, "document.querySelector('.is-floating span')?.textContent === 'Em análise'")
+        top = bar.locator('a[href="#top"]')
+        top.tap() if mobile else top.click()
+        wait_until(page, 'scrollY === 0')
+        page.evaluate("document.querySelector('#qa-topic').remove();document.activeElement.blur()")
     if path == 'pericia.html':
         page.locator('.as-section-bar.is-floating').wait_for(state='detached', timeout=5000)
         page.evaluate("window.scrollTo(0, 520)")
@@ -325,14 +343,35 @@ def check(page, mobile, path, prefix):
     assert dialog.locator('form').evaluate("e => getComputedStyle(e,'::after').backgroundImage.includes('repeating-linear-gradient')")
     assert dialog.locator('input:focus').count() == 1
     assert dialog.locator('a:visible').count() == len(PAGES)
-    assert dialog.locator('button').bounding_box()['x'] > page.viewport_size['width'] / 2, 'close button alignment'
+    assert dialog.locator('form button').bounding_box()['x'] > page.viewport_size['width'] / 2, 'close button alignment'
     if path == 'index.html':
+        tabs = dialog.get_by_role('tab')
+        assert tabs.count() == 4
+        if mobile:
+            tabs.nth(1).tap()
+            dialog.locator('.as-info:visible').first.tap()
+        else:
+            tabs.first.focus()
+            page.keyboard.press('ArrowRight')
+            dialog.locator('a:visible').first.hover()
+        assert dialog.locator('a:visible').count() == 5
+        assert dialog.locator('.as-section-preview b').inner_text() == 'Dossiês'
+        assert tabs.nth(1).get_attribute('aria-selected') == 'true'
+        page.wait_for_timeout(260)
         page.screenshot(path=OUT / (prefix + '-dialog.png'))
+        if mobile:
+            tabs.nth(2).tap()
+        else:
+            tabs.nth(1).focus()
+            page.keyboard.press('ArrowRight')
+            dialog.locator('a[href="/lendas.html"]').focus()
+            assert dialog.locator('.as-section-preview b').inner_text() == 'Lendas'
+        assert tabs.nth(2).get_attribute('aria-selected') == 'true'
     dialog.locator('input').fill('pericia')
     assert dialog.locator('a:visible').count() == 1
     assert dialog.locator('a:visible').get_attribute('href') == '/pericia.html'
     if mobile:
-        dialog.locator('button').tap()
+        dialog.locator('form button').tap()
     else:
         page.keyboard.press('ArrowDown')
         assert dialog.locator('a:focus').count() == 1

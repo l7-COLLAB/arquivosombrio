@@ -8,10 +8,100 @@
   const links = [...dialog.querySelectorAll('a')];
   const empty = dialog.querySelector('[role=status]');
   const normalize = s => s.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  function filter() {
+  const catalog = {
+    '/': [3, 'Veja os destaques da redação e as últimas publicações.'],
+    '/dossies.html': [1, 'Acompanhe a cronologia, as provas e a investigação de cada caso.'],
+    '/garimpo.html': [1, 'Conheça casos reais em leituras mais curtas.'],
+    '/pericia.html': [1, 'Entenda como os vestígios são analisados e quais são os limites das técnicas.'],
+    '/atualizacoes.html': [1, 'Confira novos desdobramentos de casos já publicados.'],
+    '/atlas.html': [1, 'Explore a distribuição geográfica dos casos no mapa.'],
+    '/indices.html': [3, 'Localize arquivos por nome, país ou período.'],
+    '/especiais/': [2, 'Explore seleções temáticas do acervo.'],
+    '/lendas.html': [2, 'Descubra as origens e as versões de histórias populares.'],
+    '/creepypastas.html': [2, 'Leia contos de terror e ficção da internet.'],
+    '/novels.html': [2, 'Encontre histórias em série e escolha um capítulo para ler.'],
+    '/edicoes/': [2, 'Conheça os livros da editora e abra uma prévia gratuita.'],
+    '/forum.html': [3, 'Acompanhe as discussões da comunidade.'],
+    '/sugerir.html': [3, 'Envie uma pauta para avaliação da redação.'],
+    '/pesquisa.html': [3, 'Busque um tema ou nome em várias categorias.'],
+    '/meu-arquivo.html': [3, 'Entre na sua conta para consultar suas leituras e favoritos.']
+  };
+  const list = dialog.querySelector('.as-section-links');
+  const strip = document.createElement('div');
+  strip.dataset.tooltip = 'off';
+  strip.className = 'as-tabs';
+  strip.setAttribute('role','tablist');
+  strip.setAttribute('aria-label','Grupos de seções');
+  const preview = document.createElement('aside');
+  preview.className = 'as-section-preview';
+  preview.setAttribute('aria-live','polite');
+  list.before(strip, preview);
+  list.id = 'as-destinations';
+  list.setAttribute('role','tabpanel');
+  function showPreview(link) {
+    if (!link) {
+      preview.replaceChildren();
+      return;
+    }
+    const title = document.createElement('b');
+    title.textContent = link.textContent;
+    preview.replaceChildren(title, catalog[link.pathname]?.[1] || '');
+  }
+  for (const link of links) {
+    const row = document.createElement('div');
+    const info = document.createElement('button');
+    info.type = 'button';
+    info.className = 'as-info';
+    info.textContent = 'ⓘ';
+    info.setAttribute('aria-label','Prévia de ' + link.textContent);
+    link.before(row);
+    row.append(link, info);
+    link.addEventListener('pointerenter', e => {
+      if (e.pointerType !== 'touch') showPreview(link);
+    });
+    link.addEventListener('focus', () => showPreview(link));
+    info.addEventListener('click', () => showPreview(link));
+  }
+  const tabs = ['Tudo','Casos','Leituras','Mais'].map((label, i) => {
+    const tab = document.createElement('button');
+    tab.type = 'button';
+    tab.id = 'as-group-' + i;
+    tab.setAttribute('role','tab');
+    tab.setAttribute('aria-controls',list.id);
+    tab.textContent = label;
+    tab.addEventListener('click', () => select(i));
+    tab.addEventListener('keydown', e => {
+      const n = tabs.length;
+      const next = {Home:0, End:n-1, ArrowLeft:(i+n-1)%n, ArrowRight:(i+1)%n}[e.key];
+      if (!Number.isInteger(next)) return;
+      e.preventDefault();
+      select(next);
+      tabs[next].focus();
+    });
+    strip.append(tab);
+    return tab;
+  });
+  function select(group) {
+    input.value = '';
+    filter(group);
+  }
+  function filter(group = 0) {
     const query = normalize(input.value);
-    for (const link of links) link.hidden = !normalize(link.textContent).includes(query);
-    empty.hidden = links.some(link => !link.hidden);
+    strip.style.setProperty('--group',group);
+    list.setAttribute('aria-labelledby',tabs[group].id);
+    tabs.forEach((tab,i) => {
+      tab.setAttribute('aria-selected',String(group === i));
+      tab.tabIndex = group === i ? 0 : -1;
+    });
+    for (const link of links) {
+      link.parentElement.hidden = link.hidden =
+        (group !== 0 && (catalog[link.pathname]?.[0] ?? 3) !== group) ||
+        !normalize(link.textContent).includes(query);
+    }
+    const first = links.find(link => !link.hidden);
+    empty.hidden = !!first;
+    showPreview(links.find(a => !a.hidden && a.hasAttribute('aria-current')) || first);
+    list.scrollTop = 0;
   }
   function openSections() {
     input.value = '';
@@ -35,7 +125,7 @@
   trigger.hidden = false;
   if (/Mac|iPhone|iPad/.test(navigator.platform)) trigger.querySelector('kbd').textContent = '⌘ K';
   trigger.addEventListener('click', openSections);
-  input.addEventListener('input', filter);
+  input.addEventListener('input', () => filter());
   input.addEventListener('keydown', event => {
     if (event.isComposing) return;
     const first = links.find(link => !link.hidden);
@@ -61,6 +151,51 @@
 
   // Reuse the section picker. Only float it when the visitor scrolls back up.
   const island = bar.querySelector(':scope > div');
+  const label = island.querySelector('span');
+  const original = label.textContent;
+  for (const [href, name, path] of [
+    ['/', 'Início', 'M3 10L12 3L21 10V21H15V14H9V21H3Z'],
+    ['/pesquisa.html','Pesquisar','M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10M16 16L22 22'],
+    ['#top','Voltar ao topo','M12 21V4M4 12L12 4L20 12']
+  ]) {
+    const action = document.createElement('a');
+    action.className = 'as-dock-link';
+    action.href = href;
+    action.setAttribute('aria-label',name);
+    action.dataset.tooltip = name;
+    action.innerHTML = '<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="' + path + '"/></svg>';
+    if (href === '#top') action.addEventListener('click', e => {
+      e.preventDefault();
+      trigger.focus({preventScroll:true});
+      window.scrollTo({top:0,behavior:'instant'});
+    });
+    island.append(action);
+  }
+  // Track editorial blocks, ignoring invisible or empty sections.
+  let topics = [];
+  const main = document.querySelector('main');
+  function collectTopics() {
+    topics = [...main.querySelectorAll(':scope > section,section.index')].map(section => ({
+      section, heading:section.querySelector('h2'),
+      anchor:section.id && [...main.querySelectorAll('.anchors a')].find(a => a.hash === '#' + section.id)
+    })).filter(t => t.heading);
+    schedulePosition();
+  }
+  function trackTopic(limit) {
+    let current;
+    for (const item of topics) {
+      const bounds = item.section.getBoundingClientRect();
+      if (bounds.height && bounds.top <= limit && bounds.bottom > limit) current = item;
+    }
+    const title = current?.heading.textContent.trim().replace(/\s+/g,' ') || original;
+    const value = floating ? title : original;
+    if (label.textContent !== value) label.textContent = value;
+    for (const item of topics) {
+      if (!item.anchor) continue;
+      if (item === current) item.anchor.setAttribute('aria-current','location');
+      else item.anchor.removeAttribute('aria-current');
+    }
+  }
   const percent = document.createElement('small');
   percent.className = 'as-scroll-percent';
   percent.setAttribute('aria-hidden', 'true');
@@ -80,14 +215,15 @@
     clearTimeout(collapseTimer);
     if (!floating) return;
     collapseTimer = setTimeout(() => {
-      if (trigger.matches(':focus-visible') || (hoverCapable.matches && island.matches(':hover'))) return;
+      if (island.querySelector(':focus-visible') || (hoverCapable.matches && island.matches(':hover'))) return;
       floating = false;
       island.style.removeProperty('top');
       bar.classList.remove('is-floating');
+      label.textContent = original;
     }, 3000);
   }
   island.addEventListener('pointerleave', queueCollapse);
-  trigger.addEventListener('blur', queueCollapse);
+  island.addEventListener('focusout', queueCollapse);
   function updatePosition() {
     scheduled = false;
     const y = Math.max(0, scrollY);
@@ -98,7 +234,7 @@
     const headerBottom = header && ['sticky', 'fixed'].includes(getComputedStyle(header).position)
       ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
     const away = active && bar.getBoundingClientRect().bottom < headerBottom - 48;
-    const focused = trigger.matches(':focus-visible');
+    const focused = island.querySelector(':focus-visible');
     if (!away || (!focused && y > lastY + 5)) floating = false;
     else if (focused || y < lastY - 5) floating = true;
     if (Math.abs(y - lastY) > 5 || !away) lastY = y;
@@ -109,6 +245,7 @@
       island.style.removeProperty('top');
     }
     bar.classList.toggle('is-floating', floating);
+    trackTopic(headerBottom + Math.min(160, innerHeight * .25));
     queueCollapse();
     beam.hidden = !active;
     if (progress !== lastProgress) {
@@ -134,6 +271,10 @@
     layout.observe(document.body);
     layout.observe(bar);
     if (header) layout.observe(header);
+  }
+  if (main) {
+    collectTopics();
+    new MutationObserver(collectTopics).observe(main,{childList:true});
   }
   updatePosition();
 

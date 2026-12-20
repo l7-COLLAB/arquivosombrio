@@ -107,11 +107,12 @@ def add_public_sections(text, path):
     if not all(re.search(pattern, text, re.I) for pattern in (r'</head>', r'<main\b', r'</body>')):
         return text
     assets = ('<link rel="stylesheet" href="/css/public-sections.css?v=3">\n'
-              '<script src="/js/public-sections.js?v=3" defer></script>\n'
+              '<script src="/js/public-sections.js?v=4" defer></script>\n'
               '<link rel="stylesheet" href="/css/public-buttons.css?v=1">\n'
               '<link rel="stylesheet" href="/css/public-glass.css?v=1">\n'
               '<link rel="stylesheet" href="/css/public-cards.css?v=1">\n'
               '<script src="/js/public-cards.js?v=1" defer></script>\n'
+              '<link rel="stylesheet" href="/css/public-navigation.css?v=1">\n'
               '<script src="/js/public-buttons.js?v=1" defer></script>\n')
     links = []
     for filename, label in PUBLIC_SECTIONS.items():
