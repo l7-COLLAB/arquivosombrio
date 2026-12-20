@@ -197,3 +197,8 @@ body main :is(.case-card,.home-daily-card,.archive-literary-card,.novel-card,.as
   #as-sections {margin:auto auto 0;width:100%;border-radius:12px 12px 0 0;padding-bottom:max(20px,env(safe-area-inset-bottom))}
 }
 @media (max-width:380px) {.as-section-links {grid-template-columns:1fr}}
+
+/* The identification wall remains above the private dashboard. */
+#arquivo-auth-wall {overflow-y:auto;align-items:safe center}
+#arquivo-auth-wall .arquivo-auth-document {min-width:0;max-width:100%}
+#arquivo-auth-wall .as-section-bar {margin-bottom:16px;text-align:left}

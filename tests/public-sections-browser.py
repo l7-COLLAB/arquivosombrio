@@ -35,6 +35,10 @@ class Server(http.server.SimpleHTTPRequestHandler):
 def check(page, mobile, path, prefix):
     page.goto(origin + path, wait_until='domcontentloaded')
     button = page.locator('.as-section-bar button')
+    if path == 'meu-arquivo.html':
+        page.locator('#arquivo-auth-wall').wait_for(state='visible')
+        page.locator('#arquivo-auth-wall .as-section-bar').wait_for(state='visible')
+        assert page.locator('#arquivo-auth-wall a[href="index.html?login=1"]').is_visible()
     button.wait_for(state='visible')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), 'overflow before opening'
     assert page.locator('.as-section-bar').evaluate("e => getComputedStyle(e).backgroundColor !== 'rgba(0, 0, 0, 0)'")
@@ -97,7 +101,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Server,
                     print('OK', name)
                 except Exception as exc:
                     failures.append(name)
-                    print('FAIL', name, str(exc)[:450], tab.evaluate("""() => [innerWidth,document.documentElement.scrollWidth,
+                    print('FAIL', name, str(exc)[:1400], tab.evaluate("""() => [innerWidth,document.documentElement.scrollWidth,
                       [...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1)
                       .slice(0,6).map(e=>[e.tagName,e.className,e.getBoundingClientRect().right])]"""))
                     tab.screenshot(path=OUT / (name + '-failure.png'))

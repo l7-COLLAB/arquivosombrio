@@ -19,6 +19,19 @@
     dialog.showModal();
     input.focus();
   }
+  // Keep navigation in the visible login panel while the personal area is locked.
+  const wall = document.getElementById('arquivo-auth-wall');
+  const panel = wall?.querySelector('.arquivo-auth-document');
+  if (panel) {
+    const anchor = document.createComment('Navegação do acervo');
+    bar.before(anchor);
+    function placeNavigation() {
+      if (wall.hidden) anchor.after(bar);
+      else panel.prepend(bar);
+    }
+    new MutationObserver(placeNavigation).observe(wall, { attributes: true, attributeFilter: ['hidden'] });
+    placeNavigation();
+  }
   trigger.hidden = false;
   if (/Mac|iPhone|iPad/.test(navigator.platform)) trigger.querySelector('kbd').textContent = '⌘ K';
   trigger.addEventListener('click', openSections);
