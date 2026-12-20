@@ -310,3 +310,11 @@ body:has([data-as-catalog]):not(:has(:is(#daily-case-detail,#literary-detail):no
   body:has([data-as-catalog])::before,.as-trace {display:none!important}
 }
 @media print {.as-section-bar {display:none}}
+
+/* Match the dossier reader's default only in narrative text. */
+body .daily-reader :is(.daily-reader-lead,.daily-reader-text,.daily-reader-documental,.daily-reader-official),
+body .forensic-detail :is(header > p,.forensic-detail-content p,.forensic-detail-content li),
+body .archive-literary-detail :is(.archive-literary-body,.archive-literary-detail-subtitle,.archive-literary-items p,.archive-literary-note p),
+body.updates-page .entries .entry :is(.summary,.context) {
+  font-family:var(--reader-font, Georgia, "Times New Roman", serif);
+}

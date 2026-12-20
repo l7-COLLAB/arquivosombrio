@@ -167,6 +167,36 @@ def check_buttons(page, mobile, path, prefix):
         page.wait_for_url(origin + 'dossies.html*', wait_until='domcontentloaded')
 
 
+def check_reader_font(page, width):
+    # Use a local dossier fixture without a network, authentication or production writes.
+    page.route('**/js/case-tracking.js*', lambda route: route.fulfill(
+        content_type='application/javascript', body=''))
+    page.route('**/data/caso.js*', lambda route: route.fulfill(
+        content_type='application/javascript',
+        body="""const casosArquivo=[{id:103,titulo:'Teste de leitura',historia:'<p>Texto para leitura.</p>'}];"""))
+    key = 'arquivo_sombrio_preferencias_leitura_v2'
+    page.goto(origin + 'caso.html?id=103', wait_until='domcontentloaded')
+    paragraph = page.locator('#caso-historia p').first
+
+    def family():
+        page.locator('body.case-reading').wait_for(state='attached')
+        return paragraph.evaluate("e=>getComputedStyle(e).fontFamily.split(',')[0].trim()")
+
+    assert family() == 'Georgia', family()
+    page.screenshot(path=OUT / f'{width}-leitura.png')
+    page.evaluate("""key=>localStorage.setItem(key,JSON.stringify({
+        fonte:'verdana',tema:'papel',tamanho:21,espaco:1.8
+    }))""", key)
+    page.reload(wait_until='domcontentloaded')
+    assert family() == 'Verdana'
+    assert paragraph.evaluate("e=>getComputedStyle(e).fontSize") == '21px'
+    page.evaluate("key=>localStorage.setItem(key,JSON.stringify({fonte:'invalid'}))", key)
+    page.reload(wait_until='domcontentloaded')
+    assert family() == 'Georgia'
+    page.evaluate("key=>localStorage.removeItem(key)", key)
+    print('Reader fonts OK', width)
+
+
 def check(page, mobile, path, prefix):
     page.goto(origin + path, wait_until='domcontentloaded')
     button = page.locator('.as-section-bar button')
@@ -275,6 +305,9 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Server,
                     tab.screenshot(path=OUT / (name + '-failure.png'))
                 finally:
                     tab.close()
+            reader = context.new_page()
+            reader.set_default_timeout(5500)
+            check_reader_font(reader, width)
             context.close()
         browser.close()
     server.shutdown()

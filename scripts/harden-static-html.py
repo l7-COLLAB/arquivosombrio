@@ -106,7 +106,7 @@ def add_public_sections(text, path):
         return text
     if not all(re.search(pattern, text, re.I) for pattern in (r'</head>', r'<main\b', r'</body>')):
         return text
-    assets = ('<link rel="stylesheet" href="/css/public-sections.css?v=2">\n'
+    assets = ('<link rel="stylesheet" href="/css/public-sections.css?v=3">\n'
               '<script src="/js/public-sections.js?v=3" defer></script>\n'
               '<link rel="stylesheet" href="/css/public-buttons.css?v=1">\n'
               '<link rel="stylesheet" href="/css/public-glass.css?v=1">\n'
