@@ -10,6 +10,8 @@ on:
       - 'js/public-buttons.js'
       - 'css/public-buttons.css'
       - 'css/public-glass.css'
+      - 'css/public-cards.css'
+      - 'js/public-cards.js'
       - 'tests/public-sections-browser.py'
       - '.github/workflows/qa-public-sections.yml'
 permissions:
