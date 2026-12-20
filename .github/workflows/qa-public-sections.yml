@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'scripts/harden-static-html.py'
+      - 'caso.html'
+      - 'js/caso.js'
       - 'css/public-sections.css'
       - 'js/public-sections.js'
       - 'js/public-buttons.js'

@@ -3498,7 +3498,7 @@ function validarPreferenciasLeitura(valor) {
                 preferencias.fonte
             )
                 ? preferencias.fonte
-                : "verdana",
+                : "georgia",
 
         tamanho:
             Number.isFinite(
