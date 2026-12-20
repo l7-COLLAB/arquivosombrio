@@ -268,6 +268,8 @@ def check_cards(page, mobile, path, prefix):
         assert dialog.locator('h2').inner_text() == 'Ficha de teste'
         assert dialog.locator('a').evaluate('e=>e.href') == url
         assert dialog.evaluate('e=>e.scrollWidth <= e.clientWidth+1')
+        dialog.evaluate("async e=>{await Promise.all(e.getAnimations().map(a=>a.finished));await e.querySelector('img').decode()}")
+        assert dialog.evaluate("e=>getComputedStyle(e).opacity === '1'")
         page.screenshot(path=OUT / (prefix+'-expanded.png'))
         if mobile:
             dialog.locator('button').tap()
@@ -277,10 +279,13 @@ def check_cards(page, mobile, path, prefix):
         assert item.locator('.content-favorite-button').count()==1
     else:
         link = item
+    destination = link.evaluate('e=>e.href')
+    assert '991002' in destination
     if mobile:
-        link.tap(trial=True)
+        link.tap()
     else:
-        link.click(trial=True)
+        link.click()
+    page.wait_for_url(destination, wait_until='domcontentloaded')
 
 
 def check(page, mobile, path, prefix):
