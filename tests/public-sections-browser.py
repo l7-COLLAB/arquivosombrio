@@ -197,6 +197,97 @@ def check_reader_font(page, width):
     print('Reader fonts OK', width)
 
 
+def check_cards(page, mobile, path, prefix):
+    page.emulate_media(reduced_motion='no-preference')
+    if path == 'edicoes/index.html':
+        books = page.locator('[data-flip-card]')
+        assert books.count() == 2
+        for i, slug in enumerate(['os-dias-de-outubro', 'fora-da-planta']):
+            book = books.nth(i)
+            if mobile:
+                book.locator('[data-flip-open]').tap()
+            else:
+                book.locator('[data-flip-open]').press('Enter')
+            book.locator('[data-flip-back][aria-hidden="false"]').wait_for()
+            assert book.locator('.flip-livro-buy').get_attribute('href') == './leitura-online.html?comprar=' + slug
+            assert book.locator('.flip-livro-preview').get_attribute('href') == './ler-' + slug + '.html'
+            page.wait_for_timeout(750)
+            for selector in ['.flip-livro-preview', '.flip-livro-buy']:
+                target = book.locator(selector)
+                if mobile:
+                    target.tap(trial=True)
+                else:
+                    target.click(trial=True)
+            if mobile:
+                book.locator('[data-flip-close]').tap()
+            else:
+                page.keyboard.press('Escape')
+            book.locator('[data-flip-front][aria-hidden="false"]').wait_for()
+        return
+    # Exercise delayed catalog rendering using the actual site card builders.
+    is_case = path in ('dossies.html','pericia.html')
+    page.evaluate("""path => {
+        const entry = {id: 991002, titulo: 'Ficha de teste', resumo:'Resumo de leitura. '.repeat(15),
+            imagem: '/imagem-compartilhamento.jpg', imagem_capa:'/imagem-compartilhamento.jpg', ano:'2026',local:'Brasil'};
+        const section = document.createElement('section');
+        section.id='qa-catalog';
+        section.style.cssText='width:88%;max-width:890px;margin:100px auto 110vh';
+        const main = document.querySelector('main');
+        main.prepend(section);
+        if (path === 'dossies.html') section.innerHTML=criarCardCaso(entry);
+        else if (path === 'pericia.html') section.innerHTML=criarCardPericia(entry);
+        else section.innerHTML=card(entry);
+    }""",path)
+    item = page.locator('#qa-catalog > :first-child')
+    item.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+    image = item.locator('img').first
+    assert image.evaluate("async e=>{await e.decode();return e.naturalWidth>0}")
+    if not mobile:
+        item.hover(position={'x':30,'y':65})
+        page.locator('#qa-catalog .as-tilting').wait_for()
+        assert item.evaluate("e=>getComputedStyle(e).transform!=='none' && getComputedStyle(e,'::after').pointerEvents==='none'")
+        assert image.evaluate("e=>getComputedStyle(e).translate!=='none'")
+        if not is_case:
+            assert item.locator('.as-cipher').is_visible()
+        page.wait_for_timeout(320)
+        page.screenshot(path=OUT / (prefix+'-tilt.png'))
+        page.emulate_media(reduced_motion='reduce')
+        page.locator('#qa-catalog .as-tilting').wait_for(state='detached')
+    else:
+        assert not page.locator('#qa-catalog .as-tilting').count()
+    if is_case:
+        link = item.locator('.case-card-link')
+        url = link.evaluate('e=>e.href')
+        expand = item.locator('.as-expand')
+        if mobile:
+            expand.tap()
+        else:
+            expand.press('Enter')
+        dialog = page.locator('#as-card-preview')
+        dialog.wait_for()
+        assert dialog.locator('h2').inner_text() == 'Ficha de teste'
+        assert dialog.locator('a').evaluate('e=>e.href') == url
+        assert dialog.evaluate('e=>e.scrollWidth <= e.clientWidth+1')
+        dialog.evaluate("async e=>{await Promise.all(e.getAnimations().map(a=>a.finished));await e.querySelector('img').decode()}")
+        assert dialog.evaluate("e=>getComputedStyle(e).opacity === '1'")
+        page.screenshot(path=OUT / (prefix+'-expanded.png'))
+        if mobile:
+            dialog.locator('button').tap()
+        else:
+            page.keyboard.press('Escape')
+        dialog.wait_for(state='hidden')
+        assert item.locator('.content-favorite-button').count()==1
+    else:
+        link = item
+    destination = link.evaluate('e=>e.href')
+    assert '991002' in destination
+    if mobile:
+        link.tap()
+    else:
+        link.click()
+    page.wait_for_url(destination, wait_until='domcontentloaded')
+
+
 def check(page, mobile, path, prefix):
     page.goto(origin + path, wait_until='domcontentloaded')
     button = page.locator('.as-section-bar button')
@@ -296,6 +387,9 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Server,
                     if path in ('index.html','dossies.html','edicoes/index.html','atlas.html'):
                         tab.goto(origin + path, wait_until='domcontentloaded')
                         check_buttons(tab, mobile, path, name)
+                    if path in ('dossies.html','pericia.html','lendas.html','creepypastas.html','edicoes/index.html'):
+                        tab.goto(origin + path, wait_until='domcontentloaded')
+                        check_cards(tab, mobile, path, name)
                     print('OK', name)
                 except Exception as exc:
                     failures.append(name)

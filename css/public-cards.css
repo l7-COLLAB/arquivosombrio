@@ -1,0 +1,137 @@
+/* Keep the preview control separate from both the article link and bookmark. */
+main article.case-card:has(> .as-expand) > .case-card-link {height:auto}
+main .case-card > .as-expand {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  width:100%;
+  min-height:44px;
+  margin:0;
+  border:0;
+  border-top:1px solid var(--catalog-rule);
+  border-radius:0;
+  color:var(--catalog-ice);
+  background:#111515;
+  cursor:pointer;
+  font:600 12px/1.3 "DM Mono",monospace;
+  letter-spacing:.04em;
+}
+main .case-card > .as-expand::before {
+  content:"";
+  width:13px;
+  height:13px;
+  background:linear-gradient(currentColor,currentColor) top left,
+    linear-gradient(currentColor,currentColor) top left,
+    linear-gradient(currentColor,currentColor) bottom right,
+    linear-gradient(currentColor,currentColor) bottom right;
+  background-size:6px 2px,2px 6px,6px 2px,2px 6px;
+  background-repeat:no-repeat;
+}
+main .case-card > .as-expand:is(:hover,:focus-visible) {background:#19262a;color:white;outline-offset:-3px}
+html:has(#as-card-preview[open]) {overflow:hidden}
+#as-card-preview {
+  width:min(870px,94vw);
+  max-height:88dvh;
+  margin:auto;
+  padding:0;
+  background:#141210;
+  color:var(--catalog-paper);
+  border:1px solid #514941;
+  border-top:3px solid var(--catalog-signal);
+  border-radius:10px;
+  box-shadow:0 24px 72px #000b;
+  overflow:auto;
+  overscroll-behavior:contain;
+}
+#as-card-preview::backdrop {background:#050403d9}
+#as-card-preview > button {
+  position:sticky;
+  top:4px;
+  z-index:2;
+  display:block;
+  margin:4px 4px -48px auto;
+  width:44px;
+  height:44px;
+  background:#151310;
+  border:1px solid #594f43;
+  border-radius:50%;
+  color:var(--catalog-tape);
+  cursor:pointer;
+  font:26px Arial,sans-serif;
+}
+#as-card-preview :focus-visible {outline:2px solid var(--catalog-ice);outline-offset:1px}
+.as-preview-layout {display:flex;align-items:stretch}
+#as-card-preview figure {margin:0;background:#090807;flex:0 0 36%;min-width:0}
+#as-card-preview figure:not([hidden]) {display:grid;place-items:center}
+#as-card-preview img {width:100%;height:auto;max-height:70dvh;object-fit:contain}
+.as-preview-copy {padding:54px clamp(18px,4vw,42px) 32px;min-width:0;overflow-wrap:anywhere}
+.as-preview-copy small,.as-preview-meta {font:12px/1.6 "DM Mono",monospace;color:var(--catalog-ice)}
+.as-preview-copy small {color:var(--catalog-tape);letter-spacing:.08em;text-transform:uppercase}
+#as-card-preview h2 {margin:12px 0;color:inherit;font:600 clamp(24px,3vw,34px)/1.2 Georgia,serif}
+#as-card-preview p {margin:20px 0;font:17px/1.65 Georgia,serif;color:var(--catalog-paper)}
+#as-card-preview a {display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:#901922;color:white;font:600 14px Arial,sans-serif;text-decoration:none;border-radius:4px}
+@media(max-width:640px){
+  .as-preview-layout {flex-direction:column}
+  #as-card-preview figure {flex:auto}
+  #as-card-preview img {max-height:29dvh}
+  .as-preview-copy {padding:24px 18px}
+  #as-card-preview a {display:flex;justify-content:center}
+  #as-card-preview figure[hidden] + .as-preview-copy {padding-top:54px}
+}
+.archive-literary-card-media {position:relative}
+.as-cipher {display:none}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  /* Tilt in place without replacing the transform used by the book flip. */
+  main :is(.case-card,.archive-literary-card,.home-daily-card,.novel-card,.collage-cover).as-tilting {
+    rotate:x var(--as-rx);
+  }
+  body main :is(.case-card,.home-daily-card,.archive-literary-card,.novel-card,.collage-cover).as-tilting {
+    transform:perspective(1100px) rotateY(var(--as-ry)) !important;
+    transition:transform .14s ease-out,rotate .14s ease-out;
+  }
+  main :is(.case-card,.archive-literary-card,.home-daily-card,.novel-card,.collage-cover).as-tilting::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    border-radius:inherit;
+    background:radial-gradient(ellipse 40% 100% at var(--as-gx) var(--as-gy),#fff9dd1a,transparent 90%);
+    box-shadow:inset 0 1px #e8f9ff42;
+    z-index:1;
+  }
+  main .as-tilting :is(.card-image,.archive-literary-card-media) img {
+    translate:var(--as-dx) var(--as-dy);
+    scale:1.065;
+  }
+  main :is(.card-image,.archive-literary-card-media) img {
+    transition:translate .2s ease-out,scale .2s ease-out,transform .3s ease,filter .3s ease;
+  }
+  .as-cipher::before {content:attr(data-pattern)}
+  .archive-literary-card.as-tilting .as-cipher {
+    display:block;
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    word-break:break-all;
+    overflow:hidden;
+    color:#bbebf7;
+    background:#060b1099;
+    font:12px/1.25 monospace;
+    letter-spacing:3px;
+    mask-image:radial-gradient(ellipse 52% 70% at var(--as-gx) var(--as-gy),#000c,transparent);
+  }
+}
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  #as-card-preview[open] {animation:as-expand-in .2s ease-out}
+  @keyframes as-expand-in {from{opacity:.3;transform:translateY(10px) scale(.975)}}
+  .flip-livro-front::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    border-radius:inherit;
+    background:linear-gradient(116deg,transparent 36%,#fff4dc13 47%,#fff5e725 50%,transparent 63%) 110% 0/320% 100% no-repeat;
+  }
+  .flip-livro-front:focus-within::after,.flip-livro-front:active::after {background-position:-10% 0;transition:background-position .72s ease}
+}
