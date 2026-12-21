@@ -54,3 +54,48 @@
   .as-dock-link svg {transition:transform .18s ease}
   .as-dock-link:is(:hover,:focus-visible) svg {transform:translateY(-2px) scale(1.18)}
 }
+
+/* Only retire the old menus after the accessible picker is ready. */
+body.as-single-nav :is(.nav-menu,#menu-toggle,#sidebar-menu),
+body.as-single-nav :is(header.main-header,header.as-search-header,header.topbar,header.novel-top,header.masthead):not(:has(#arquivo-view-back:not([hidden]))),
+body.as-single-nav:has([data-as-catalog="indices.html"]) > header {
+  display:none!important;
+}
+.as-section-bar .as-wordmark {display:none}
+.as-single-nav .as-section-bar:not(.is-floating) > div {
+  width:min(520px,100% - 20px);
+  padding:0 6px 0 18px;
+  gap:6px;
+}
+.as-single-nav .as-section-bar:not(.is-floating) .as-wordmark {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:start;
+  flex:none;
+  min-height:44px;
+  color:var(--catalog-paper);
+  font:700 12px/1.08 Georgia,serif;
+  letter-spacing:.09em;
+  text-decoration:none;
+}
+.as-section-bar .as-wordmark strong {color:#ff6969;font:inherit}
+.as-single-nav .as-section-bar:not(.is-floating) span {
+  margin-inline:clamp(2px,1vw,12px) auto;
+  min-width:0;
+}
+.as-single-nav .as-section-bar:not(.is-floating) a.as-dock-link[href="/pesquisa.html"] {
+  display:grid;place-items:center;flex:0 0 44px;height:44px;
+  color:var(--catalog-paper);border-radius:50%;
+}
+.as-single-nav .as-section-bar a.as-dock-link[href="/pesquisa.html"]:is(:hover,:focus-visible) {
+  color:var(--catalog-ice);background:#94d7e91c;
+}
+@media(max-width:460px) {
+  .as-single-nav .as-section-bar:not(.is-floating) > div {padding-left:13px;gap:2px}
+  .as-single-nav .as-section-bar:not(.is-floating) span {font-size:10px;gap:6px}
+  .as-single-nav .as-section-bar:not(.is-floating) .as-wordmark {font-size:10px;margin-right:5px}
+}
+@media(max-width:350px) {
+  .as-single-nav .as-section-bar:not(.is-floating) span::before {display:none}
+}
