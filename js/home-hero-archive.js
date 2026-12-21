@@ -108,6 +108,6 @@
   // O índice público é inserido no head pelo processo de publicação.
   const schedule = () => window.requestIdleCallback
     ? requestIdleCallback(start, {timeout:1200}) : setTimeout(start, 100);
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", schedule, {once:true});
+  if (!window.ArquivoListagens && document.readyState !== "complete") document.addEventListener("DOMContentLoaded", schedule, {once:true});
   else schedule();
 })();

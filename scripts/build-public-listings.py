@@ -155,7 +155,7 @@ def prepare(site, datasets):
                 html = replace_contents(html, 'contador-casos', str(len(rows)))
                 html = replace_contents(html, 'contador-texto', 'dossiê encontrado' if len(rows) == 1 else 'dossiês encontrados')
         payload = json.dumps(snapshot, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026')
-        head = '<script type="application/json" id="as-public-listings">' + payload + '</script>\n<script src="/js/public-listings.js?v=1"></script>\n'
+        head = '<script type="application/json" id="as-public-listings">' + payload + '</script>\n<script src="/js/public-listings.js?v=1" defer></script>\n'
         head += '<noscript><style>.archive-search-panel,.archive-literary-search,.archive-quick-filters,.archive-results-bar .active-filter-indicator{display:none!important}</style></noscript>\n'
         if html.count('</head>') != 1:
             raise ValueError('Cabeçalho inválido: ' + filename)

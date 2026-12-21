@@ -29,7 +29,7 @@ class PublicListings(TestCase):
     def test_real_templates_have_complete_readable_grids_and_matching_counts(self):
         edits = listing.prepare(ROOT, self.data)
         self.assertEqual(len(edits), 7)
-        for filename, ident in [('index.html','grid-casos'), ('dossies.html','grid-casos'), ('pericia.html','grid-casos'), ('forum.html','grid-casos'), ('garimpo.html','daily-archive-grid'), ('lendas.html','literary-grid'), ('creepypastas.html','literary-grid')]:
+        for filename, ident in [('index.html','grid-casos'), ('dossies.html','grid-casos'), ('pericia.html','grid-forense'), ('garimpo.html','daily-archive-grid'), ('lendas.html','literary-grid'), ('creepypastas.html','literary-grid')]:
             html = edits[filename]
             start, end = listing.ElementSpan(html, ident).spans[0]
             doc = Parsed(html[start:end])
@@ -41,7 +41,7 @@ class PublicListings(TestCase):
             if ident == 'grid-casos':
                 a,b=listing.ElementSpan(html,'contador-casos').spans[0]
                 self.assertEqual(html[a:b], '12')
-        for filename in ('index.html', 'dossies.html', 'pericia.html', 'forum.html'):
+        for filename in ('index.html',):
             html = edits[filename]
             for ident, count in (('home-daily-feed', 6), ('grid-forense', 12)):
                 a, b = listing.ElementSpan(html, ident).spans[0]
@@ -50,6 +50,32 @@ class PublicListings(TestCase):
                 self.assertTrue(all(link.startswith('/arquivo/') for link in parsed.links))
                 self.assertTrue(all('alt' in img and 'width' in img and 'height' in img for img in parsed.images))
             self.assertEqual(json.loads(html[listing.ElementSpan(html, 'as-public-listings').spans[0][0]:listing.ElementSpan(html, 'as-public-listings').spans[0][1]])['pericias'][0]['__static_url'], '/arquivo/pericia-12.html')
+    def test_hidden_collections_are_not_downloaded(self):
+        edits = listing.prepare(ROOT, self.data)
+        for page, tables in [('dossies.html', {'Casos'}), ('pericia.html', {'pericias'}), ('forum.html', set())]:
+            html = edits[page]
+            a,b = listing.ElementSpan(html, 'as-public-listings').spans[0]
+            self.assertEqual(set(json.loads(html[a:b])), tables)
+            for table, ident in [('Casos','grid-casos'), ('pericias','grid-forense'), ('casos_diarios','home-daily-feed')]:
+                if table not in tables:
+                    a,b = listing.ElementSpan(html, ident).spans[0]
+                    self.assertEqual(Parsed(html[a:b]).images, [])
+    def test_thumbnails_only_substitute_the_exact_source_in_cards(self):
+        from tempfile import TemporaryDirectory
+        from shutil import copyfile
+        with TemporaryDirectory() as directory:
+            site = Path(directory)
+            for name in listing.prepare(ROOT, self.data):
+                copyfile(ROOT/name, site/name)
+            (site/'assets/thumbs').mkdir(parents=True)
+            src = "https://example.org/photo.jpg"
+            name = listing.hashlib.sha256(src.encode()).hexdigest()[:16]
+            (site/f'assets/thumbs/{name}.webp').touch()
+            self.data['Casos'] = [row(1, imagem=src), row(2, imagem=src+'?v=2')]
+            page = listing.prepare(site,self.data)['dossies.html']
+            a,b = listing.ElementSpan(page,'grid-casos').spans[0]
+            self.assertEqual({i['src'] for i in Parsed(page[a:b]).images}, {src+'?v=2',f'/assets/thumbs/{name}.webp'})
+            self.assertEqual(self.data['Casos'][0]['imagem'],src)
     def test_excludes_other_editorias_without_deleting_their_articles(self):
         rows=[row(1),row(2),row(3)]
         rows[1]['categoria']='PERÍCIA FORENSE';rows[2]['categoria']='ESPECIAL HALLOWEEN'
