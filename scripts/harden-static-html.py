@@ -116,6 +116,8 @@ def add_public_sections(text, path):
               '<link rel="stylesheet" href="/css/public-navigation.css?v=1">\n'
               '<link rel="stylesheet" href="/css/public-feedback.css?v=1">\n'
               '<script src="/js/public-feedback.js?v=1" defer></script>\n'
+              '<link rel="stylesheet" href="/css/public-cinema.css?v=1">\n'
+              '<script src="/js/public-cinema.js?v=1" defer></script>\n'
               '<script src="/js/public-buttons.js?v=1" defer></script>\n')
     links = []
     for filename, label in PUBLIC_SECTIONS.items():

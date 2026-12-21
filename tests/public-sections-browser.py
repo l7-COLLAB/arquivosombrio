@@ -318,6 +318,7 @@ def check_reader_font(page, width):
         return paragraph.evaluate("e=>getComputedStyle(e).fontFamily.split(',')[0].trim()")
 
     assert family() == 'Georgia', family()
+    assert page.locator('.as-cinema').count()==0
     page.screenshot(path=OUT / f'{width}-leitura.png')
     check_reading_motion(page,width)
     page.evaluate("""key=>localStorage.setItem(key,JSON.stringify({
@@ -428,6 +429,38 @@ def check_cards(page, mobile, path, prefix):
     page.wait_for_url(destination, wait_until='domcontentloaded')
 
 
+def check_cinema(page, mobile, path, prefix):
+    layer = page.locator('.as-cinema')
+    layer.wait_for(state='attached')
+    assert layer.count()==1
+    assert layer.evaluate("e=>e.inert && e.getAttribute('aria-hidden')==='true' && getComputedStyle(e).pointerEvents==='none'")
+    if path=='meu-arquivo.html':
+        assert layer.is_hidden()
+        return
+    assert layer.is_visible(), path
+    assert layer.evaluate('e=>e.offsetHeight<=465 && e.offsetWidth<=innerWidth+2')
+    if path in ('lendas.html','creepypastas.html','pericia.html','dossies.html'):
+        iris=layer.locator('.as-iris')
+        assert iris.evaluate("e=>getComputedStyle(e).animationName") == ('none' if mobile else 'as-negative')
+        if mobile:
+            assert layer.locator('canvas').count()==0
+        else:
+            page.wait_for_timeout(1300)
+        if path in ('lendas.html','creepypastas.html'):
+            print('Scene', prefix, 'WebGL' if layer.locator('canvas').count() else 'SVG')
+            assert layer.locator('svg').is_visible()
+        elif not mobile:
+            box=layer.bounding_box()
+            page.mouse.move(box['x']+box['width']*.7,box['y']+box['height']*.25)
+            wait_until(page,"document.querySelector('.as-cinema').style.getPropertyValue('--cx')!==''")
+        page.screenshot(path=OUT / (prefix+'-cinema.png'))
+        page.emulate_media(contrast='more')
+        layer.wait_for(state='hidden')
+        page.emulate_media(contrast='no-preference')
+    if path in ('lendas.html','creepypastas.html'):
+        assert not layer.locator('canvas').count()
+
+
 def check(page, mobile, path, prefix):
     page.goto(origin + path, wait_until='domcontentloaded')
     button = page.locator('.as-section-bar button')
@@ -436,6 +469,7 @@ def check(page, mobile, path, prefix):
         page.locator('#arquivo-auth-wall .as-section-bar').wait_for(state='visible')
         assert page.locator('#arquivo-auth-wall a[href="index.html?login=1"]').is_visible()
     button.wait_for(state='visible')
+    check_cinema(page,mobile,path,prefix)
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), 'overflow before opening'
     assert page.locator('.as-section-bar').evaluate("e => getComputedStyle(e).backgroundColor !== 'rgba(0, 0, 0, 0)'")
     page.screenshot(path=OUT / (prefix + '.png'))
