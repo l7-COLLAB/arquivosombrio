@@ -57,20 +57,23 @@ jobs:
             for w in (1440,390):
               p=b.new_page(viewport={'width':w,'height':844},is_mobile=w<600,has_touch=w<600)
               p.add_init_script("""window.timingQA={long:[],lcp:0};new PerformanceObserver(l=>l.getEntries().forEach(e=>timingQA.long.push(Math.round(e.duration)))).observe({type:'longtask'});new PerformanceObserver(l=>l.getEntries().forEach(e=>timingQA.lcp=Math.round(e.startTime))).observe({type:'largest-contentful-paint'})""")
-              for path in ('','dossies.html',''):
+              p.on('requestfinished',lambda r:req.append(r))
+              for path in ('','dossies.html','pericia.html','lendas.html'):
                 req=[]
-                p.on('requestfinished',lambda r:req.append(r))
+
                 try:
                   resp=p.goto('https://arquivosombrio.net.br/'+path,wait_until='domcontentloaded',timeout=25000)
-                  p.wait_for_timeout(4500)
+                  p.wait_for_timeout(4800)
                   print('PERF',w,path or 'home',resp.status,p.evaluate("""()=>[performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd,timingQA,performance.getEntriesByType('paint').map(e=>e.startTime),!!navigator.serviceWorker.controller,document.images.length]"""))
                   stats=[]
                   for r in req:
                     try:
                       u=urlsplit(r.url)
-                      stats.append((r.sizes()['responseBodySize'],u.path[:55] if r.resource_type!='image' else 'image',r.response().status,r.resource_type))
+                      stats.append((max(0,r.sizes()['responseBodySize']),u.netloc+u.path[:170],r.response().status,r.resource_type))
                     except Exception: pass
-                  print('WEIGHT',len(stats),sum(x[0] for x in stats),sorted(stats,reverse=True)[:8])
+                  print('WEIGHT',len(stats),sum(x[0] for x in stats),sorted(stats,reverse=True)[:4])
+                  print('IMGS',[(a,b) for a,b,c,d in stats if d=='image' and a>90000])
+                  print('SRC',p.evaluate('''()=>[...new Set([...document.images].filter(i=>i.naturalWidth>1000).map(i=>[i.parentNode.className,i.naturalWidth,i.src.split('?')[0].slice(-85)].join('|')))].slice(0,30)'''))
                   print('DATA',[(a,b,c) for a,b,c,d in stats if '/rest/' in b][:32])
                 except Exception as e: print('PERF error',type(e).__name__)
               p.close()
