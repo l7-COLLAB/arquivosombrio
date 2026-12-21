@@ -15,7 +15,7 @@ class PublicSections(unittest.TestCase):
                 output = inject(source, path)
                 self.assertEqual(inject(output, path), output)
                 output = build['harden_html'](build['add_global_tooltip'](output))
-                for asset in ('public-access.css', 'public-access.js', 'public-cinema.css', 'public-cinema.js', 'public-feedback.css', 'public-feedback.js', 'public-navigation.css', 'public-cards.css', 'public-cards.js', 'public-glass.css', 'public-buttons.js', 'public-buttons.css', 'public-sections.js', 'public-sections.css', 'global-tooltip.js'):
+                for asset in ('public-type.js', 'public-type.css', 'public-access.css', 'public-access.js', 'public-cinema.css', 'public-cinema.js', 'public-feedback.css', 'public-feedback.js', 'public-navigation.css', 'public-cards.css', 'public-cards.js', 'public-glass.css', 'public-buttons.js', 'public-buttons.css', 'public-sections.js', 'public-sections.css', 'global-tooltip.js'):
                     self.assertEqual(output.count(asset), 1)
                     self.assertLess(output.index('Content-Security-Policy'), output.index(asset))
                 self.assertEqual(output.count('data-as-catalog='), 1)

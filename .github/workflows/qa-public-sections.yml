@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'js/public-access.js'
+      - 'js/public-type.js'
+      - 'css/public-type.css'
       - 'css/public-access.css'
       - 'tests/test_public_sections.py'
       - 'css/public-cinema.css'
