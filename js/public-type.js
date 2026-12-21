@@ -26,6 +26,21 @@
   const [selector, effect, number] = openings[page];
   const title = document.querySelector(selector);
   if (!title) return;
+  // Share controls can wrap the heading after load, independently of its kicker.
+  const labels = {
+    'dossies.html':'#casos .archive-list-heading .section-eyebrow',
+    'pericia.html':'#forense .forensic-editorial-header .section-eyebrow',
+    'garimpo.html':'.garimpo-edition-title .section-eyebrow',
+    'atualizacoes.html':'.garimpo-edition-title .section-eyebrow',
+    'lendas.html':'#literary-list-section .archive-literary-eyebrow',
+    'creepypastas.html':'#literary-list-section .archive-literary-eyebrow',
+    'indices.html':'main.wrap .kicker',
+    'forum.html':'#forum .section-header .section-eyebrow',
+    'sugerir.html':'#sugestoes .suggestion-copy .section-eyebrow',
+    'novels.html':'.novel-section-head div > span',
+    'pesquisa.html':'.as-search-hero .as-search-kicker',
+    'meu-arquivo.html':'.arquivo-hero .arquivo-eyebrow'
+  };
   const tags = [];
   let timer;
   function finish() {
@@ -59,9 +74,9 @@
         if (mode === 'decode' || tag.dataset.fx === 'flap') {
           const cover = document.createElement('as-code');
           cover.setAttribute('aria-hidden','true');
-          const alphabet = mode === 'decode' ? 'K7X03R8SV29' : '73915';
+          const alphabet = 'K7X03R8SV29';
           for (let frame=0;frame<3;frame++) {
-            cover.dataset['frame'+frame] = Array.from(part,(_,j)=>alphabet[(frame*3+j*5+i)%alphabet.length]).join('');
+            cover.dataset['frame'+frame] = mode === 'number' ? part : Array.from(part,(_,j)=>alphabet[(frame*3+j*5+i)%alphabet.length]).join('');
           }
           tag.append(cover);
         }
@@ -75,7 +90,7 @@
     if (!entries.some(entry=>entry.isIntersecting)) return;
     observer.disconnect();
     if (quiet()) return finish();
-    const label = title.parentElement.querySelector('.section-eyebrow,.archive-literary-eyebrow,.kicker,.as-search-kicker,.arquivo-eyebrow');
+    const label = labels[page] && document.querySelector(labels[page]);
     words(title, title.matches('h1,h2') ? 'split' : effect);
     words(label, effect);
     if (number) words(document.querySelector(number),'number');
