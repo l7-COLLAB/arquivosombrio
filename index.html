@@ -349,191 +349,67 @@
         }
 
         /*
-         * APOIO AO ARQUIVO
-         * Bloco documental discreto no encerramento da página inicial.
+         * APOIO AO ARQUIVO — linha discreta no rodapé
          */
-        .archive-support {
-            position: relative;
-            padding: clamp(4.5rem, 8vw, 7rem) 0;
-            overflow: hidden;
-            border-top: 1px solid rgba(177, 145, 92, 0.18);
-            background:
-                linear-gradient(rgba(8, 7, 6, 0.96), rgba(8, 7, 6, 0.98)),
-                repeating-linear-gradient(
-                    0deg,
-                    transparent 0,
-                    transparent 3px,
-                    rgba(255, 255, 255, 0.018) 4px
-                );
-        }
-
-        .archive-support::before {
-            content: "ARQUIVO INDEPENDENTE";
-            position: absolute;
-            top: 1.15rem;
-            left: 50%;
-            transform: translateX(-50%);
-            color: rgba(177, 145, 92, 0.07);
-            font-family: var(--font-display);
-            font-size: clamp(2.3rem, 8vw, 6.5rem);
-            letter-spacing: 0.09em;
-            white-space: nowrap;
-            pointer-events: none;
-        }
-
-        .archive-support-card {
-            position: relative;
-            width: min(760px, 100%);
-            margin: 0 auto;
-            padding: clamp(1.75rem, 5vw, 3.5rem);
-            border: 1px solid rgba(177, 145, 92, 0.32);
-            background: rgba(17, 15, 12, 0.88);
-            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.28);
-        }
-
-        .archive-support-card::after {
-            content: "AS • MANUTENÇÃO DO ACERVO";
-            display: block;
-            margin-top: 2rem;
-            padding-top: 1rem;
-            border-top: 1px dashed rgba(177, 145, 92, 0.22);
-            color: rgba(219, 207, 181, 0.46);
+        .footer-support {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--muted);
             font-family: var(--font-mono);
             font-size: 0.58rem;
-            letter-spacing: 0.16em;
-            text-align: right;
+            letter-spacing: 0.04em;
         }
 
-        .archive-support-label,
-        .archive-support-pix-title {
-            color: var(--red-light);
-            font-family: var(--font-mono);
-            font-size: 0.68rem;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
+        .footer-support-icon {
+            width: 22px;
+            height: 28px;
+            flex: 0 0 auto;
+            image-rendering: pixelated;
+            opacity: 0.9;
         }
 
-        .archive-support-card h2 {
-            margin: 0.8rem 0 1.4rem;
-            color: var(--paper);
-            font-family: var(--font-display);
-            font-size: clamp(1.45rem, 4vw, 2.3rem);
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .archive-support-copy {
-            max-width: 650px;
-            color: var(--paper-soft);
-            font-family: var(--font-serif);
-            font-size: 0.94rem;
-            line-height: 1.85;
-        }
-
-        .archive-support-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            margin: 1.7rem 0 2rem;
-        }
-
-        .archive-support-button {
+        .footer-pix-copy {
             display: inline-flex;
-            min-height: 42px;
+            width: 28px;
+            height: 28px;
             align-items: center;
             justify-content: center;
-            gap: 0.55rem;
-            padding: 0.78rem 1.15rem;
-            border: 1px solid rgba(177, 145, 92, 0.55);
+            padding: 0;
+            border: 1px solid rgba(177, 145, 92, 0.35);
             background: transparent;
-            color: var(--paper);
-            font-family: var(--font-mono);
-            font-size: 0.67rem;
-            letter-spacing: 0.12em;
-            text-decoration: none;
-            text-transform: uppercase;
+            color: var(--paper-soft);
+            font-size: 0.72rem;
             cursor: pointer;
-            transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+            transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
         }
 
-        .archive-support-button:hover,
-        .archive-support-button:focus-visible {
+        .footer-pix-copy:hover,
+        .footer-pix-copy:focus-visible {
             border-color: var(--red-light);
             background: rgba(119, 25, 26, 0.16);
             color: #fff;
         }
 
-        .archive-support-pix {
-            scroll-margin-top: 7rem;
-            padding: 1.25rem;
-            border-left: 2px solid var(--red-light);
-            background: rgba(0, 0, 0, 0.2);
+        .footer-pix-copy.is-copied {
+            border-color: rgba(177, 145, 92, 0.7);
+            color: var(--gold);
         }
 
-        .archive-support-pix-title {
-            display: block;
-            margin-bottom: 1rem;
-            color: var(--paper);
-        }
-
-        .archive-support-pix dl {
-            display: grid;
-            grid-template-columns: max-content minmax(0, 1fr);
-            gap: 0.55rem 1rem;
-            margin: 0 0 1.2rem;
-            color: var(--paper-soft);
-            font-family: var(--font-mono);
-            font-size: 0.68rem;
-            line-height: 1.55;
-        }
-
-        .archive-support-pix dt {
-            color: rgba(219, 207, 181, 0.58);
-        }
-
-        .archive-support-pix dd {
+        .footer-pix-status {
             min-width: 0;
-            margin: 0;
+            color: var(--paper-soft);
             overflow-wrap: anywhere;
         }
 
-        .archive-support-note {
-            margin: 1.5rem 0 0;
-            color: rgba(219, 207, 181, 0.64);
-            font-family: var(--font-mono);
-            font-size: 0.65rem;
-            line-height: 1.6;
+        .footer-pix-status:empty {
+            display: none;
         }
 
-        .archive-support-status {
-            align-self: center;
-            min-height: 1em;
-            color: var(--paper-soft);
-            font-family: var(--font-mono);
-            font-size: 0.64rem;
-        }
-
-        @media (max-width: 600px) {
-            .archive-support {
-                padding: 3.5rem 0;
-            }
-
-            .archive-support-card {
-                padding: 1.5rem 1.1rem;
-            }
-
-            .archive-support-actions,
-            .archive-support-button {
-                width: 100%;
-            }
-
-            .archive-support-pix dl {
-                grid-template-columns: 1fr;
-                gap: 0.15rem;
-            }
-
-            .archive-support-pix dd + dt {
-                margin-top: 0.55rem;
+        @media (min-width: 651px) {
+            .main-footer .footer-bottom {
+                align-items: center;
             }
         }
 
@@ -2266,56 +2142,6 @@
     </main>
 
     <!-- ================================================================
-         APOIO AO ARQUIVO
-         ================================================================ -->
-
-    <section class="archive-support" id="apoie-o-arquivo" aria-labelledby="archive-support-title">
-      <div class="container">
-        <div class="archive-support-card">
-          <span class="archive-support-label">APOIO AO ARQUIVO</span>
-          <h2 id="archive-support-title">Ajude a manter o acervo</h2>
-          <p class="archive-support-copy">O Arquivo Sombrio é independente. Seu apoio opcional contribui para a pesquisa e a manutenção do site.</p>
-          <details class="archive-support-details" id="archive-support-details">
-            <summary class="archive-support-button"><i class="fa-solid fa-box-archive" aria-hidden="true"></i> Ver dados para apoiar</summary>
-            <div class="archive-support-pix" id="archive-support-pix">
-              <strong class="archive-support-pix-title">CONTRIBUIÇÃO VIA PIX</strong>
-              <dl>
-                <dt>Instituição:</dt><dd>Mercado Pago</dd>
-                <dt>Recebedora:</dt><dd>Leticia Da Silva Rodrigues</dd>
-                <dt>Tipo de chave:</dt><dd>Chave aleatória</dd>
-                <dt>Chave Pix:</dt><dd>eb22f557-822b-4a1a-b66a-90ca36e3de43</dd>
-              </dl>
-              <div class="archive-support-actions">
-                <button class="archive-support-button" id="copy-archive-pix" type="button" data-pix-key="eb22f557-822b-4a1a-b66a-90ca36e3de43">
-                  <i class="fa-regular fa-copy" aria-hidden="true"></i><span>COPIAR CHAVE PIX</span>
-                </button>
-                <span class="archive-support-status" id="archive-support-status" role="status" aria-live="polite"></span>
-              </div>
-            </div>
-          </details>
-          <p class="archive-support-note">O acesso permanece gratuito. Contribuir é opcional.</p>
-        </div>
-      </div>
-    </section>
-<style>
-/* Cartão de apoio compacto, particularmente em telas pequenas. */
-.archive-support{padding:1.5rem 0!important}
-.archive-support::before{display:none!important}
-.archive-support-card{max-width:590px!important;padding:1.1rem 1.2rem!important;box-shadow:none!important}
-.archive-support-card::after{display:none!important}
-.archive-support-card h2{font-size:clamp(1.12rem,4vw,1.55rem)!important;margin:.35rem 0 .55rem!important;letter-spacing:.035em!important}
-.archive-support-copy{font-size:.84rem!important;line-height:1.55!important;margin:.5rem 0 .85rem!important}
-.archive-support-details{margin-top:.7rem}
-.archive-support-details>summary{display:inline-flex;width:auto!important;min-height:39px;padding:.6rem .85rem!important;list-style:none;font-size:.65rem!important;user-select:none;cursor:pointer}
-.archive-support-details>summary::-webkit-details-marker{display:none}
-.archive-support-details[open]>.archive-support-pix{margin-top:.9rem;padding:.95rem}
-.archive-support-pix-title{margin-bottom:.5rem}
-.archive-support-pix dl{margin-bottom:.6rem;gap:.35rem .6rem}
-.archive-support-pix .archive-support-actions{margin:.6rem 0 0!important}
-.archive-support-note{margin:.75rem 0 0!important;font-size:.61rem!important}
-@media(max-width:600px){.archive-support{padding:1rem 0!important}.archive-support-card{padding:.95rem .9rem!important}.archive-support-details>summary{width:auto!important}.archive-support-pix dl{grid-template-columns:max-content minmax(0,1fr)!important;gap:.3rem .6rem!important;font-size:.62rem}.archive-support-pix dd+dt{margin-top:0!important}.archive-support-pix .archive-support-button{width:auto!important}}
-</style>
-    <!-- ================================================================
          RODAPÉ
          ================================================================ -->
 
@@ -2469,6 +2295,16 @@
             <p>
                 &copy; 2026 Arquivo Sombrio.
             </p>
+
+
+            <div class="footer-support" id="apoie-o-arquivo">
+                <img class="footer-support-icon" src="assets/icones/apoio-pix.png" alt="" width="22" height="28" loading="lazy" decoding="async">
+                <span>Gostou do acervo? Apoie com um Pix</span>
+                <button class="footer-pix-copy" id="copy-archive-pix" type="button" data-pix-key="eb22f557-822b-4a1a-b66a-90ca36e3de43" aria-label="Copiar chave Pix para apoiar o Arquivo Sombrio" title="Copiar chave Pix">
+                    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                </button>
+                <span class="footer-pix-status" id="archive-support-status" role="status" aria-live="polite"></span>
+            </div>
 
 
             <p>
@@ -2735,38 +2571,44 @@
 
     if (!button || !status) return;
 
+    const icon = button.querySelector('i');
+    let resetId;
+
+    function copyWithFallback(text) {
+        const field = document.createElement('textarea');
+        field.value = text;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        const ok = document.execCommand('copy');
+        field.remove();
+        if (!ok) throw new Error('Cópia não autorizada pelo navegador.');
+    }
+
     async function copyPixKey() {
         const pixKey = button.dataset.pixKey || '';
-        const label = button.querySelector('span');
+        window.clearTimeout(resetId);
 
         try {
             if (navigator.clipboard && window.isSecureContext) {
                 await navigator.clipboard.writeText(pixKey);
             } else {
-                const temporaryField = document.createElement('textarea');
-                temporaryField.value = pixKey;
-                temporaryField.setAttribute('readonly', '');
-                temporaryField.style.position = 'fixed';
-                temporaryField.style.opacity = '0';
-                document.body.appendChild(temporaryField);
-                temporaryField.select();
-
-                if (!document.execCommand('copy')) {
-                    throw new Error('A cópia não foi autorizada pelo navegador.');
-                }
-
-                temporaryField.remove();
+                copyWithFallback(pixKey);
             }
 
-            if (label) label.textContent = 'CHAVE COPIADA';
-            status.textContent = 'Chave Pix copiada com segurança.';
+            button.classList.add('is-copied');
+            if (icon) icon.className = 'fa-solid fa-check';
+            status.textContent = 'Chave copiada. Obrigado!';
 
-            window.setTimeout(() => {
-                if (label) label.textContent = 'COPIAR CHAVE PIX';
+            resetId = window.setTimeout(() => {
+                button.classList.remove('is-copied');
+                if (icon) icon.className = 'fa-regular fa-copy';
                 status.textContent = '';
             }, 3200);
         } catch (error) {
-            status.textContent = 'Não foi possível copiar. Pressione a chave acima para selecioná-la.';
+            status.textContent = 'Chave Pix: ' + pixKey;
         }
     }
 
