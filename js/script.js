@@ -332,11 +332,14 @@ document.addEventListener(
 
         inicializarNavegacaoInterna();
 
-        carregarCasosSupabase();
-
-        carregarPericiasSupabase();
-
-        carregarLivrosSupabase();
+        // Templates share hidden sections. Fetch only collections used by this page.
+        const home = document.body.classList.contains("home-page");
+        const forensic = document.body.classList.contains("forensic-page");
+        if (home || forensic || document.body.classList.contains("archive-page")) {
+            carregarCasosSupabase(true);
+        }
+        if (home || forensic) carregarPericiasSupabase(true);
+        if (home) carregarLivrosSupabase();
 
         inicializarForum();
 
@@ -3714,26 +3717,23 @@ configurarConteudoSensivel(
    BANCO DE CASOS
    ========================================================================== */
 
-async function carregarCasosSupabase() {
+function imagemVitrine(url) {
+    return window.ArquivoListagens?.preview?.(url) || url || "";
+}
+
+async function carregarCasosSupabase(listagem = false) {
 
     try {
 
         const supabaseClient =
             await obterClienteSupabase();
 
-        const {
-            data,
-            error
-        } =
-            await supabaseClient
-                .from("Casos")
-                .select("*")
-                .order(
-                    "created_at",
-                    {
-                        ascending: false
-                    }
-                );
+        const tabela = supabaseClient.from("Casos");
+        const consulta = listagem
+            ? tabela.select("id,titulo,categoria,resumo,imagem,local,ano,status,status_publicacao,acompanhamento_status,published_at,created_at")
+                .eq("status_publicacao", "publicado")
+            : tabela.select("*");
+        const {data, error} = await consulta.order("created_at", {ascending:false});
 
         if (error) {
             throw error;
@@ -3744,8 +3744,9 @@ async function carregarCasosSupabase() {
                 ? data
                 : [];
 
-        carregarCasos();
-        carregarForense();
+        if (!listagem || !document.body.classList.contains("forensic-page")) carregarCasos();
+        if (!listagem || (!document.body.classList.contains("archive-page") &&
+            !new URLSearchParams(location.search).has("id"))) carregarForense();
 
     } catch (erro) {
 
@@ -3761,26 +3762,33 @@ async function carregarCasosSupabase() {
    BANCO DE PERÍCIAS
    ========================================================================== */
 
-async function carregarPericiasSupabase() {
+async function carregarPericiasSupabase(listagem = false) {
 
     try {
 
         const supabaseClient =
             await obterClienteSupabase();
 
-        const {
-            data,
-            error
-        } =
-            await supabaseClient
-                .from("pericias")
-                .select("*")
-                .order(
-                    "created_at",
-                    {
-                        ascending: false
-                    }
-                );
+        const tabela = supabaseClient.from("pericias");
+        const id = listagem && new URLSearchParams(location.search).get("id");
+        const campos = "id,titulo,categoria,resumo,imagem,legenda_imagem,status_publicacao,publicado_em,created_at,introducao,como_funciona";
+        const consulta = listagem
+            ? tabela.select(campos).eq("status_publicacao", "publicado")
+            : tabela.select("*");
+        const [grade, artigo] = await Promise.all([
+            consulta.order("created_at", {ascending:false}),
+            id && /^\d+$/.test(id) ? supabaseClient.from("pericias").select("*")
+                .eq("status_publicacao","publicado").eq("id",id).maybeSingle() : null
+        ]);
+        const {data, error} = grade;
+        if (artigo?.error) throw artigo.error;
+        if (id && data) {
+            const i = data.findIndex(item => String(item.id) === id);
+            if (i >= 0) {
+                if (artigo?.data) data[i] = artigo.data;
+                else data.splice(i,1);
+            }
+        }
 
         if (error) {
             throw error;
@@ -3898,7 +3906,7 @@ function criarCardCaso(caso) {
                 <div class="card-image">
 
                     <img
-                        src="${escaparHTML(caso.imagem)}"
+                        src="${escaparHTML(imagemVitrine(caso.imagem))}"
                         alt="${escaparHTML(caso.titulo)}"
                         loading="lazy" decoding="async" width="800" height="500"
                         onerror="this.onerror=null;this.src='imagem-compartilhamento.jpg';"
@@ -4094,7 +4102,7 @@ function criarCardPericia(pericia) {
     return '<article class="case-card" data-forensic-id="' + escaparHTML(pericia.id) + '">' +
         '<button type="button" class="content-favorite-button" aria-label="Adicionar perícia aos favoritos" data-favorite-type="forensic" data-favorite-id="' + escaparHTML(pericia.id) + '" data-favorite-title="' + escaparHTML(pericia.titulo || "Perícia") + '" data-favorite-subtitle="' + escaparHTML(pericia.categoria || "Ciência Forense") + '" data-favorite-image="' + escaparHTML(pericia.imagem || "") + '" data-favorite-url="' + escaparHTML(url) + '"><i class="fa-regular fa-bookmark"></i></button>' +
         '<a href="' + escaparHTML(url) + '" class="case-card-link" aria-label="Abrir perícia: ' + escaparHTML(pericia.titulo || "") + '">' +
-        '<div class="card-image"><img src="' + escaparHTML(pericia.imagem || "") + '" alt="' + escaparHTML(pericia.legenda_imagem || pericia.titulo || "") + '" loading="lazy" decoding="async" width="800" height="500" onerror="this.onerror=null;this.src=\'imagem-compartilhamento.jpg\';"><span class="badge status">TÉCNICO / METODOLÓGICO</span></div>' +
+        '<div class="card-image"><img src="' + escaparHTML(imagemVitrine(pericia.imagem)) + '" alt="' + escaparHTML(pericia.legenda_imagem || pericia.titulo || "") + '" loading="lazy" decoding="async" width="800" height="500" onerror="this.onerror=null;this.src=\'imagem-compartilhamento.jpg\';"><span class="badge status">TÉCNICO / METODOLÓGICO</span></div>' +
         '<div class="card-content"><span class="badge category">' + escaparHTML(pericia.categoria || "PERÍCIA") + '</span><h3>' + escaparHTML(pericia.titulo || "Matéria forense") + '</h3>' +
         '<div class="card-meta"><span><i class="fa-solid fa-flask-vial"></i> Ciência Forense</span><span><i class="fa-solid fa-file-lines"></i> Artigo técnico</span></div>' +
         '<p class="card-summary">' + escaparHTML(pericia.resumo || "Sem resumo disponível.") + '</p><span class="btn-read-more">Abrir perícia <i class="fa-solid fa-arrow-right"></i></span></div></a></article>';
@@ -6143,7 +6151,7 @@ async function inicializarForum() {
     );
 
 
-    await carregarComentarios();
+    if (!document.body.matches(".archive-page,.forensic-page,.suggestion-page")) await carregarComentarios();
 
 }
 
@@ -11698,6 +11706,7 @@ async function excluirItemForum(tabela, id, descricao) {
 
 
 function inicializarInteracoesComentariosForum() {
+    if (document.body.matches(".archive-page,.forensic-page,.suggestion-page")) return;
     const lista = document.getElementById("lista-comentarios");
 
     if (!lista || lista.dataset.commentsReady === "true") return;
@@ -11786,8 +11795,8 @@ function inicializarInteracoesComentariosForum() {
 
     obterClienteSupabase()
         .then(supabaseClient => {
-            supabaseClient.auth.onAuthStateChange(() => {
-                window.setTimeout(carregarComentarios, 0);
+            supabaseClient.auth.onAuthStateChange(event => {
+                if (event !== "INITIAL_SESSION") window.setTimeout(carregarComentarios, 0);
             });
         })
         .catch(erro => {
@@ -11900,7 +11909,10 @@ document.addEventListener("click", evento => {
 });
 
 
-const observadorFavoritos = new MutationObserver(() => {
+const observadorFavoritos = new MutationObserver(records => {
+    const favorito = "[data-favorite-type][data-favorite-id]";
+    if (!records.some(r => [...r.addedNodes].some(n => n.nodeType === 1 &&
+        (n.matches(favorito) || n.querySelector(favorito))))) return;
     window.clearTimeout(observadorFavoritos.timer);
     observadorFavoritos.timer = window.setTimeout(marcarFavoritosSalvos, 120);
 });
@@ -12527,7 +12539,7 @@ async function removerCasoDiario(id) {
 function criarPreviaCasoDiario(caso) {
     return `
         <a class="home-daily-card" href="${caso.__static_url || `garimpo.html?id=${encodeURIComponent(caso.id)}&entry=20261011`}">
-            <img src="${escaparHTML(caso.imagem_capa || "")}" alt="" loading="lazy" decoding="async" width="92" height="104" onerror="this.onerror=null;this.src='imagem-compartilhamento.jpg';">
+            <img src="${escaparHTML(imagemVitrine(caso.imagem_capa))}" alt="" loading="lazy" decoding="async" width="92" height="104" onerror="this.onerror=null;this.src='imagem-compartilhamento.jpg';">
             <div>
                 ${window.ArquivoTracking?.badge(caso)||""}
                 <small>${escaparHTML(caso.categoria || "GARIMPO SOMBRIO")}</small>
@@ -12538,6 +12550,7 @@ function criarPreviaCasoDiario(caso) {
 }
 
 async function carregarGarimpoPublico() {
+    if (document.body.matches(".archive-page,.forensic-page,.forum-page,.suggestion-page")) return;
     const feed = document.getElementById("home-daily-feed");
     const grade = document.getElementById("daily-archive-grid");
     const detalhe = document.getElementById("daily-case-detail");
@@ -13174,7 +13187,7 @@ async function carregarPainelEditorialHome() {
         if (dossie) {
             painel.href = "caso.html?id=" + encodeURIComponent(dossie.id);
             const img = document.getElementById("hero-editorial-dossie-image");
-            if (img && dossie.imagem) img.src = dossie.imagem;
+            if (img && dossie.imagem) img.src = imagemVitrine(dossie.imagem);
             const titulo = document.getElementById("hero-editorial-dossie-title");
             if (titulo) titulo.textContent = dossie.titulo || "Abrir dossiê";
             const meta = document.getElementById("hero-editorial-dossie-meta");

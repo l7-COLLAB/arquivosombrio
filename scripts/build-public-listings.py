@@ -3,6 +3,7 @@ from datetime import datetime
 from html import escape
 from html.parser import HTMLParser
 import json
+import hashlib
 import unicodedata
 from urllib.parse import urlsplit
 
@@ -69,7 +70,8 @@ def image_url(value):
 
 def card(table, row):
     url, title, summary = e(row['__static_url']), e(row['titulo']), e(row.get('resumo'))
-    image = e(image_url(row.get('imagem') if table in ('Casos', 'pericias') else row.get('imagem_capa')))
+    source = row.get('imagem') if table in ('Casos', 'pericias') else row.get('imagem_capa')
+    image = e(image_url(row.get('__thumb') or source))
     if table == 'Casos':
         return f'''<article class="case-card" data-case-id="{e(row['id'])}"><a class="case-card-link" href="{url}" aria-label="Abrir dossiê: {title}"><div class="card-image"><img src="{image}" alt="{title}" width="800" height="500" loading="lazy" decoding="async"><span class="badge status">{e(row.get('status') or 'EM ARQUIVO')}</span></div><div class="card-content"><span class="badge category">{e(row.get('categoria') or 'ARQUIVO')}</span><h3>{title}</h3><div class="card-meta"><span>{e(row.get('local') or 'Local desconhecido')}</span><span>{e(row.get('ano') or 'Data desconhecida')}</span></div><p class="card-summary">{summary}</p><span class="btn-read-more">Abrir dossiê →</span></div></a></article>'''
     if table == 'pericias':
@@ -119,12 +121,22 @@ def render_listing(html, table, rows, ident):
 def prepare(site, datasets):
     """Return all edits first, so missing templates abort before any file is written."""
     catalog = {table: metadata(table, datasets[table]) for table in ROUTES}
+    # Stable, local WebP previews only for the exact original URL. Articles keep full sources.
+    for rows in catalog.values():
+        for item in rows:
+            original = item.get('imagem') or item.get('imagem_capa')
+            if not original:
+                continue
+            key = hashlib.sha256(original.encode()).hexdigest()[:16]
+            path = 'assets/thumbs/' + key + '.webp'
+            if (site / path).is_file():
+                item['__thumb'] = '/' + path
     edits = {}
     targets = {
         'index.html': [('Casos', 'grid-casos'), ('casos_diarios', 'home-daily-feed'), ('pericias', 'grid-forense')],
-        'dossies.html': [('Casos', 'grid-casos'), ('casos_diarios', 'home-daily-feed'), ('pericias', 'grid-forense')],
-        'pericia.html': [('Casos', 'grid-casos'), ('casos_diarios', 'home-daily-feed'), ('pericias', 'grid-forense')],
-        'forum.html': [('Casos', 'grid-casos'), ('casos_diarios', 'home-daily-feed'), ('pericias', 'grid-forense')],
+        'dossies.html': [('Casos', 'grid-casos')],
+        'pericia.html': [('pericias', 'grid-forense')],
+        'forum.html': [],
         'garimpo.html': [('casos_diarios', 'daily-archive-grid')],
         'lendas.html': [('lendas', 'literary-grid')],
         'creepypastas.html': [('creepypastas', 'literary-grid')],

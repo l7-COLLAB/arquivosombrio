@@ -49,6 +49,15 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Medir páginas públicas sem autenticação
         run: |
+          mkdir _site
+          rsync -a --exclude='.git' --exclude='.github' --exclude='supabase' --exclude='tools' --exclude='tests' --exclude='node_modules' --exclude='_site' ./ _site/
+          python3 scripts/build-seo-pages.py _site
+          python3 scripts/build-novels-seo.py _site
+          python3 scripts/audit-seo-build.py _site
+          python3 scripts/audit-internal-links.py _site
+          python3 scripts/audit-mobile-seo-readiness.py _site --report /tmp/stage.json
+          python3 scripts/harden-static-html.py _site
+          python3 -m http.server 8392 --bind 127.0.0.1 --directory _site >/tmp/serve.log 2>&1 &
           python -u - <<'PY'
           from playwright.sync_api import sync_playwright
           from urllib.parse import urlsplit
@@ -57,12 +66,13 @@ jobs:
             for w in (1440,390):
               p=b.new_page(viewport={'width':w,'height':844},is_mobile=w<600,has_touch=w<600)
               p.add_init_script("""window.timingQA={long:[],lcp:0};new PerformanceObserver(l=>l.getEntries().forEach(e=>timingQA.long.push(Math.round(e.duration)))).observe({type:'longtask'});new PerformanceObserver(l=>l.getEntries().forEach(e=>timingQA.lcp=Math.round(e.startTime))).observe({type:'largest-contentful-paint'})""")
+              p.on('pageerror',lambda e:print('PAGEERROR',e.name))
               p.on('requestfinished',lambda r:req.append(r))
-              for path in ('','dossies.html','pericia.html','lendas.html'):
+              for path in ('','dossies.html','pericia.html','forum.html'):
                 req=[]
 
                 try:
-                  resp=p.goto('https://arquivosombrio.net.br/'+path,wait_until='domcontentloaded',timeout=25000)
+                  resp=p.goto('http://127.0.0.1:8392/'+path,wait_until='domcontentloaded',timeout=25000)
                   p.wait_for_timeout(4800)
                   print('PERF',w,path or 'home',resp.status,p.evaluate("""()=>[performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd,timingQA,performance.getEntriesByType('paint').map(e=>e.startTime),!!navigator.serviceWorker.controller,document.images.length]"""))
                   stats=[]
@@ -74,6 +84,7 @@ jobs:
                   print('WEIGHT',len(stats),sum(x[0] for x in stats),sorted(stats,reverse=True)[:4])
                   print('IMGS',[(a,b) for a,b,c,d in stats if d=='image' and a>90000])
                   print('SRC',p.evaluate('''()=>[...new Set([...document.images].filter(i=>i.naturalWidth>1000).map(i=>[i.parentNode.className,i.naturalWidth,i.src.split('?')[0].slice(-85)].join('|')))].slice(0,30)'''))
+                  print('CHECK',p.evaluate('''()=>[document.querySelectorAll('.case-card img[src*="thumbs"]').length,document.querySelectorAll('.hero-archive-group img').length,document.querySelectorAll('.as-single-nav').length,document.querySelectorAll('#grid-forense .case-card').length,document.querySelectorAll('#grid-casos .case-card').length]'''))
                   print('DATA',[(a,b,c) for a,b,c,d in stats if '/rest/' in b][:32])
                 except Exception as e: print('PERF error',type(e).__name__)
               p.close()

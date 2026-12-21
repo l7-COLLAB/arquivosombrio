@@ -34,6 +34,10 @@ self.addEventListener("fetch", event => {
   if (url.origin !== self.location.origin) return;
 
   const isNavigate = request.mode === "navigate";
+  // Content-addressed build assets can reuse HTTP cache. Keep navigation,
+  // unversioned scripts, editorial JSON and account data on their existing path.
+  if (!isNavigate && /\.(?:js|css)$/i.test(url.pathname) &&
+      /^[0-9a-f]{16}$/.test(url.searchParams.get("asv") || "")) return;
   const isFreshAsset = /\.(?:js|css|json|xml)$/i.test(url.pathname);
 
   /*
