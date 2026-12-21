@@ -179,10 +179,11 @@
   let topics = [];
   const main = document.querySelector('main');
   function collectTopics() {
+    const anchors = new Map([...main.querySelectorAll('.anchors a')].map(a => [a.hash,a]));
     topics = [...main.querySelectorAll(':scope > section,section.index')].map(section => ({
       section, heading:[...section.querySelectorAll('h2')].find(h =>
         h.closest('section') === section && !h.closest('dialog,[role=dialog],[aria-modal=true],.case-card,article')),
-      anchor:section.id && [...main.querySelectorAll('.anchors a')].find(a => a.hash === '#' + section.id)
+      anchor:section.id && anchors.get('#' + section.id)
     })).filter(t => t.heading);
     schedulePosition();
   }
@@ -247,6 +248,7 @@
     if (!away || (!focused && y > lastY + 5)) floating = false;
     else if (focused || y < lastY - 5) floating = true;
     if (Math.abs(y - lastY) > 5 || !away) lastY = y;
+    trackTopic(headerBottom + Math.min(160, innerHeight * .25));
     if (floating) {
       const top = Math.ceil(headerBottom + 8) + 'px';
       if (island.style.top !== top) island.style.top = top;
@@ -254,9 +256,8 @@
       island.style.removeProperty('top');
     }
     bar.classList.toggle('is-floating', floating);
-    trackTopic(headerBottom + Math.min(160, innerHeight * .25));
     queueCollapse();
-    beam.hidden = !active;
+    if (beam.hidden === active) beam.hidden = !active;
     if (progress !== lastProgress) {
       beam.style.setProperty('--trace', progress);
       percent.style.setProperty('--read', (progress * 100).toFixed(2) + '%');
@@ -290,6 +291,7 @@
 
   // One delegated listener for asynchronously rendered catalog cards.
   const motion = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  const allowed = () => motion.matches && !document.documentElement.hasAttribute('data-as-lite');
   // Update a single reflection inside the capsule, only for a fine pointer.
   let lightFrame = 0;
   let lightX = 0;
@@ -299,7 +301,7 @@
     island.style.removeProperty('--glass-light');
   }
   island.addEventListener('pointermove', event => {
-    if (!motion.matches || event.pointerType !== 'mouse') return;
+    if (!allowed() || event.pointerType !== 'mouse') return;
     lightX = event.clientX;
     if (lightFrame) return;
     lightFrame = requestAnimationFrame(() => {
@@ -327,9 +329,15 @@
     });
   }
   function syncMotion() {
-    if (motion.matches) document.addEventListener('pointermove', illuminate, { passive: true });
+    if (allowed()) document.addEventListener('pointermove', illuminate, { passive: true });
     else document.removeEventListener('pointermove', illuminate);
   }
+  document.addEventListener('as:display', () => {
+    clearReflection();
+    cancelAnimationFrame(frame);
+    frame = 0;
+    syncMotion();
+  });
   syncMotion();
   motion.addEventListener('change', syncMotion);
 })();

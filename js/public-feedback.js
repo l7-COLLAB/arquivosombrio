@@ -16,14 +16,14 @@
     node.removeAttribute('data-as-value');
     const record = {raw, frame:0};
     animations.set(node,record);
-    if (!match || reduced.matches || !node.getClientRects().length) return;
+    if (!match || (reduced.matches || document.documentElement.hasAttribute('data-as-lite')) || !node.getClientRects().length) return;
     const target = Number(match[1]);
     const from = Number(previous?.raw.match(/^\d+/)?.[0] || 0);
     if (from === target) return;
     const start = performance.now();
     function step(now) {
       const t = Math.max(0,(now-start)/380);
-      if (!node.isConnected || t>=1 || reduced.matches) {
+      if (!node.isConnected || t>=1 || (reduced.matches || document.documentElement.hasAttribute('data-as-lite'))) {
         node.removeAttribute('data-as-value');
         return;
       }

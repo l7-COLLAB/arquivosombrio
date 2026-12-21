@@ -1,5 +1,10 @@
-(() => {
+(function startCinema() {
   'use strict';
+  const subdued = () => document.documentElement.matches('[data-as-lite],[data-as-contrast]');
+  if (subdued()) {
+    document.addEventListener('as:display', startCinema, {once:true});
+    return;
+  }
   const catalog = document.querySelector('[data-as-catalog]')?.dataset.asCatalog;
   const scenes = {
     'index.html':['#inicio','archive'],
@@ -41,7 +46,7 @@
     layer.insertAdjacentHTML('beforeend','<i class="as-grid"></i>');
     let frame, x, y;
     host.addEventListener('pointermove', e => {
-      if (!fine.matches || reduce.matches || contrast.matches || e.pointerType !== 'mouse') return;
+      if (subdued() || !fine.matches || reduce.matches || contrast.matches || e.pointerType !== 'mouse') return;
       x=e.clientX; y=e.clientY;
       if (!frame) frame=requestAnimationFrame(() => {
         frame=0;
@@ -185,6 +190,7 @@
     cancelAnimationFrame(frame);
     canvas.remove();
     gl.getExtension('WEBGL_lose_context')?.loseContext();
+    document.removeEventListener('as:display',stop);
     document.removeEventListener('visibilitychange',stop);
     reduce.removeEventListener('change',stop);
     contrast.removeEventListener('change',stop);
@@ -202,6 +208,7 @@
     }
     frame=requestAnimationFrame(render);
   }
+  document.addEventListener('as:display',stop);
   document.addEventListener('visibilitychange',stop);
   reduce.addEventListener('change',stop);
   contrast.addEventListener('change',stop);

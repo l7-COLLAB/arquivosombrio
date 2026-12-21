@@ -2,6 +2,9 @@ name: Seções públicas — desktop e celular
 on:
   pull_request:
     paths:
+      - 'js/public-access.js'
+      - 'css/public-access.css'
+      - 'tests/test_public_sections.py'
       - 'css/public-cinema.css'
       - 'js/public-cinema.js'
       - 'css/reading-motion.css'
@@ -39,6 +42,7 @@ jobs:
       - run: |
           python tests/test_public_sections.py
           python tests/test_static_security.py
+          npm install --prefix "$RUNNER_TEMP/as-audit" --ignore-scripts --no-audit --no-fund axe-core@4.10.3
           python -m pip install playwright==1.56.0
           python -m playwright install --with-deps chromium
       - run: python -u tests/public-sections-browser.py

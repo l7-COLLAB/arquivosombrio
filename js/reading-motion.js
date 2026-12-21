@@ -40,7 +40,7 @@
     if (previous?.total === total && previous.page !== page) {
       turn?.cancel();
       const sheet = document.querySelector('.reader-page-window');
-      if (!reduced.matches && sheet?.animate) {
+      if (!(reduced.matches || document.documentElement.hasAttribute('data-as-lite')) && sheet?.animate) {
         const offset = page > previous.page ? 9 : -9;
         turn = sheet.animate([
           {translate:offset+'px 0',opacity:.78},

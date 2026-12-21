@@ -1,5 +1,6 @@
 """Exercise the generated catalogs without sending requests to live services."""
 import functools
+import os
 import http.server
 import runpy
 import threading
@@ -429,6 +430,66 @@ def check_cards(page, mobile, path, prefix):
     page.wait_for_url(destination, wait_until='domcontentloaded')
 
 
+def audit_display(page, width):
+    page.goto(origin + 'lendas.html', wait_until='load')
+    page.keyboard.press('Tab')
+    wait_until(page, "!!document.querySelector('a.as-skip-link:focus')")
+    page.keyboard.press('Enter')
+    wait_until(page, "document.activeElement.tagName === 'MAIN'")
+    page.keyboard.press('Control+k')
+    dialog = page.locator('#as-sections')
+    dialog.wait_for()
+    page.route('**/qa-axe.js', lambda route: route.fulfill(
+        content_type='application/javascript', path=Path(os.environ['RUNNER_TEMP'])/'as-audit/node_modules/axe-core/axe.min.js'))
+    page.add_script_tag(url=origin+'qa-axe.js')
+    def audit():
+        findings = page.evaluate("""async () => {
+          const report = await axe.run('#as-sections', {
+            runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}
+          });
+          return {passed:report.passes.length,manual:report.incomplete.map(v=>v.id),
+            violations:report.violations.map(v=>[v.id,v.nodes[0].target,v.nodes[0].failureSummary])};
+        }""")
+        print('Axe menu',width,findings)
+        return findings['violations']
+    failures = audit()
+    before = page.locator('.as-cinema *').count()
+    assert before>100
+    lite = dialog.locator('[data-as-display=lite]')
+    contrast = dialog.locator('[data-as-display=contrast]')
+    assert lite.bounding_box()['height']>=44 and contrast.bounding_box()['height']>=44
+    if width<600:
+        lite.tap()
+        contrast.tap()
+    else:
+        page.keyboard.press('Shift+Tab')
+        assert contrast.evaluate('e=>e===document.activeElement')
+        page.keyboard.press('Space')
+        page.keyboard.press('Shift+Tab')
+        assert lite.evaluate('e=>e===document.activeElement')
+        page.keyboard.press('Space')
+    assert dialog.locator('[aria-pressed=true]').count() == 2
+    assert page.locator('.as-cinema').is_hidden()
+    assert dialog.evaluate("e=>getComputedStyle(e).backdropFilter==='none'")
+    page.screenshot(path=OUT / f'{width}-display.png')
+    failures.extend(audit())
+    page.reload(wait_until='load')
+    assert page.locator('.as-cinema').count()==0
+    print('Scenery nodes skipped',width,before)
+    page.goto(origin+'dossies.html', wait_until='load')
+    assert page.locator('html[data-as-lite][data-as-contrast]').count()==1
+    assert page.locator('.as-cinema').count()==0
+    page.keyboard.press('Control+k')
+    dialog.wait_for()
+    lite.click()
+    contrast.click()
+    page.locator('.as-cinema').wait_for()
+    assert dialog.locator('[aria-pressed=true]').count()==0
+    page.keyboard.press('Escape')
+    dialog.wait_for(state='hidden')
+    assert not failures, failures
+
+
 def check_cinema(page, mobile, path, prefix):
     layer = page.locator('.as-cinema')
     layer.wait_for(state='attached')
@@ -470,6 +531,11 @@ def check(page, mobile, path, prefix):
         assert page.locator('#arquivo-auth-wall a[href="index.html?login=1"]').is_visible()
     button.wait_for(state='visible')
     check_cinema(page,mobile,path,prefix)
+    if path!='meu-arquivo.html':
+        assert page.locator('.as-skip-link').evaluate('''e=>{
+          const dest=document.getElementById(e.hash.slice(1));
+          return getComputedStyle(e).visibility==='visible' && e.tabIndex===0 && dest?.tagName==='MAIN' && dest.tabIndex===-1;
+        }'''), 'skip link'
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), 'overflow before opening'
     assert page.locator('.as-section-bar').evaluate("e => getComputedStyle(e).backgroundColor !== 'rgba(0, 0, 0, 0)'")
     page.screenshot(path=OUT / (prefix + '.png'))
@@ -605,6 +671,9 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Server,
             reader.set_default_timeout(5500)
             check_reader_font(reader, width)
             playback(reader,width)
+            audit_page = context.new_page()
+            audit_page.set_default_timeout(6000)
+            audit_display(audit_page,width)
             context.close()
         browser.close()
     server.shutdown()
