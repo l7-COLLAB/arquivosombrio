@@ -557,6 +557,13 @@ def check(page, mobile, path, prefix):
         page.locator('#arquivo-auth-wall .as-section-bar').wait_for(state='visible')
         assert page.locator('#arquivo-auth-wall a[href="index.html?login=1"]').is_visible()
     button.wait_for(state='visible')
+    assert page.locator('.as-section-bar:visible').count()==1
+    assert not page.locator('.nav-menu:visible,#menu-toggle:visible,#sidebar-menu:visible,header.topbar nav:visible,header.novel-top nav:visible,header.as-search-header nav:visible,header.masthead nav:visible,header .head nav:visible').count()
+    assert page.locator('.as-wordmark[href="/"]').is_visible()
+    assert page.locator('.as-section-bar a[href="/pesquisa.html"]').is_visible()
+    if path=='index.html':
+        assert page.locator('#forum-btn-login').is_visible()
+        assert page.locator('#forum-btn-signup').is_visible()
     check_cinema(page,mobile,path,prefix)
     if path!='meu-arquivo.html':
         assert page.locator('.as-skip-link').evaluate('''e=>{
@@ -591,7 +598,9 @@ def check(page, mobile, path, prefix):
     assert dialog.evaluate("e => getComputedStyle(e).backgroundImage.includes('feTurbulence')")
     assert dialog.locator('form').evaluate("e => getComputedStyle(e,'::after').backgroundImage.includes('repeating-linear-gradient')")
     assert dialog.locator('input:focus').count() == 1
-    assert dialog.locator('a:visible').count() == len(PAGES)
+    assert dialog.locator('a:visible').count() == len(PAGES)+3
+    for href in ('/#livros','/edicoes/leitura-online.html#meus-livros','/meu-arquivo.html#observacao'):
+        assert dialog.locator(f'a[href="{href}"]').count()==1
     assert dialog.locator('form button').bounding_box()['x'] > page.viewport_size['width'] / 2, 'close button alignment'
     if path == 'index.html':
         tabs = dialog.get_by_role('tab')

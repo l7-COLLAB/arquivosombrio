@@ -9,6 +9,9 @@
   const empty = dialog.querySelector('[role=status]');
   const normalize = s => s.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const catalog = {
+    '/#livros': [2, 'Consulte as leituras selecionadas sobre investigação, ciência e folclore.'],
+    '/edicoes/leitura-online.html#meus-livros': [2, 'Acesse os livros digitais da sua conta na editora.'],
+    '/meu-arquivo.html#observacao': [3, 'Confira os casos que você acompanha.'],
     '/': [3, 'Veja os destaques da redação e as últimas publicações.'],
     '/dossies.html': [1, 'Acompanhe a cronologia, as provas e a investigação de cada caso.'],
     '/garimpo.html': [1, 'Conheça casos reais em leituras mais curtas.'],
@@ -48,9 +51,14 @@
     }
     const title = document.createElement('b');
     title.textContent = link.textContent;
-    preview.replaceChildren(title, catalog[link.pathname]?.[1] || '');
+    preview.replaceChildren(title, catalog[link.pathname + link.hash]?.[1] || '');
   }
   for (const link of links) {
+    if (link.hash && link.pathname === location.pathname) {
+      link.addEventListener('click', event => {
+        if (!event.ctrlKey && !event.metaKey && !event.shiftKey) dialog.close();
+      });
+    }
     const row = document.createElement('div');
     const info = document.createElement('button');
     info.type = 'button';
@@ -99,7 +107,7 @@
     });
     for (const link of links) {
       link.parentElement.hidden = link.hidden =
-        (group !== 0 && (catalog[link.pathname]?.[0] ?? 3) !== group) ||
+        (group !== 0 && (catalog[link.pathname + link.hash]?.[0] ?? 3) !== group) ||
         !normalize(link.textContent).includes(query);
     }
     const first = links.find(link => !link.hidden);
@@ -175,6 +183,8 @@
     });
     island.append(action);
   }
+  // Keep legacy navigation usable if the picker cannot initialize.
+  document.body.classList.add('as-single-nav');
   // Track editorial blocks, ignoring invisible or empty sections.
   let topics = [];
   const main = document.querySelector('main');
