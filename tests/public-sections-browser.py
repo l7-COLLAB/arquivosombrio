@@ -21,10 +21,11 @@ class Server(http.server.SimpleHTTPRequestHandler):
         path = self.path.split('?')[0].lstrip('/')
         if path.endswith('/') or not path:
             path += 'index.html'
-        if path not in PAGES:
+        if path not in PAGES and path not in BUILD['READING_PAGES']:
             return super().do_GET()
         source = (ROOT / path).read_text(encoding='utf-8')
         source = BUILD['add_public_sections'](source, path)
+        source = BUILD['add_reading_motion'](source, path)
         source = BUILD['harden_html'](BUILD['add_global_tooltip'](source))
         self.send_response(200)
         self.send_header('Content-Type', 'text/html; charset=utf-8')
@@ -254,13 +255,60 @@ def playback(page, width):
     print('Playback OK',width)
 
 
+def check_reading_motion(page,width):
+    meter = page.locator('#as-reading-progress')
+    meter.wait_for()
+    page.evaluate("""() => {
+        const text=document.querySelector('#caso-historia');
+        scrollBy({top:text.getBoundingClientRect().top + text.offsetHeight*.35,behavior:'instant'});
+    }""")
+    wait_until(page, """() => {
+        const value=+document.querySelector('#as-reading-progress').getAttribute('aria-valuenow');
+        return value>10 && value<90;
+    }""")
+    page.screenshot(path=OUT / f'{width}-reading-scroll.png')
+    page.evaluate("scrollTo({top:0,behavior:'instant'})")
+    fmt = page.locator('[data-reader-format-button]')
+    if not fmt.is_visible():
+        page.locator('.as-mobile-more').click()
+    fmt.click()
+    option = page.locator('[data-format-option="pages"]')
+    option.wait_for()
+    assert option.evaluate("e=>getComputedStyle(e.closest('.reader-popover')).animationName") == ('none' if width<600 else 'as-open-tools')
+    option.click()
+    page.locator('body.case-paginated').wait_for(state='attached')
+    wait_until(page, "Number(document.querySelector('[data-page-count]').textContent.split('/')[1])>2")
+    page.evaluate("""() => {
+        window.turns = [];
+        const animate = Element.prototype.animate;
+        Element.prototype.animate = function(frames,options) {
+            if (this.matches('.reader-page-window')) window.turns.push(frames[0].translate);
+            return animate.call(this,frames,options);
+        };
+    }""")
+    def move(direction, expected):
+        button = page.locator('[data-page-'+direction+']')
+        button.tap() if width<600 else button.click()
+        wait_until(page, """() => {
+            const [n,total]=document.querySelector('[data-page-count]').textContent.split('/').map(Number);
+            return n===%d && +document.querySelector('#as-reading-progress').getAttribute('aria-valuenow')===Math.round(n*100/total);
+        }""" % expected)
+    move('next',2)
+    page.wait_for_timeout(220)
+    page.screenshot(path=OUT / f'{width}-reading-book.png')
+    move('prev',1)
+    assert page.evaluate('window.turns') == ([] if width<600 else ['9px 0','-9px 0'])
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+    print('Reading motion OK',width)
+
+
 def check_reader_font(page, width):
     # Use a local dossier fixture without a network, authentication or production writes.
     page.route('**/js/case-tracking.js*', lambda route: route.fulfill(
         content_type='application/javascript', body=''))
     page.route('**/data/caso.js*', lambda route: route.fulfill(
         content_type='application/javascript',
-        body="""const casosArquivo=[{id:103,titulo:'Teste de leitura',historia:'<p>Texto para leitura.</p>'}];"""))
+        body="""const casosArquivo=[{id:103,titulo:'Teste de leitura',historia:'<p>Texto para leitura e teste da passagem de páginas.</p>'.repeat(85)}];"""))
     key = 'arquivo_sombrio_preferencias_leitura_v2'
     page.goto(origin + 'caso.html?id=103', wait_until='domcontentloaded')
     paragraph = page.locator('#caso-historia p').first
@@ -271,6 +319,7 @@ def check_reader_font(page, width):
 
     assert family() == 'Georgia', family()
     page.screenshot(path=OUT / f'{width}-leitura.png')
+    check_reading_motion(page,width)
     page.evaluate("""key=>localStorage.setItem(key,JSON.stringify({
         fonte:'verdana',tema:'papel',tamanho:21,espaco:1.8
     }))""", key)

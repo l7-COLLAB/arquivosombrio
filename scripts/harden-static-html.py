@@ -146,11 +146,28 @@ def add_public_sections(text, path):
     return re.sub(r'</body>', lambda m: picker + m[0], text, count=1, flags=re.I)
 
 
+READING_PAGES = {'caso.html', 'novel.html', 'garimpo.html', 'pericia.html',
+                 'lendas.html', 'creepypastas.html', 'dossies/lizzie-borden.html'}
+
+
+def add_reading_motion(text, path):
+    reader = path in READING_PAGES
+    if not reader and path not in PUBLIC_SECTIONS:
+        return text
+    if 'data-as-reading-motion' in text:
+        return text
+    tags = '<link data-as-reading-motion rel="stylesheet" href="/css/reading-motion.css?v=1">\n'
+    if reader:
+        tags += '<script src="/js/reading-motion.js?v=1" defer></script>\n'
+    return re.sub(r'</head>', lambda m: tags + m[0], text, count=1, flags=re.I)
+
+
 def harden_tree(root):
     files=list(Path(root).rglob('*.html'))
     for path in files:
         source = path.read_text(encoding='utf-8')
         source = add_public_sections(source, path.relative_to(root).as_posix())
+        source = add_reading_motion(source, path.relative_to(root).as_posix())
         path.write_text(harden_html(add_global_tooltip(source)), encoding='utf-8')
     print(f'Browser security policy applied to {len(files)} HTML pages')
 
