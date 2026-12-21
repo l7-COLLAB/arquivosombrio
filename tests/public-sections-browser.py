@@ -479,6 +479,7 @@ def audit_display(page, width):
     page.goto(origin+'dossies.html', wait_until='load')
     assert page.locator('html[data-as-lite][data-as-contrast]').count()==1
     assert page.locator('.as-cinema').count()==0
+    assert not page.locator('as-word').count()
     page.keyboard.press('Control+k')
     dialog.wait_for()
     lite.click()
@@ -488,6 +489,32 @@ def audit_display(page, width):
     page.keyboard.press('Escape')
     dialog.wait_for(state='hidden')
     assert not failures, failures
+
+
+def audit_type(page,width):
+    page.emulate_media(reduced_motion='no-preference')
+    for path,fx in [('dossies','redact'),('pericia','decode'),('lendas','light'),('garimpo','type')]:
+        page.goto(origin+path+'.html',wait_until='domcontentloaded')
+        words = page.locator('as-word')
+        words.first.wait_for(state='attached')
+        modes, names, original = page.evaluate("""() => {
+          const w = [...document.querySelectorAll('as-word')];
+          const animations = document.getAnimations().filter(a=>a.effect.target.closest('as-word'));
+          for(const a of animations){a.pause();a.currentTime=205}
+          return [w.map(el=>el.dataset.fx),animations.map(a=>a.animationName),document.querySelector('main').textContent.trim().slice(0,90)]
+        }""")
+        print('TYPE',width,path,modes,names)
+        assert fx in modes and 'split' in modes and 'as-typeset' in names
+        if path=='dossies':
+            assert 'as-mechanical' in names and 'as-unseal' in names
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+        page.screenshot(path=OUT / f'{width}-{path}-type.png')
+        words.first.wait_for(state='detached')
+        assert page.evaluate("document.querySelector('main').textContent.trim().slice(0,90)")==original
+        assert page.locator('as-code').count()==0
+    page.emulate_media(reduced_motion='reduce')
+    page.goto(origin+'dossies.html')
+    assert not page.locator('as-word').count()
 
 
 def check_cinema(page, mobile, path, prefix):
@@ -674,6 +701,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Server,
             audit_page = context.new_page()
             audit_page.set_default_timeout(6000)
             audit_display(audit_page,width)
+            audit_type(context.new_page(),width)
             context.close()
         browser.close()
     server.shutdown()

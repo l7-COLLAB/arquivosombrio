@@ -1,0 +1,50 @@
+/* Keep all lettering in flow. Temporary overlays are decorative and non-interactive. */
+@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  html:not([data-as-lite],[data-as-contrast]) as-word {
+    position:relative;
+    animation:as-typeset 510ms cubic-bezier(.18,.75,.2,1) var(--cue) backwards;
+  }
+  html:not([data-as-lite],[data-as-contrast]) as-word[data-fx=type] {
+    display:inline-block;
+    animation:as-keystroke 175ms steps(var(--steps)) var(--cue) backwards;
+  }
+  html:not([data-as-lite],[data-as-contrast]) as-word[data-fx=light] {
+    animation:as-lamplight 690ms ease-in-out var(--cue) backwards;
+  }
+  as-word[data-fx=redact]::after, as-word > as-code {
+    position:absolute;inset:-.06em 0;
+    background:#151414;pointer-events:none;user-select:none;overflow:hidden;
+    color:#9adff3;white-space:nowrap;
+  }
+  as-word[data-fx=redact]::after {
+    content:"";background:#c1b49d;box-shadow:inset 3px 0 #a82129;
+    transform-origin:right;animation:as-unseal 420ms cubic-bezier(.7,0,.18,1) calc(110ms + var(--cue)) both;
+  }
+  as-word > as-code {
+    text-align:center;line-height:1.2;animation:as-uncode 355ms steps(1) var(--cue) both;
+  }
+  as-code::before {content:attr(data-frame0);animation:as-cipher-type 320ms steps(1) var(--cue) both}
+  as-word[data-fx=flap] > as-code {
+    background:linear-gradient(#34322e 47%,#050505 48% 53%,#232220 54%);
+    color:#f4d21c;animation:as-mechanical 195ms ease-in var(--cue) 3 both;
+  }
+  @keyframes as-typeset {
+    from {top:.27em;opacity:.12}
+    to {top:0;opacity:1}
+  }
+  @keyframes as-keystroke {from {clip-path:inset(0 100% 0 0)} to {clip-path:inset(0)}}
+  @keyframes as-unseal {to {transform:scaleX(0)}}
+  @keyframes as-lamplight {
+    0% {opacity:.52}
+    42% {color:#fff8de;text-shadow:0 0 .42em #fff6ce,0 0 1.25em #8bd8f5}
+  }
+  @keyframes as-cipher-type {
+    33% {content:attr(data-frame1)}
+    66%,100% {content:attr(data-frame2)}
+  }
+  @keyframes as-uncode {to {opacity:0}}
+  @keyframes as-mechanical {
+    from {transform:perspective(6em) rotateX(0)}
+    to {transform:perspective(6em) rotateX(-90deg)}
+  }
+}
