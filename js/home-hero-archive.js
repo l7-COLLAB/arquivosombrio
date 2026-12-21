@@ -6,6 +6,11 @@
   if (!bg || !toggle) return;
 
   function start() {
+    if (navigator.connection?.saveData || matchMedia('(prefers-reduced-data:reduce)').matches) return;
+    if (document.documentElement.matches('[data-as-lite],[data-as-contrast]')) {
+      document.addEventListener('as:display', start, {once:true});
+      return;
+    }
     const catalog = window.ArquivoListagens;
     if (!catalog) return;
     const seen = new Set();
@@ -13,7 +18,7 @@
     const tables = [["Casos","imagem"],["casos_diarios","imagem_capa"],["pericias","imagem"]];
     const groups = tables.map(([table,field]) => catalog.read(table).filter(row =>
       row.status_publicacao === "publicado" && catalog.published(row)
-    ).map(row => row[field]));
+    ).map(row => row.__thumb || (/\.webp(?:[?#]|$)/i.test(row[field]) ? row[field] : null)));
     const max = Math.max(0, ...groups.map(group => group.length));
     for (let i = 0; i < max && urls.length < 12; i++) {
       for (const group of groups) {
@@ -67,7 +72,8 @@
     let paused = false;
     let ready = false;
     const sync = () => {
-      const allowed = !reduced.matches && !lowPower;
+      const allowed = !reduced.matches && !lowPower &&
+        !document.documentElement.matches('[data-as-lite],[data-as-contrast]');
       bg.dataset.motion = ready && allowed && visible && !paused && !document.hidden ? "on" : "off";
       toggle.hidden = !ready || !allowed;
       toggle.setAttribute("aria-label", paused ? "Retomar animação do fundo" : "Pausar animação do fundo");
@@ -77,6 +83,7 @@
     toggle.addEventListener("click", () => { paused = !paused; sync(); });
     reduced.addEventListener?.("change", sync);
     document.addEventListener("visibilitychange", sync);
+    document.addEventListener("as:display", sync);
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver(entries => {
         visible = entries[0].isIntersecting; sync();
@@ -99,6 +106,8 @@
   }
 
   // O índice público é inserido no head pelo processo de publicação.
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, {once:true});
-  else start();
+  const schedule = () => window.requestIdleCallback
+    ? requestIdleCallback(start, {timeout:1200}) : setTimeout(start, 100);
+  if (!window.ArquivoListagens && document.readyState !== "complete") document.addEventListener("DOMContentLoaded", schedule, {once:true});
+  else schedule();
 })();

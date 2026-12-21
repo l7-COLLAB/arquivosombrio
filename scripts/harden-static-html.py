@@ -202,12 +202,32 @@ def add_reading_motion(text, path):
     return re.sub(r'</head>', lambda m: tags + m[0], text, count=1, flags=re.I)
 
 
+def version_public_assets(source, page, root, versions):
+    """Let browsers reuse identical styles and scripts across public pages."""
+    def stamp(match):
+        url = match['url']
+        path = url.partition('?')[0]
+        asset = (root if path.startswith('/') else page.parent) / path.lstrip('/')
+        if not asset.is_file() or not asset.resolve().is_relative_to(root.resolve()):
+            return match[0]
+        if asset not in versions:
+            versions[asset] = hashlib.sha256(asset.read_bytes()).hexdigest()[:16]
+        separator = '&amp;' if '?' in url else '?'
+        return match['prefix'] + url + separator + 'asv=' + versions[asset] + match['quote']
+    return re.sub(
+        r"""(?P<prefix><(?:script|link)\b[^>]*?\s(?:src|href)=(?P<quote>["']))(?P<url>/?(?:[\w.-]+/)*[\w.-]+\.(?:css|js)(?:\?v=[\w.-]+)?)(?P=quote)""",
+        stamp,source,flags=re.I)
+
+
 def harden_tree(root):
+    versions={}
     files=list(Path(root).rglob('*.html'))
     for path in files:
         source = path.read_text(encoding='utf-8')
         source = add_public_sections(source, path.relative_to(root).as_posix())
         source = add_reading_motion(source, path.relative_to(root).as_posix())
+        if path.relative_to(root).as_posix() in PUBLIC_SECTIONS.keys() | READING_PAGES:
+            source = version_public_assets(source, path, Path(root), versions)
         path.write_text(harden_html(add_global_tooltip(source)), encoding='utf-8')
     print(f'Browser security policy applied to {len(files)} HTML pages')
 
