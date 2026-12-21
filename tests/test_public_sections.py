@@ -27,6 +27,26 @@ class PublicSections(unittest.TestCase):
                     href = '/' + target.removesuffix('index.html')
                     self.assertIn(f'href="{href}"', picker)
 
+    def test_only_local_assets_use_content_versions(self):
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            asset = root/'bundle.js'
+            asset.write_text('v1')
+            page = root/'index.html'
+            source = ('<script src="bundle.js?v=one"></script>'
+                      '<link href="/bundle.js">'
+                      '<script src="https://example.org/bundle.js"></script>'
+                      '<a href="/bundle.js">link</a>')
+            stamp = build['version_public_assets']
+            first = stamp(source,page,root,{})
+            self.assertEqual(first.count('asv='),2)
+            self.assertIn('bundle.js?v=one&amp;asv=',first)
+            self.assertIn('https://example.org/bundle.js"',first)
+            self.assertEqual(first,stamp(first,page,root,{}))
+            asset.write_text('v2')
+            self.assertNotEqual(first,stamp(source,page,root,{}))
+
     def test_reading_motion_scope(self):
         source = '<html><head></head><body></body></html>'
         add = build['add_reading_motion']
