@@ -1,0 +1,65 @@
+/* Keep the shortcut in the tab order, including on older category templates. */
+html body > a.as-skip-link[href] {
+  display:flex!important;visibility:visible!important;position:fixed!important;
+  inset:10px auto auto 10px!important;z-index:2147483000;
+  align-items:center;box-sizing:border-box;min-height:44px;padding:10px 16px;
+  max-width:calc(100vw - 20px);border:2px solid #94d7e9;border-radius:4px;
+  color:white;background:#100e0d;font:600 15px/1.35 Arial,sans-serif;
+  transform:translateY(calc(-100% - 30px))!important;pointer-events:none;
+}
+html body > a.as-skip-link[href]:focus {transform:none!important;pointer-events:auto!important;outline:2px solid white}
+body:has(#arquivo-auth-wall:not([hidden])) > a.as-skip-link[href] {display:none!important}
+html body:has(.as-section-bar) :is(main,.as-section-bar,#as-sections,#as-card-preview) :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible {
+  outline:3px solid #94d7e9!important;outline-offset:2px;box-shadow:0 0 0 2px #080706!important;
+}
+#as-sections .as-display {display:flex;gap:8px;margin:0 0 10px}
+#as-sections .as-display button {
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  min-width:0;flex:1 1 0;padding:6px 3px;min-height:44px;
+  border:1px solid #887f70;border-radius:5px;color:#eee7da;background:#131110;
+  font:600 13px/1.25 Arial,sans-serif;letter-spacing:normal;text-transform:none;
+}
+#as-sections .as-display button::before {
+  content:"";box-sizing:border-box;flex:none;width:13px;height:13px;
+  border:1px solid currentColor;border-radius:3px;
+}
+#as-sections .as-display button[aria-pressed=true] {border-color:#94d7e9;color:#b4e9fa;background:#142429}
+#as-sections .as-display button[aria-pressed=true]::before {
+  border:solid currentColor;border-width:0 2px 2px 0;border-radius:0;width:7px;height:13px;
+  transform:translateY(-2px) rotate(45deg);
+}
+#as-sections .as-section-links {min-height:54px}
+#as-sections .as-section-links a:focus-visible {outline-offset:-3px}
+#as-sections .as-section-links a[aria-current="page"] {color:#ffda72}
+html:is([data-as-lite],[data-as-contrast]) :is(.as-cinema,.hero-archive-bg,.hero-archive-toggle),
+html:is([data-as-lite],[data-as-contrast]) body:has(.as-section-bar)::before,
+html:is([data-as-lite],[data-as-contrast]) .as-section-bar > div::before {display:none!important}
+html:is([data-as-lite],[data-as-contrast]) :is(#as-sections,.as-section-bar > div,#as-card-preview) {
+  background:#100f0e!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+html:is([data-as-lite],[data-as-contrast]) #as-sections::backdrop {background:#050403ed;backdrop-filter:none}
+html[data-as-lite] {scroll-behavior:auto!important}
+html[data-as-lite] ::view-transition-old(root),html[data-as-lite] ::view-transition-new(root),
+html[data-as-lite] ::view-transition-group(root) {animation:none!important}
+html[data-as-lite] ::view-transition-old(root) {opacity:0}
+html[data-as-lite] body :is(.as-section-bar,#as-sections,#as-card-preview,main,.case-reader-toolbar,.as-feedback-toast,.as-wave),
+html[data-as-lite] body :is(.as-section-bar,#as-sections,#as-card-preview,main,.case-reader-toolbar,.as-feedback-toast,.as-wave) *,
+html[data-as-lite] body :is(main,.as-section-bar,#as-sections) *::before,
+html[data-as-lite] body :is(main,.as-section-bar,#as-sections) *::after {
+  animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;
+  transition-duration:0s!important;transition-delay:0s!important;scroll-behavior:auto!important;
+}
+html[data-as-contrast] body:has(.as-section-bar) {
+  --catalog-paper:#fff;--catalog-muted:#f7f4ed;--catalog-rule:#b5ada0;
+  --catalog-tape:#ffdb5e;--catalog-ice:#b3f0ff;
+}
+html[data-as-contrast] #as-sections {color:#fff;border-color:#fff}
+html[data-as-contrast] #as-sections :is(input,.as-section-preview) {background:#000;color:white;border-color:#d5e9ec}
+html[data-as-contrast] :is(.archive-list-heading,.archive-literary-intro,.as-search-hero,.intro-copy,.hero-content,.garimpo-edition-header,.forensic-editorial-header,.case-card,.archive-literary-card,.novel-card,.as-result-card,.home-daily-card,.collage-copy) :is(p,small,h1,h2,h3,.section-description,.card-summary) {
+  color:white!important;text-shadow:0 1px 3px black;
+}
+html[data-as-contrast] :is(.as-section-bar,.as-section-links,.case-card,.archive-literary-card,.novel-card,.home-daily-card) {border-color:#afa795!important}
+@media (forced-colors:active) {
+  #as-sections .as-display button[aria-pressed=true] {outline:2px solid Highlight;outline-offset:-4px}
+}
+@media print {body > a.as-skip-link[href] {display:none!important}}

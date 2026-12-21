@@ -2,12 +2,13 @@
   'use strict';
   if (!document.querySelector('[data-as-catalog]')) return;
   const motion = matchMedia('screen and (prefers-reduced-motion:no-preference) and (forced-colors:none)');
+  const allowed = () => motion.matches && !document.documentElement.hasAttribute('data-as-lite');
   const mouse = matchMedia('(hover:hover) and (pointer:fine)');
   const ripple = '.as-section-bar button,button.filter-chip,.quick-filters button,.updates-tools button,.season-filter button,.as-search-filters button';
   const magnet = '.gabinete-action,.miani-collage .buy-link,#atlas-main .primary-action';
   const blocked = ':disabled,[aria-disabled=true],[aria-busy=true],[inert]';
   function wave(event) {
-    if (!motion.matches || (event.type === 'click' ? event.detail !== 0 : !event.isPrimary || event.button !== 0)) return;
+    if (!allowed() || (event.type === 'click' ? event.detail !== 0 : !event.isPrimary || event.button !== 0)) return;
     const button = event.target.closest(ripple);
     if (!button || button.closest(blocked)) return;
     const rect = button.getBoundingClientRect();
@@ -60,7 +61,7 @@
   }
   function sync() {
     reset();
-    if (motion.matches && mouse.matches) document.addEventListener('pointermove', move, { passive:true });
+    if (allowed() && mouse.matches) document.addEventListener('pointermove', move, { passive:true });
     else document.removeEventListener('pointermove', move);
   }
   document.addEventListener('pointerout', event => {
@@ -68,6 +69,7 @@
   });
   window.addEventListener('blur', reset);
   document.addEventListener('keydown', reset);
+  document.addEventListener('as:display', sync);
   motion.addEventListener('change', sync);
   mouse.addEventListener('change', sync);
   sync();

@@ -102,23 +102,47 @@ PUBLIC_SECTIONS = {
 }
 
 
+ACCESS_ASSETS = ('<link rel="stylesheet" href="/css/public-access.css?v=1">\n'
+                 '<script src="/js/public-access.js?v=1" defer></script>\n')
+
+
+def add_skip_link(text):
+    tag = re.search(r'<main\b[^>]*>', text, re.I)
+    if not tag:
+        return text
+    main = tag[0]
+    existing = re.search(r'\sid=["\']([^"\']+)', main, re.I)
+    target = existing[1] if existing else 'as-main'
+    attrs = '' if existing else ' id="as-main"'
+    if not re.search(r'\stabindex=', main, re.I):
+        attrs += ' tabindex="-1"'
+    text = text[:tag.start()] + main[:-1] + attrs + '>' + text[tag.end():]
+    if 'class="as-skip-link"' in text:
+        return text
+    if 'class="skip" href="#conteudo"' in text:
+        return text.replace('class="skip" href="#conteudo"', 'class="skip as-skip-link" href="#conteudo"', 1)
+    link = f'<a class="as-skip-link" href="#{escape(target)}">Ir para o conteúdo principal</a>'
+    return re.sub(r'<body\b[^>]*>', lambda m: m[0] + link, text, count=1, flags=re.I)
+
+
 def add_public_sections(text, path):
     if path not in PUBLIC_SECTIONS or 'data-as-catalog=' in text:
         return text
     if not all(re.search(pattern, text, re.I) for pattern in (r'</head>', r'<main\b', r'</body>')):
         return text
-    assets = ('<link rel="stylesheet" href="/css/public-sections.css?v=3">\n'
-              '<script src="/js/public-sections.js?v=5" defer></script>\n'
+    text = add_skip_link(text)
+    assets = ACCESS_ASSETS + ('<link rel="stylesheet" href="/css/public-sections.css?v=3">\n'
+              '<script src="/js/public-sections.js?v=6" defer></script>\n'
               '<link rel="stylesheet" href="/css/public-buttons.css?v=1">\n'
               '<link rel="stylesheet" href="/css/public-glass.css?v=1">\n'
               '<link rel="stylesheet" href="/css/public-cards.css?v=1">\n'
-              '<script src="/js/public-cards.js?v=1" defer></script>\n'
+              '<script src="/js/public-cards.js?v=2" defer></script>\n'
               '<link rel="stylesheet" href="/css/public-navigation.css?v=1">\n'
               '<link rel="stylesheet" href="/css/public-feedback.css?v=1">\n'
-              '<script src="/js/public-feedback.js?v=1" defer></script>\n'
+              '<script src="/js/public-feedback.js?v=2" defer></script>\n'
               '<link rel="stylesheet" href="/css/public-cinema.css?v=1">\n'
-              '<script src="/js/public-cinema.js?v=1" defer></script>\n'
-              '<script src="/js/public-buttons.js?v=1" defer></script>\n')
+              '<script src="/js/public-cinema.js?v=2" defer></script>\n'
+              '<script src="/js/public-buttons.js?v=2" defer></script>\n')
     links = []
     for filename, label in PUBLIC_SECTIONS.items():
         href = '/' + filename.removesuffix('index.html')
@@ -138,6 +162,10 @@ def add_public_sections(text, path):
     picker = f'''<dialog id="as-sections" aria-labelledby="as-sections-title">
     <form method="dialog"><strong id="as-sections-title">Explorar o arquivo</strong>
     <button type="submit" aria-label="Fechar seções">×</button></form>
+    <div class="as-display" role="group" aria-label="Acessibilidade" data-tooltip="off">
+      <button type="button" data-as-display="lite" aria-pressed="false">Reduzir efeitos</button>
+      <button type="button" data-as-display="contrast" aria-pressed="false">Mais contraste</button>
+    </div>
     <input type="search" aria-label="Filtrar seções" placeholder="Filtrar seções" autofocus>
     <div class="as-section-links">{''.join(links)}</div>
     <p role="status" hidden>Nenhuma seção encontrada.</p>
@@ -159,8 +187,10 @@ def add_reading_motion(text, path):
     if 'data-as-reading-motion' in text:
         return text
     tags = '<link data-as-reading-motion rel="stylesheet" href="/css/reading-motion.css?v=1">\n'
+    if reader and '/js/public-access.js?' not in text:
+        tags = ACCESS_ASSETS + tags
     if reader:
-        tags += '<script src="/js/reading-motion.js?v=1" defer></script>\n'
+        tags += '<script src="/js/reading-motion.js?v=2" defer></script>\n'
     return re.sub(r'</head>', lambda m: tags + m[0], text, count=1, flags=re.I)
 
 

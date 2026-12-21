@@ -5,6 +5,7 @@
   const cards = 'article.case-card,a.archive-literary-card,a.home-daily-card,a.novel-card,.miani-collage .collage-cover';
   const images = '.case-card .card-image img,.archive-literary-card-media img,.home-daily-card > img,.novel-card img.novel-cover,.collage-cover img,.flip-livro-cover img';
   const motion = matchMedia('(prefers-reduced-motion:no-preference) and (forced-colors:none)');
+  const allowed = () => motion.matches && !document.documentElement.hasAttribute('data-as-lite');
   const pointer = matchMedia('(hover:hover) and (pointer:fine)');
   const seen = new WeakSet();
   const animations = new Set();
@@ -13,7 +14,7 @@
       if (!entry.isIntersecting) continue;
       const img = entry.target;
       viewport.unobserve(img);
-      if (!motion.matches || !img.animate || !img.naturalWidth) continue;
+      if (!allowed() || !img.animate || !img.naturalWidth) continue;
       const anim = img.animate([{clipPath:'inset(0 62% 0 0)',opacity:.55},
         {clipPath:'inset(0 0% 0 0)',opacity:1}], {duration:420,easing:'cubic-bezier(.2,.7,.2,1)'});
       animations.add(anim);
@@ -21,7 +22,7 @@
     }
   }) : null;
   function reveal(img) {
-    if (!viewport || !motion.matches || seen.has(img) || !img.complete || !img.naturalWidth) return;
+    if (!viewport || !allowed() || seen.has(img) || !img.complete || !img.naturalWidth) return;
     seen.add(img);
     viewport.observe(img);
   }
@@ -145,8 +146,8 @@
   }
   function sync() {
     reset();
-    if (!motion.matches) for (const anim of animations) anim.cancel();
-    if (motion.matches && pointer.matches) main.addEventListener('pointermove',move,{passive:true});
+    if (!allowed()) for (const anim of animations) anim.cancel();
+    if (allowed() && pointer.matches) main.addEventListener('pointermove',move,{passive:true});
     else main.removeEventListener('pointermove',move);
   }
   main.addEventListener('pointerout',event=>{
@@ -155,6 +156,7 @@
   main.addEventListener('pointercancel',reset);
   window.addEventListener('blur',reset);
   document.addEventListener('keydown',reset);
+  document.addEventListener('as:display',sync);
   motion.addEventListener('change',sync);
   pointer.addEventListener('change',sync);
   sync();
