@@ -2,6 +2,8 @@ name: Seções públicas — desktop e celular
 on:
   pull_request:
     paths:
+      - 'css/reading-motion.css'
+      - 'js/reading-motion.js'
       - 'scripts/harden-static-html.py'
       - 'caso.html'
       - 'js/caso.js'

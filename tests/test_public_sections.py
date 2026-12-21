@@ -25,6 +25,17 @@ class PublicSections(unittest.TestCase):
                     href = '/' + target.removesuffix('index.html')
                     self.assertIn(f'href="{href}"', picker)
 
+    def test_reading_motion_scope(self):
+        source = '<html><head></head><body></body></html>'
+        add = build['add_reading_motion']
+        for path in set(build['PUBLIC_SECTIONS']) | build['READING_PAGES']:
+            result = add(source,path)
+            self.assertEqual(add(result,path),result)
+            self.assertEqual(result.count('reading-motion.css'),1)
+            self.assertEqual(result.count('reading-motion.js'),int(path in build['READING_PAGES']))
+        for path in ['admin/index.html','edicoes/checkout.html','edicoes/leitor.html','lite/index.html']:
+            self.assertEqual(add(source,path), source)
+
     def test_no_nested_or_reader_pages(self):
         source = '<html><head></head><body><main></main></body></html>'
         for path in ('admin/index.html', 'novel.html', 'edicoes/checkout.html',
