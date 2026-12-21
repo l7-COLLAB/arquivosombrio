@@ -12,8 +12,8 @@
 }
 .as-cinema-host > .as-cinema * {pointer-events:none}
 .as-cinema[data-scene=archive],.as-cinema[data-scene=press] {--ink:233 169 96}
-.as-cinema[data-scene=archive] {height:100%;--ink:234 108 66}
-.as-cinema[data-scene=books] {z-index:1;height:100%;opacity:.48}
+.as-cinema[data-scene=archive] {height:min(100%,465px);--ink:234 108 66}
+.as-cinema[data-scene=books] {z-index:1;height:min(100%,465px);opacity:.48}
 .as-cinema[data-scene=aurora],.as-cinema[data-scene=books] {
   background:radial-gradient(ellipse at 70% 0%,#0000 30%,#0007),
     radial-gradient(ellipse at 80% -44%,transparent 38%,#86ece831 53%,transparent 68%),
@@ -48,7 +48,12 @@
 body:has(#arquivo-auth-wall:not([hidden])) .arquivo-hero > .as-cinema {display:none}
 @media(max-width:760px) {
   .as-cinema-host > .as-cinema {height:min(100%,260px)}
-  .as-cinema[data-scene=books] {height:100%}
+  .as-cinema[data-scene=books] {height:min(100%,260px)}
+  .as-cinema[data-scene=rain]::after {
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(transparent 11%,#08050896 41%,#0805084d 68%,transparent);
+  }
+  .as-cinema > canvas {mask-image:linear-gradient(transparent,#0009 12%,transparent 55%)}
   .as-cinema > svg {opacity:.56;right:-12%;width:85%}
   .as-cinema:is([data-scene=rain],[data-scene=mist]) {height:min(100%,320px);opacity:.76}
   .as-cinema:is([data-scene=rain],[data-scene=mist]) > svg {width:100%;top:-16%;opacity:.86;mask-image:linear-gradient(90deg,transparent 25%,#000 85%)}

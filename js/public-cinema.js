@@ -21,8 +21,7 @@
   };
   if (!scenes[catalog]) return;
   const [selector,scene] = scenes[catalog];
-  if (['mist','rain','grid','press'].includes(scene) &&
-      ['pericia.html','garimpo.html','lendas.html','creepypastas.html'].includes(catalog) &&
+  if (['pericia.html','garimpo.html','lendas.html','creepypastas.html'].includes(catalog) &&
       new URLSearchParams(location.search).get('id')) return;
   const host = document.querySelector(selector);
   if (!host) return;
@@ -123,7 +122,11 @@
   }
   const vertex='attribute vec2 pos; varying vec2 uv; void main(){uv=pos*.5+.5;gl_Position=vec4(pos,0.,1.);}';
   const fragment=`
-    precision mediump float;
+    #ifdef GL_FRAGMENT_PRECISION_HIGH
+      precision highp float;
+    #else
+      precision mediump float;
+    #endif
     varying vec2 uv;
     uniform float time;
     float rand(vec2 p){
