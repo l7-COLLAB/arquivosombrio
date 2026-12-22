@@ -526,6 +526,11 @@ def check_cinema(page, mobile, path, prefix):
         assert layer.is_hidden()
         return
     assert layer.is_visible(), path
+    assert layer.evaluate("e=>!/(?:radial|conic)-gradient/.test(getComputedStyle(e).backgroundImage)"), path
+    if path=='index.html':
+        assert page.locator('.hero-background-decoration').is_hidden()
+    if path=='lendas.html':
+        assert layer.locator('#as-moon').count()==0
     assert layer.evaluate('e=>e.offsetHeight<=465 && e.offsetWidth<=innerWidth+2')
     if path in ('lendas.html','creepypastas.html','pericia.html','dossies.html'):
         iris=layer.locator('.as-iris')

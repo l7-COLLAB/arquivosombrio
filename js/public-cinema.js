@@ -77,18 +77,16 @@
   function draw() {
     if (scene==='mist') return `
       <defs><path id="as-pine" d="M0 -75L-7 -49L-3 -51L-12 -32L-6 -34L-16 -12L-10 -14L-20 4H20L10 -14L16 -12L6 -34L12 -32L3 -51L7 -49Z M-20 2H20V240H-20Z"/>
-      <radialGradient id="as-moon"><stop stop-color="#dcefee" stop-opacity=".54"/><stop offset="1" stop-color="#bcecff" stop-opacity="0"/></radialGradient></defs>
-      <circle cx="431" cy="89" r="116" fill="url(#as-moon)"/><circle cx="431" cy="89" r="32" fill="#cddbd5"/>
-      <path d="M405 99Q420 102 427 81T448 73L452 84L443 90L439 109Z" fill="#77989a" opacity=".28"/>
+      </defs>
       <path d="M316 96q7 -2 11 4q1 -7 9 -9M286 78q5 -1 8 4q1 -5 7 -6M343 64q6 0 9 4q3 -6 9 -6" stroke="#081618" stroke-width="2" fill="none"/>
       ${series(3,ridge)}`;
     if (scene==='rain') return `
-      <defs><linearGradient id="as-light" x2="0" y2="1"><stop stop-color="#ffca84" stop-opacity=".63"/><stop offset="1" stop-color="#ed2939" stop-opacity="0"/></linearGradient></defs>
+      <defs><linearGradient id="as-light" x2="0" y2="1"><stop stop-color="#ffca84" stop-opacity=".12"/><stop offset="1" stop-color="#ed2939" stop-opacity="0"/></linearGradient></defs>
       <g fill="#0b090d">${series(15,i=>'<rect x="'+i*46+'" y="'+(174+noise(i)*85)+'" width="48" height="200"/>')}</g>
       <path d="M0 14Q296 117 640 13M0 4Q372 136 640 32" stroke="#110b0e" stroke-width="3" fill="none"/>
       <path d="M394 97L220 350H558L422 97Z" fill="url(#as-light)"/>
       <g class="as-fringe"><path d="M512 380L509 80Q507 43 463 48Q409 52 408 83" stroke="#100b0f" stroke-width="8" fill="none"/>
-      <path d="M379 97L395 78H421L437 97Z" fill="#100b0f"/><ellipse cx="408" cy="98" rx="24" ry="4" fill="#ffe6ac"/></g>
+      <path d="M379 97L395 78H421L437 97Z" fill="#100b0f"/><ellipse cx="408" cy="98" rx="24" ry="4" fill="#806c53"/></g>
       <path d="M0 360L390 248L640 301V360Z" fill="#080609" opacity=".76"/>
       <g stroke="#fda17d" opacity=".35">${series(30,i=>'<path d="M'+(350+noise(i)*79)+' '+(255+i*3)+'h'+(noise(i*3)*47)+'"/>')}</g>
       <g stroke="#9fcfdf" opacity=".23">${series(110,i=>'<path d="M'+noise(i)*640+' '+noise(i+321)*358+'l-2 8"/>')}</g>`;
@@ -170,8 +168,8 @@
       float low=1.-smoothstep(.04,.44,abs(uv.y-.38));
       ${scene==='rain' ? `
       float drops=rain(uv*vec2(39.,5.),2.2)+.6*rain(uv*vec2(68.,9.),4.);
-      gl_FragColor=vec4(.78,.87,.94,drops*.54+cloud*.09*low);` : `
-      gl_FragColor=vec4(.69,.84,.87,smoothstep(.18,.85,cloud)*low*.54);`}
+      gl_FragColor=vec4(.78,.87,.94,drops*.22+cloud*.05*low);` : `
+      gl_FragColor=vec4(.69,.84,.87,smoothstep(.18,.85,cloud)*low*.20);`}
     }`;
   if (!shader(gl.VERTEX_SHADER,vertex) || !shader(gl.FRAGMENT_SHADER,fragment)) return;
   gl.linkProgram(program);
