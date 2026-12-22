@@ -31,3 +31,16 @@ test('future and draft records cannot enrich listings',()=>{
 test('modified browser scripts parse',()=>{
  for(const file of ['js/script.js','js/arquivo-literario.js','js/public-listings.js']) assert.doesNotThrow(()=>new vm.Script(read(file)));
 });
+
+test('literary cards reuse previews without changing original artwork in the reader',()=>{
+ const source='https://example.org/large.jpg';
+ const thumb='/assets/thumbs/sample.webp';
+ const {ctx}=context({lendas:[{imagem_capa:source,__thumb:thumb}]});
+ const code=read('js/arquivo-literario.js');
+ const card=code.slice(code.indexOf('function card('),code.indexOf('async function init('));
+ vm.runInContext('const config={table:"lendas",label:"LENDA"};const esc=String;'+card,ctx);
+ const record={id:1,titulo:'Lenda',imagem_capa:source};
+ assert.ok(ctx.card(record).includes('src="'+thumb+'"'));
+ assert.equal(record.imagem_capa,source);
+ assert.ok(ctx.card({...record,imagem_capa:source+'?new'}).includes('src="'+source+'?new"'));
+});
