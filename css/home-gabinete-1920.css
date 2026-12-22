@@ -6,9 +6,9 @@
 .home-page .header-content{min-height:72px}
 .home-page .logo-texto{letter-spacing:.09em}
 .home-page .nav-menu a:focus-visible,.home-page .gabinete-action:focus-visible{outline:2px solid var(--as-focus);outline-offset:4px}
-.home-page .hero-section{isolation:isolate;position:relative;background:radial-gradient(ellipse at 87% 8%,rgba(90,30,37,.16),transparent 43%),linear-gradient(115deg,var(--as-bg),var(--as-surface)),var(--as-bg);border-top:0;border-bottom:1px solid rgba(169,138,95,.45);padding-block:clamp(46px,7vw,95px)}
+.home-page .hero-section{isolation:isolate;position:relative;background:linear-gradient(115deg,var(--as-bg),var(--as-surface)),var(--as-bg);border-top:0;border-bottom:1px solid rgba(169,138,95,.45);padding-block:clamp(46px,7vw,95px)}
 .home-page .hero-section:after{content:"";position:absolute;inset:14px;pointer-events:none;border:1px solid rgba(169,138,95,.13);z-index:-1}
-.home-page .hero-background-decoration{width:min(70vw,610px);height:min(70vw,610px);right:-170px;top:-160px;background:radial-gradient(circle,rgba(90,30,37,.18),transparent 65%);pointer-events:none}
+.home-page .hero-background-decoration{display:none}
 .home-page .hero-content{max-width:900px}
 .home-page .hero-classification{display:flex;flex-wrap:wrap;gap:10px 24px;border-bottom:1px solid rgba(169,138,95,.3);padding-bottom:14px;margin-bottom:27px}
 .home-page .hero-classification span,.home-page .hero-eyebrow{color:#d1bb98;font-family:"DM Mono",monospace;letter-spacing:.14em}
@@ -102,8 +102,7 @@
    da composição anterior. Restringir à home; novels e leitores intocados. */
 .home-page .hero-section{
   padding-block:clamp(44px,5.2vw,74px);
-  background:radial-gradient(ellipse at 90% 20%,rgba(90,30,37,.19),transparent 43%),
-             linear-gradient(120deg,var(--as-bg),var(--as-surface));
+  background:linear-gradient(120deg,var(--as-bg),var(--as-surface));
 }
 .home-page .hero-content{max-width:920px}
 .home-page .hero-content .hero-eyebrow{
