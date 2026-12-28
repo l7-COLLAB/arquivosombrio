@@ -689,6 +689,9 @@ def check_responsive_foundation(browser, origin):
             try:
                 page.goto(origin + path, wait_until='domcontentloaded', timeout=20000)
                 page.locator('.as-section-bar button').wait_for(state='visible', timeout=5000)
+                consent = page.get_by_role('button', name='Recusar', exact=True)
+                if consent.count() and consent.first.is_visible():
+                    consent.first.click()
                 assert page.locator('link[data-as-responsive-foundation]').count() == 1
                 assert page.evaluate("""() => {
                     const link = document.querySelector('link[data-as-responsive-foundation]');
@@ -709,9 +712,14 @@ def check_responsive_foundation(browser, origin):
                         assert title.evaluate("e => +getComputedStyle(e).fontSize.replace('px','') >= 26"), width
                         assert page.locator('.gabinete-action').first.bounding_box()['height'] >= 44
                     if width <= 480:
-                        assert page.locator('.hero-editorial-rail').evaluate(
-                            "e => getComputedStyle(e).gridTemplateColumns.trim().split(/ +/).length === 1"
-                        ), (width, 'single track')
+                        rail = page.locator('.hero-editorial-rail').evaluate('''e => {
+                            const style=getComputedStyle(e), rects=[...e.children]
+                              .map(child=>child.getBoundingClientRect()).filter(r=>r.width>0&&r.height>0);
+                            const oneTrack=/^(?:[0-9.]+px|minmax\\(0px, 1fr\\))$/.test(style.gridTemplateColumns);
+                            const stacked=rects.length < 2 || (Math.abs(rects[0].x-rects[1].x)<2 && rects[1].top>=rects[0].bottom-1);
+                            return {display:style.display,track:style.gridTemplateColumns,oneTrack,stacked}
+                        }''')
+                        assert rail['display']=='grid' and rail['oneTrack'] and rail['stacked'], (width, 'single track',rail)
                     if width >= 1024:
                         rects = """() => ['.hero-layout','#hero-rotating-title','.home-featured > .container'].map(s=>{
                           const e=document.querySelector(s),r=e.getBoundingClientRect(), c=getComputedStyle(e);
@@ -723,7 +731,8 @@ def check_responsive_foundation(browser, origin):
                         assert before == after, (width, 'desktop geometry changed', before, after)
                         page.evaluate("document.querySelector('link[data-as-responsive-foundation]').disabled=false")
                     page.screenshot(path=OUT / f'foundation-{width}-home.png')
-                    page.locator('#home-main-feature').screenshot(path=OUT / f'foundation-{width}-featured.png')
+                    if page.locator('#home-main-feature').is_visible():
+                        page.locator('#home-main-feature').screenshot(path=OUT / f'foundation-{width}-featured.png')
                 elif width in (320,390,768,1440):
                     page.screenshot(path=OUT / f'foundation-{width}-{path}.png')
                 print('FOUNDATION OK', width, height, path, dimensions, flush=True)

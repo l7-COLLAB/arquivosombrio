@@ -115,6 +115,7 @@
    naturalmente vertical; nenhum título é comprimido em meia coluna. */
 @media screen and (max-width: 480px) {
   .home-page .home-featured .hero-editorial-rail {
+    display: grid;
     grid-template-columns: minmax(0, 1fr);
   }
   .home-page .home-featured .hero-editorial-strip {
