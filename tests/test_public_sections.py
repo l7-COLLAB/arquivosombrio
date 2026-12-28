@@ -21,6 +21,8 @@ class PublicSections(unittest.TestCase):
                 self.assertEqual(output.count('data-as-catalog='), 1)
                 self.assertEqual(output.count('as-skip-link'),1)
                 self.assertEqual(output.count('data-as-display='),2)
+                self.assertIn('aria-controls="as-sections" aria-expanded="false"', output)
+                self.assertNotIn('autofocus', output.split('<dialog id="as-sections"', 1)[1].split('</dialog>', 1)[0])
                 picker = output.split('<dialog id="as-sections"', 1)[1].split('</dialog>', 1)[0]
                 self.assertEqual(picker.count('aria-current="page"'), 1)
                 for target in build['PUBLIC_SECTIONS']:

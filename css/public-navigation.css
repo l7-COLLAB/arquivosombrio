@@ -99,3 +99,105 @@ body.as-single-nav:has([data-as-catalog="indices.html"]) > header {
 @media(max-width:350px) {
   .as-single-nav .as-section-bar:not(.is-floating) span::before {display:none}
 }
+
+/* Etapa 02 — a single, touch-first navigation capsule. The legacy desktop
+   account strip and scroll-up dock remain unchanged beyond this breakpoint. */
+.as-section-bar .as-dock-link[href="/meu-arquivo.html"] {display:none}
+.as-menu-options[hidden] {display:none!important}
+@media screen and (max-width:767px) {
+  body.as-single-nav .community-access.as-account-relocated {display:none!important}
+  body.as-single-nav .home-header-utility:has(.as-account-relocated):not(:has([data-garimpo-stories-bar]:not([hidden]))) {display:none}
+  .as-single-nav .as-section-bar:is(.is-floating,:not(.is-floating)) > div {
+    box-sizing:border-box;
+    width:min(560px,calc(100% - 16px));
+    min-height:48px;
+    gap:3px;
+    padding:0 5px 0 11px;
+  }
+  /* Keep the same destinations whether the capsule is in its slot or floating. */
+  .as-single-nav .as-section-bar:is(.is-floating,:not(.is-floating)) .as-wordmark {
+    display:flex;flex:0 0 auto;flex-direction:column;justify-content:center;
+    align-items:start;min-height:44px;margin:0 auto 0 0;
+    color:var(--catalog-paper);font:700 11px/1.08 Georgia,serif;
+    letter-spacing:.055em;text-decoration:none;
+  }
+  .as-single-nav .as-section-bar:is(.is-floating,:not(.is-floating)) span {
+    display:none;
+  }
+  .as-single-nav .as-section-bar > div > button {
+    flex:0 0 auto;min-width:52px;min-height:44px;padding-inline:6px;
+    font-size:13px;
+  }
+  .as-single-nav .as-section-bar kbd {display:none}
+  .as-single-nav .as-section-bar:is(.is-floating,:not(.is-floating)) .as-dock-link:is([href="/pesquisa.html"],[href="/meu-arquivo.html"]),
+  .as-single-nav .as-section-bar.is-floating .as-dock-link[href="#top"] {
+    display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;
+    margin:0;padding:0;border-radius:50%;color:var(--catalog-paper);
+  }
+  .as-single-nav .as-section-bar .as-dock-link[href="/"],
+  .as-single-nav .as-section-bar:not(.is-floating) .as-dock-link[href="#top"],
+  body.as-single-nav .as-section-bar.is-floating .as-scroll-percent {display:none}
+  .as-single-nav .as-section-bar.is-floating > div {
+    z-index:450;
+  }
+  .as-single-nav .as-section-bar .as-dock-link:is(:hover,:focus-visible) {
+    color:var(--catalog-ice);background:#94d7e91c;
+  }
+  /* Single vertical scroller: avoid nested scroll containers and large fixed
+     preview blocks, particularly with an open keyboard or in landscape. */
+  #as-sections[open] {
+    display:block;
+    width:min(100%,560px);
+    max-height:calc(100dvh - max(8px,env(safe-area-inset-top,0px)));
+    margin:auto auto 0;
+    padding:10px clamp(12px,3.8vw,20px) max(16px,env(safe-area-inset-bottom,0px));
+    border-radius:16px 16px 0 0;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+  }
+  #as-sections form {
+    position:sticky;top:-10px;z-index:3;
+    padding:4px 0;margin:0 0 8px;
+    background:#151414;
+  }
+  #as-sections form strong {font-size:20px;line-height:1.25;min-width:0}
+  #as-sections form button {order:1}
+  #as-sections input {min-height:44px;font-size:16px;margin:0}
+  #as-sections .as-tabs {margin:8px 0 2px;grid-template-columns:repeat(4,minmax(0,1fr))}
+  #as-sections .as-tabs button {min-width:0;min-height:44px;font-size:13px}
+  #as-sections .as-section-links {grid-template-columns:minmax(0,1fr);overflow:visible;padding:0;min-height:0;margin-top:5px}
+  #as-sections .as-section-links > div {display:flex;flex-wrap:wrap;align-items:center;gap:0}
+  #as-sections .as-section-links a:not([hidden]) {flex:1 1 calc(100% - 48px);min-width:0;padding:5px 8px;font-size:15px}
+  #as-sections .as-info {display:block;width:44px;min-height:44px;flex:0 0 44px;border-radius:6px}
+  #as-sections .as-section-preview {
+    position:static;flex:1 0 100%;min-height:0;margin:0 0 7px;
+    padding:8px 10px;font-size:13px;
+  }
+  #as-sections .as-section-preview b {font-size:15px;margin-bottom:2px}
+  #as-sections .as-menu-options {border-bottom:1px solid var(--catalog-rule);margin:4px 0}
+  #as-sections .as-menu-options summary {
+    min-height:44px;display:flex;align-items:center;justify-content:space-between;
+    cursor:pointer;color:var(--catalog-muted);font:600 13px/1.25 Arial,sans-serif;
+    padding:0 6px;list-style:none;
+  }
+  #as-sections .as-menu-options summary::-webkit-details-marker {display:none}
+  #as-sections .as-menu-options summary::after {content:"+";color:var(--catalog-ice);font-size:20px}
+  #as-sections .as-menu-options[open] summary::after {content:"−"}
+  #as-sections .as-menu-options #forum-auth-area {display:block;text-align:left;min-width:0;width:100%;margin:0 0 6px}
+  #as-sections #forum-auth-area .forum-auth-intro {display:none}
+  #as-sections #forum-auth-area .forum-auth-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #as-sections #forum-auth-area .forum-auth-actions button {
+    width:100%;min-height:44px;margin:0;padding:7px 6px;
+    font:600 13px/1.25 Arial,sans-serif;white-space:normal;text-transform:none;letter-spacing:normal;
+    border:1px solid var(--catalog-rule);border-radius:5px;color:var(--catalog-paper);background:#231c19;
+  }
+  #as-sections #forum-auth-area .forum-auth-actions #forum-btn-login {background:#86161e;border-color:#ef666b;color:#fff}
+  #as-sections #forum-auth-area .forum-user-status {padding:8px 6px;overflow-wrap:anywhere;color:var(--catalog-paper)}
+}
+@media screen and (min-width:600px) and (max-width:767px) {
+  .as-single-nav .as-section-bar:is(.is-floating,:not(.is-floating)) span {
+    display:block;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    margin:0 auto;font-size:11px;
+  }
+  .as-single-nav .as-section-bar:is(.is-floating,:not(.is-floating)) .as-wordmark {margin-right:8px}
+}

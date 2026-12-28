@@ -132,12 +132,12 @@ def add_public_sections(text, path):
         return text
     text = add_skip_link(text)
     assets = ACCESS_ASSETS + ('<link rel="stylesheet" href="/css/public-sections.css?v=3">\n'
-              '<script src="/js/public-sections.js?v=7" defer></script>\n'
+              '<script src="/js/public-sections.js?v=8" defer></script>\n'
               '<link rel="stylesheet" href="/css/public-buttons.css?v=1">\n'
               '<link rel="stylesheet" href="/css/public-glass.css?v=1">\n'
               '<link rel="stylesheet" href="/css/public-cards.css?v=1">\n'
               '<script src="/js/public-cards.js?v=2" defer></script>\n'
-              '<link rel="stylesheet" href="/css/public-navigation.css?v=2">\n'
+              '<link rel="stylesheet" href="/css/public-navigation.css?v=3">\n'
               '<link rel="stylesheet" href="/css/public-feedback.css?v=1">\n'
               '<script src="/js/public-feedback.js?v=2" defer></script>\n'
               '<link rel="stylesheet" href="/css/public-cinema.css?v=1">\n'
@@ -165,7 +165,7 @@ def add_public_sections(text, path):
     </svg>
     <div><a class="as-wordmark" href="/" aria-label="Arquivo Sombrio — página inicial">ARQUIVO<strong>SOMBRIO</strong></a>
     <span>{escape(PUBLIC_SECTIONS[path])}</span>
-    <button type="button" hidden aria-label="Seções do Arquivo Sombrio" aria-haspopup="dialog" aria-controls="as-sections">Seções <kbd aria-hidden="true">Ctrl K</kbd></button></div>
+    <button type="button" hidden aria-label="Seções do Arquivo Sombrio" aria-haspopup="dialog" aria-controls="as-sections" aria-expanded="false">Seções <kbd aria-hidden="true">Ctrl K</kbd></button></div>
 </div>
 '''
     picker = f'''<dialog id="as-sections" aria-labelledby="as-sections-title">
@@ -175,7 +175,7 @@ def add_public_sections(text, path):
       <button type="button" data-as-display="lite" aria-pressed="false">Reduzir efeitos</button>
       <button type="button" data-as-display="contrast" aria-pressed="false">Mais contraste</button>
     </div>
-    <input type="search" aria-label="Filtrar seções" placeholder="Filtrar seções" autofocus>
+    <input type="search" aria-label="Filtrar seções" placeholder="Filtrar seções" autocomplete="off">
     <div class="as-section-links">{''.join(links)}</div>
     <p role="status" hidden>Nenhuma seção encontrada.</p>
 </dialog>
