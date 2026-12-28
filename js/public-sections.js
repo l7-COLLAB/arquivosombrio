@@ -190,7 +190,10 @@
   }
   dialog.addEventListener('close', () => {
     trigger.setAttribute('aria-expanded','false');
-    if (restoreFocus && opener?.isConnected && opener.getClientRects().length) opener.focus({preventScroll:true});
+    // Desktop keeps the native modal's original focus target (including Ctrl+K
+    // from the reading area). Only touch-sized navigation needs explicit return
+    // to the tapped opener, since touch browsers need not focus a tapped link.
+    if (compact.matches && restoreFocus && opener?.isConnected && opener.getClientRects().length) opener.focus({preventScroll:true});
   });
   compact.addEventListener('change', () => {
     syncCompact();

@@ -886,9 +886,16 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Server,
     failures = []
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
-        check_responsive_navigation(browser, origin)
-        check_responsive_foundation(browser, origin)
-        for width, height in [(1440, 900), (390, 844), (360, 800)]:
+        # Independent viewport jobs run concurrently in CI; the default still
+        # runs every test locally for maintainers.
+        mode = os.environ.get('AS_QA_MODE','all')
+        assert mode in ('all','responsive','desktop','mobile390','mobile360'), mode
+        if mode in ('all','responsive'):
+            check_responsive_navigation(browser, origin)
+            check_responsive_foundation(browser, origin)
+        viewports = {'desktop':[(1440,900)],'mobile390':[(390,844)],'mobile360':[(360,800)],
+                     'responsive':[],'all':[(1440,900),(390,844),(360,800)]}
+        for width, height in viewports[mode]:
             mobile = width < 600
             context = browser.new_context(viewport=dict(width=width, height=height), is_mobile=mobile,
                                           has_touch=mobile, reduced_motion='reduce' if mobile else 'no-preference',
