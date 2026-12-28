@@ -12698,6 +12698,7 @@ function renderizarSecaoDocumentalGarimpo(classe, rotulo, titulo, itens) {
                 <small>${escaparHTML(rotulo)}</small>
                 <h2>${escaparHTML(titulo)}</h2>
             </div>
+            ${classe === "daily-reader-hypotheses" ? '<p class="case-theories-note">Hipóteses, linhas de investigação e versões públicas têm pesos diferentes. Uma suspeita não comprova autoria.</p>' : ""}
             <div class="daily-reader-documental-list">
                 ${lista.map((item, indice) => `
                     <article>
@@ -12714,8 +12715,11 @@ function renderizarSecaoDocumentalGarimpo(classe, rotulo, titulo, itens) {
                                     ? texto.match(/^([^:\n]{3,85}):\s+([\s\S]+)$/) : null;
                                 const cabecalho = tituloExplicito || (partes ? partes[1] : "");
                                 const corpo = partes ? partes[2] : texto;
-                                return `${cabecalho ? `<h3>${escaparHTML(cabecalho)}</h3>` : ""}
-                                    <p>${escaparHTML(corpo).replace(/\n/g, "<br>")}</p>`;
+                                const teoria = classe === "daily-reader-hypotheses" && item && typeof item === "object";
+                                const status = teoria && item.classificacao ? String(item.classificacao) : "";
+                                const referencia = teoria ? urlImagemDocumentalGarimpo(item.url || item.link || item.link_fonte) : "";
+                                return `${status ? `<small>${escaparHTML(status)}</small>` : ""}${cabecalho ? `<h3>${escaparHTML(cabecalho)}</h3>` : ""}
+                                    <p>${escaparHTML(corpo).replace(/\n/g, "<br>")}</p>${referencia ? `<a href="${escaparHTML(referencia)}" target="_blank" rel="noopener noreferrer">Consultar referência</a>` : ""}`;
                             })()}
                         </div>
                     </article>`).join("")}
@@ -12826,9 +12830,9 @@ async function renderizarDetalheCasoDiario(container, caso) {
             ${caso.imagem_capa ? `<img class="daily-reader-cover" src="${escaparHTML(caso.imagem_capa)}" alt="${escaparHTML(caso.titulo || "Imagem de capa do registro")}" loading="eager">` : ""}
             <p class="daily-reader-lead">${escaparHTML(caso.resumo || "")}</p>
             <div class="daily-reader-text">${renderizarTextoEditorialComTitulos(caso.conteudo || "")}</div>
+            ${renderizarSecaoDocumentalGarimpo("daily-reader-hypotheses", "LEITURAS DO CASO", "Teorias do caso", caso.hipoteses)}
             ${renderizarCronologiaGarimpo(caso.cronologia)}
             ${renderizarSecaoDocumentalGarimpo("daily-reader-evidence", "VESTÍGIOS E ELEMENTOS", "Evidências", caso.evidencias)}
-            ${renderizarSecaoDocumentalGarimpo("daily-reader-hypotheses", "LEITURAS DO CASO", "Hipóteses e controvérsias", caso.hipoteses)}
             ${renderizarSituacaoGarimpo(caso.situacao_oficial, caso.status_caso)}
             <section class="daily-reader-gallery" data-daily-gallery hidden><div class="daily-reader-section-head"><small>ANEXOS VISUAIS</small><h2>Imagens do arquivo</h2></div></section>
             ${fontes.length ? `<section class="daily-reader-sources"><div class="daily-reader-section-head"><small>REFERÊNCIAS</small><h2>Fontes</h2></div>${fontes.map(fonte => `<a href="${escaparHTML(fonte.url || "#")}" target="_blank" rel="noopener noreferrer">${escaparHTML(fonte.titulo || fonte.url || "Fonte")}</a>`).join("")}</section>` : ""}

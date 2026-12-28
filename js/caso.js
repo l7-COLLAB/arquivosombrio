@@ -763,6 +763,7 @@ async function renderizarCaso(caso) {
 
     // Integra campos editoriais existentes à leitura sem duplicar blocos.
     completarCronologiaEReferenciasDossie(caso);
+    organizarTeoriasAntesDaCronologia(caso);
 
     /*
      * Os recursos de leitura são iniciados somente depois que o conteúdo
@@ -3123,6 +3124,35 @@ function renderizarFontesBlocoDossie(dados) {
     return secao;
 }
 
+
+/* Prateleira editorial: respeita as hipóteses cadastradas, sem inventar conteúdo. */
+function organizarTeoriasAntesDaCronologia(caso) {
+    const historia = document.getElementById("caso-historia");
+    if (!historia) return;
+    const timeline = historia.querySelector(".case-content-timeline");
+    let secoes = Array.from(historia.querySelectorAll(".case-content-hypotheses"));
+    if (!secoes.length && Array.isArray(caso.teorias) && caso.teorias.length) {
+        const secao = renderizarCardsBlocoDossie("hipoteses", { titulo: "Teorias do caso", itens: caso.teorias });
+        if (secao) { historia.appendChild(secao); secoes = [secao]; }
+    }
+    if (!secoes.length) {
+        const legado = document.getElementById("teorias");
+        if (legado) legado.hidden = true;
+        return;
+    }
+    const legado = document.getElementById("teorias");
+    if (legado) legado.hidden = true;
+    secoes.forEach(secao => {
+        if (timeline) timeline.before(secao);
+    });
+    const primeira = secoes[0];
+    const titulo = primeira.querySelector("h3");
+    if (titulo) titulo.textContent = "Teorias do caso";
+    if (!primeira.querySelector(".case-theories-note")) {
+        const nota = criarElementoTextoDossie("p", "Hipóteses, linhas de investigação e versões públicas têm pesos diferentes. Consulte o status e as fontes; uma suspeita não comprova autoria.", "case-theories-note");
+        if (titulo) titulo.after(nota); else primeira.prepend(nota);
+    }
+}
 
 /* Integração editorial: blocos já existentes têm precedência.
    Não inferir datas, não criar fontes ou completar lacunas com texto genérico. */
