@@ -668,12 +668,81 @@ def check(page, mobile, path, prefix):
         assert bool(card.evaluate("e => e.style.getPropertyValue('--spot-x')")) == (not mobile)
 
 
+def check_responsive_foundation(browser, origin):
+    """Validate the real generated HTML and its stylesheet at common widths.
+    External services are blocked; no writes to production or test accounts."""
+    widths = [(320, 568), (360, 800), (375, 667), (390, 844),
+              (414, 896), (430, 932), (540, 960), (768, 1024),
+              (820, 1180), (1024, 768), (1440, 900)]
+    pages = ('index.html', 'dossies.html', 'pericia.html', 'garimpo.html',
+             'lendas.html', 'creepypastas.html', 'pesquisa.html', 'novels.html', 'atlas.html')
+    for width, height in widths:
+        mobile = width < 768
+        context = browser.new_context(viewport=dict(width=width, height=height),
+                                      is_mobile=mobile, has_touch=mobile,
+                                      reduced_motion='reduce', service_workers='block')
+        context.route('**/*', lambda route: route.continue_() if route.request.url.startswith(origin) else route.abort())
+        # All core entry points at boundary widths; homepage at every dimension.
+        targets = pages if width in (320, 390, 768, 1440) else ('index.html',)
+        for path in targets:
+            page = context.new_page()
+            try:
+                page.goto(origin + path, wait_until='domcontentloaded', timeout=20000)
+                page.locator('.as-section-bar button').wait_for(state='visible', timeout=5000)
+                assert page.locator('link[data-as-responsive-foundation]').count() == 1
+                assert page.evaluate("""() => {
+                    const link = document.querySelector('link[data-as-responsive-foundation]');
+                    return !!link.sheet && link.sheet.cssRules.length >= 4;
+                }"""), (width, path, 'stylesheet')
+                dimensions = page.evaluate("""() => ({
+                    viewport: document.documentElement.clientWidth,
+                    scroll: document.documentElement.scrollWidth,
+                    inner: innerWidth
+                })""")
+                assert dimensions['viewport'] == width, (width, path, dimensions)
+                assert dimensions['scroll'] <= width + 1, (width, path, dimensions)
+                if path == 'index.html':
+                    title = page.locator('#hero-rotating-title')
+                    assert title.is_visible()
+                    assert title.evaluate("e => e.scrollWidth <= e.clientWidth+1"), (width, 'hero text')
+                    if width <= 767:
+                        assert title.evaluate("e => +getComputedStyle(e).fontSize.replace('px','') >= 26"), width
+                        assert page.locator('.gabinete-action').first.bounding_box()['height'] >= 44
+                    if width <= 480:
+                        assert page.locator('.hero-editorial-rail').evaluate(
+                            "e => getComputedStyle(e).gridTemplateColumns.trim().split(/ +/).length === 1"
+                        ), (width, 'single track')
+                    if width >= 1024:
+                        rects = """() => ['.hero-layout','#hero-rotating-title','.home-featured > .container'].map(s=>{
+                          const e=document.querySelector(s),r=e.getBoundingClientRect(), c=getComputedStyle(e);
+                          return [r.x,r.y,r.width,r.height,c.fontSize,c.fontFamily]
+                        })"""
+                        after = page.evaluate(rects)
+                        page.evaluate("document.querySelector('link[data-as-responsive-foundation]').disabled=true")
+                        before = page.evaluate(rects)
+                        assert before == after, (width, 'desktop geometry changed', before, after)
+                        page.evaluate("document.querySelector('link[data-as-responsive-foundation]').disabled=false")
+                    page.screenshot(path=OUT / f'foundation-{width}-home.png')
+                    page.locator('#home-main-feature').screenshot(path=OUT / f'foundation-{width}-featured.png')
+                elif width in (320,390,768,1440):
+                    page.screenshot(path=OUT / f'foundation-{width}-{path}.png')
+                print('FOUNDATION OK', width, height, path, dimensions, flush=True)
+            except Exception:
+                page.screenshot(path=OUT / f'foundation-{width}-{path}-failure.png')
+                raise
+            finally:
+                page.close()
+        context.close()
+
+
+
 with http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Server, directory=str(ROOT))) as server:
     origin = f'http://127.0.0.1:{server.server_port}/'
     threading.Thread(target=server.serve_forever, daemon=True).start()
     failures = []
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
+        check_responsive_foundation(browser, origin)
         for width, height in [(1440, 900), (390, 844), (360, 800)]:
             mobile = width < 600
             context = browser.new_context(viewport=dict(width=width, height=height), is_mobile=mobile,

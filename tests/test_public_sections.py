@@ -15,7 +15,7 @@ class PublicSections(unittest.TestCase):
                 output = inject(source, path)
                 self.assertEqual(inject(output, path), output)
                 output = build['harden_html'](build['add_global_tooltip'](output))
-                for asset in ('public-type.js', 'public-type.css', 'public-access.css', 'public-access.js', 'public-cinema.css', 'public-cinema.js', 'public-feedback.css', 'public-feedback.js', 'public-navigation.css', 'public-cards.css', 'public-cards.js', 'public-glass.css', 'public-buttons.js', 'public-buttons.css', 'public-sections.js', 'public-sections.css', 'global-tooltip.js'):
+                for asset in ('responsive-foundation.css', 'public-type.js', 'public-type.css', 'public-access.css', 'public-access.js', 'public-cinema.css', 'public-cinema.js', 'public-feedback.css', 'public-feedback.js', 'public-navigation.css', 'public-cards.css', 'public-cards.js', 'public-glass.css', 'public-buttons.js', 'public-buttons.css', 'public-sections.js', 'public-sections.css', 'global-tooltip.js'):
                     self.assertEqual(output.count(asset), 1)
                     self.assertLess(output.index('Content-Security-Policy'), output.index(asset))
                 self.assertEqual(output.count('data-as-catalog='), 1)
@@ -26,6 +26,21 @@ class PublicSections(unittest.TestCase):
                 for target in build['PUBLIC_SECTIONS']:
                     href = '/' + target.removesuffix('index.html')
                     self.assertIn(f'href="{href}"', picker)
+
+    def test_responsive_foundation_scope_and_order(self):
+        source = '<html><head><link rel="stylesheet" href="editorial.css"></head><body><main></main></body></html>'
+        for path in build['PUBLIC_SECTIONS']:
+            result = inject(source, path)
+            self.assertEqual(result.count('data-as-responsive-foundation'), 1)
+            self.assertLess(result.index('editorial.css'), result.index('responsive-foundation.css'))
+            self.assertLess(result.index('public-type.css'), result.index('responsive-foundation.css'))
+            self.assertEqual(inject(result, path), result)
+        for path in ('admin-v2/index.html', 'caso.html', 'novel.html', 'edicoes/checkout.html', 'edicoes/leitor.html'):
+            self.assertNotIn('responsive-foundation.css', inject(source, path))
+        css = (ROOT / 'css/responsive-foundation.css').read_text()
+        self.assertIn('--as-layout-gutter', css)
+        self.assertIn('max-width: 767px', css)
+        self.assertNotIn('!important; overflow-x: hidden', css)
 
     def test_only_local_assets_use_content_versions(self):
         from tempfile import TemporaryDirectory

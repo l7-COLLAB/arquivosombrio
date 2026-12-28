@@ -1,0 +1,132 @@
+/* Arquivo Sombrio | Etapa 01 — Fundação responsiva.
+   Carregado uma vez na montagem dos catálogos públicos, depois dos estilos
+   de cada editoria. Não altera conteúdo, paleta, fontes ou leitores/checkout.
+   Não mascara transbordamentos com overflow-x:hidden no documento. */
+:root {
+  --as-layout-gutter: 24px;
+  --as-layout-section-gap: 44px;
+  --as-layout-content-gap: 16px;
+  --as-layout-touch: 44px;
+}
+
+/* Tablet e notebook compacto: uma margem compartilhada em superfícies públicas. */
+@media screen and (max-width: 1023px) {
+  :root {
+    --as-layout-gutter: clamp(20px, 3.2vw, 32px);
+    --as-layout-section-gap: clamp(36px, 5vw, 48px);
+    --as-layout-content-gap: clamp(12px, 2vw, 20px);
+  }
+  body:is(.home-page,.archive-page,.forensic-page,.garimpo-page,.forum-page,[data-archive-type])
+    :is(main > section > .container, main > aside > .container,
+        main > .container:not(.daily-case-detail,.archive-literary-detail), footer > .container) {
+    width: min(calc(100% - 2 * var(--as-layout-gutter)), var(--container, 1220px));
+    min-inline-size: 0;
+    margin-inline: auto;
+  }
+  body.as-search-page .as-search-container {
+    width: min(1150px, calc(100% - 2 * var(--as-layout-gutter)));
+    min-inline-size: 0;
+  }
+  body:has(#atlas-main) :is(main.shell,.footer > .shell) {
+    width: min(1280px, calc(100% - 2 * var(--as-layout-gutter)));
+    min-inline-size: 0;
+  }
+  body.novels:has(#novel-grid) > .novel-shell {
+    width: min(1180px, calc(100% - 2 * var(--as-layout-gutter)));
+    min-inline-size: 0;
+  }
+  body:is(.home-page,.archive-page,.forensic-page,.garimpo-page,.forum-page,[data-archive-type])
+    :is(.section-header,.home-featured-heading,.home-compact-heading,.hero-content,.hero-editorial-strip-copy) {
+    min-inline-size: 0;
+  }
+  body:is(.home-page,.archive-page,.forensic-page,.garimpo-page,.forum-page,[data-archive-type])
+    :is(.section-header,.home-featured-heading,.home-compact-heading) > * {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+  body:is(.home-page,.archive-page,.forensic-page,.garimpo-page,.forum-page,[data-archive-type])
+    :is(.section-header,.home-featured-heading,.home-compact-heading) :is(h1,h2,h3,a) {
+    overflow-wrap: break-word;
+    white-space: normal;
+  }
+}
+
+/* Celulares, inclusive 761–767 px: a composição pode quebrar antes de apertar. */
+@media screen and (max-width: 767px) {
+  :root {
+    --as-layout-gutter: clamp(12px, 4vw, 20px);
+    --as-layout-section-gap: clamp(34px, 8vw, 44px);
+    --as-layout-content-gap: clamp(10px, 3vw, 16px);
+    --as-layout-hero-size: clamp(1.65rem, 7.2vw, 2.75rem);
+  }
+  .home-page .home-featured,
+  .home-page :is(.cases-section,.home-novels,.home-daily-section,.home-literary-archives,.forensic-section,.books-section) {
+    padding-block: var(--as-layout-section-gap);
+  }
+  .home-page .hero-content .hero-rotating-title {
+    font-size: var(--as-layout-hero-size) !important;
+    line-height: 1.17 !important;
+    max-width: 100% !important;
+    overflow-wrap: anywhere;
+  }
+  .home-page .hero-content .hero-rotating-title :is(.hero-title-line,.hero-title-accent) {
+    overflow-wrap: anywhere;
+  }
+  .home-page .hero-content .hero-description {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+  .home-page .hero-content .gabinete-action {
+    min-block-size: var(--as-layout-touch);
+    max-inline-size: 100%;
+    white-space: normal;
+  }
+  .home-page :is(.home-featured-heading,.home-compact-heading,.section-header) {
+    flex-wrap: wrap;
+    row-gap: var(--as-layout-content-gap);
+  }
+  .home-page :is(.home-featured-heading,.home-compact-heading) > a {
+    max-inline-size: 100%;
+    text-align: start;
+    min-block-size: var(--as-layout-touch);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .home-page .home-featured .hero-editorial-strip-copy {
+    min-inline-size: 0;
+  }
+  /* Reduz quebra artificial de palavras em telas nas quais duas colunas
+     ainda são possíveis, sem ocultar o link ou a leitura relacionada. */
+  .home-page .home-featured .hero-editorial-strip-copy strong {
+    overflow-wrap: break-word;
+  }
+  body:is(.home-page,.archive-page,.forensic-page,.garimpo-page,.forum-page,[data-archive-type],.as-search-page,.novels)
+    :is(.archive-search-panel,.forensic-tools,.archive-literary-search,.as-search-input-row,.novel-tools)
+    :is(input:not([type=checkbox],[type=radio],[type=file]),select) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    min-block-size: var(--as-layout-touch);
+    box-sizing: border-box;
+  }
+}
+
+/* Em telefone estreito, a faixa de leituras relacionadas vira uma lista
+   naturalmente vertical; nenhum título é comprimido em meia coluna. */
+@media screen and (max-width: 480px) {
+  .home-page .home-featured .hero-editorial-rail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-page .home-featured .hero-editorial-strip {
+    min-height: 0;
+    padding-block: 14px;
+  }
+  .home-page .home-featured .hero-editorial-strip-copy strong {
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
+  }
+  .home-page :is(.home-featured-heading,.home-compact-heading) > :first-child {
+    flex: 1 1 100%;
+  }
+}

@@ -36,7 +36,6 @@
  .home-page .gabinete-header-rule{padding-inline:15px;font-size:8px;letter-spacing:.08em}
  .home-page .hero-section{padding-block:37px 45px}
  .home-page .hero-section:after{inset:8px}
- .home-page .hero-content .hero-rotating-title{font-size:clamp(2.8rem,10vw,4rem)!important;max-width:100%}
  .home-page .hero-classification{margin-bottom:21px}
  .home-page .gabinete-manifesto{margin-top:22px;padding:12px 15px}
  .home-page .gabinete-actions{flex-direction:column}
@@ -88,13 +87,6 @@
 .home-page :is(.gabinete-action,.hero-editorial-feature,.hero-editorial-strip):focus-visible{
   outline:2px solid var(--as-focus);
   outline-offset:3px;
-}
-@media (max-width:760px){
-  /* Manter a tipografia e a hierarquia móvel aprovadas anteriormente. */
-  .home-page .hero-content .hero-rotating-title{
-    font-size:clamp(2.8rem,10vw,4rem)!important;
-    max-width:100%;
-  }
 }
 
 /* Hero final — revisão editorial aprovada.
@@ -192,7 +184,7 @@
 @media(max-width:760px){
   .home-page .hero-section{padding-block:32px 39px!important}
   .home-page .hero-content .hero-rotating-title{
-    font-size:clamp(1.82rem,7.2vw,2.75rem)!important;
+    font-size:var(--as-layout-hero-size,clamp(1.65rem,7.2vw,2.75rem))!important;
     line-height:1.17!important;
     max-width:100%!important;
     overflow-wrap:anywhere;
@@ -200,9 +192,6 @@
   .home-page .hero-content .hero-rotating-title .hero-title-accent{overflow-wrap:anywhere}
   .home-page .hero-content .hero-description{font-size:.9rem;line-height:1.7}
   .home-page .hero-content .gabinete-manifesto{margin-top:22px;font-size:.8rem}
-}
-@media(max-width:360px){
-  .home-page .hero-content .hero-rotating-title{font-size:clamp(1.65rem,7vw,1.9rem)!important}
 }
 
 /* Rotação editorial: duas cores, Archivo Black em ambas as linhas.
