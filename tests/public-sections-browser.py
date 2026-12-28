@@ -98,7 +98,7 @@ def effects(page, mobile, path, prefix):
         top.tap() if mobile else top.click()
         wait_until(page, 'scrollY === 0')
         page.evaluate("document.querySelector('#qa-topic').remove();document.activeElement.blur()")
-    if path == 'pericia.html':
+    if path == 'pericia.html' and not mobile:
         page.locator('.as-section-bar.is-floating').wait_for(state='detached', timeout=5000)
         page.evaluate("window.scrollTo(0, 520)")
         page.locator('.as-section-bar.is-floating').wait_for()
@@ -114,7 +114,8 @@ def effects(page, mobile, path, prefix):
         document.activeElement.blur();
         window.scrollTo(0, 980);
     }""")
-    wait_until(page, "!document.querySelector('.as-section-bar').classList.contains('is-floating')")
+    wait_until(page, "document.querySelector('.as-section-bar').classList.contains('is-floating')" if mobile else
+                       "!document.querySelector('.as-section-bar').classList.contains('is-floating')")
     page.evaluate("window.scrollTo(0, 0); document.querySelector('#qa-height').remove()")
     wait_until(page, 'scrollY === 0')
     wait_until(page, '''() => {
@@ -457,6 +458,8 @@ def audit_display(page, width):
     assert before>100
     lite = dialog.locator('[data-as-display=lite]')
     contrast = dialog.locator('[data-as-display=contrast]')
+    if width<600:
+        dialog.locator('.as-menu-options summary').tap()
     assert lite.bounding_box()['height']>=44 and contrast.bounding_box()['height']>=44
     if width<600:
         lite.tap()
@@ -482,6 +485,8 @@ def audit_display(page, width):
     assert not page.locator('as-word').count()
     page.keyboard.press('Control+k')
     dialog.wait_for()
+    if width<600:
+        dialog.locator('.as-menu-options summary').tap()
     lite.click()
     contrast.click()
     page.locator('.as-cinema').wait_for()
@@ -567,8 +572,19 @@ def check(page, mobile, path, prefix):
     assert page.locator('.as-wordmark[href="/"]').is_visible()
     assert page.locator('.as-section-bar a[href="/pesquisa.html"]').is_visible()
     if path=='index.html':
-        assert page.locator('#forum-btn-login').is_visible()
-        assert page.locator('#forum-btn-signup').is_visible()
+        assert page.locator('#forum-btn-login').count() == 1
+        assert page.locator('#forum-btn-signup').count() == 1
+        assert page.locator('#forum-btn-login').is_visible() == (not mobile)
+        if mobile:
+            bar_account = page.locator('.as-section-bar a[href="/meu-arquivo.html"]')
+            assert bar_account.is_visible()
+            bar_account.tap()
+            page.locator('#as-sections').wait_for()
+            assert page.locator('#as-sections .as-menu-options').evaluate('e=>e.open')
+            assert page.locator('#as-sections #forum-btn-login').is_visible()
+            assert page.locator('#as-sections #forum-btn-signup').is_visible()
+            page.keyboard.press('Escape')
+            page.locator('#as-sections').wait_for(state='hidden')
     check_cinema(page,mobile,path,prefix)
     if path!='meu-arquivo.html':
         assert page.locator('.as-skip-link').evaluate('''e=>{
@@ -602,7 +618,7 @@ def check(page, mobile, path, prefix):
     assert dialog.evaluate('e => e.scrollWidth <= e.clientWidth + 1 && e.getBoundingClientRect().bottom <= innerHeight+1')
     assert dialog.evaluate("e => getComputedStyle(e).backgroundImage.includes('feTurbulence')")
     assert dialog.locator('form').evaluate("e => getComputedStyle(e,'::after').backgroundImage.includes('repeating-linear-gradient')")
-    assert dialog.locator('input:focus').count() == 1
+    assert dialog.locator('#as-sections-title:focus' if mobile else 'input:focus').count() == 1
     assert dialog.locator('a:visible').count() == len(PAGES)+3
     for href in ('/#livros','/edicoes/leitura-online.html#meus-livros','/meu-arquivo.html#observacao'):
         assert dialog.locator(f'a[href="{href}"]').count()==1
@@ -745,14 +761,141 @@ def check_responsive_foundation(browser, origin):
 
 
 
+def check_responsive_navigation(browser, origin):
+    """Test tap geometry, modal scoping, persistent mobile dock and keyboard operation."""
+    sizes = [(320,568),(360,800),(375,667),(390,844),(414,896),(430,932),
+             (540,960),(667,375),(740,360),(768,1024),(820,1180),(1024,768),(1440,900)]
+    core = ('index.html','dossies.html','pericia.html','garimpo.html','lendas.html',
+            'creepypastas.html','pesquisa.html','novels.html','atlas.html','forum.html','edicoes/index.html')
+    for width,height in sizes:
+        compact = width <= 767
+        context = browser.new_context(viewport=dict(width=width,height=height),
+           is_mobile=compact,has_touch=compact,reduced_motion='reduce',service_workers='block')
+        context.route('**/*',lambda route: route.continue_() if route.request.url.startswith(origin) else route.abort())
+        targets = core if width in (320,390,768,1440) else ('index.html',)
+        for path in targets:
+            page = context.new_page()
+            page.set_default_timeout(6500)
+            try:
+                page.goto(origin+path,wait_until='domcontentloaded')
+                bar = page.locator('.as-section-bar')
+                trigger = bar.locator('button')
+                trigger.wait_for()
+                consent = page.get_by_role('button',name='Recusar',exact=True)
+                if consent.count() and consent.first.is_visible():
+                    consent.first.click()
+                def assert_geometry():
+                    result = bar.evaluate("""e=>{
+                      const shell=e.querySelector(':scope > div'), r=shell.getBoundingClientRect();
+                      const items=[...shell.querySelectorAll(':scope > a,:scope > button')]
+                        .filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden')
+                        .map(e=>({name:e.getAttribute('aria-label'),...e.getBoundingClientRect().toJSON()}));
+                      return {items,shell:r.toJSON(),scroll:shell.scrollWidth,client:shell.clientWidth,width:innerWidth,
+                        overlap:items.some((a,i)=>items.slice(i+1).some(b=>a.right>b.left+1&&a.left<b.right-1&&a.bottom>b.top+1&&a.top<b.bottom-1))};
+                    }""")
+                    assert result['scroll']<=result['client']+1 and not result['overlap'], (width,path,result)
+                    assert result['shell']['left']>=-1 and result['shell']['right']<=width+1,(width,path,result)
+                    for item in result['items']:
+                        assert item['height']>=43 and item['width']>=43,(width,path,item)
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'), (width,path)
+                assert_geometry()
+                account = bar.locator('a[href="/meu-arquivo.html"]')
+                assert account.is_visible() == compact
+                assert bar.locator('a[href="/pesquisa.html"]').is_visible()
+                if compact and path in ('index.html','dossies.html','pericia.html','forum.html'):
+                    assert page.locator('.community-access.as-account-relocated').is_hidden()
+                    assert page.locator('#as-sections #forum-auth-area').count()==1
+                    account.tap()
+                    dialog=page.locator('#as-sections')
+                    dialog.wait_for()
+                    assert dialog.locator('#forum-btn-login').is_visible()
+                    assert dialog.locator('#forum-btn-signup').is_visible()
+                    assert dialog.locator('.as-menu-options').evaluate('e=>e.open')
+                    if path=='index.html':
+                        page.screenshot(path=OUT/f'nav-{width}-account.png')
+                    page.keyboard.press('Escape')
+                    dialog.wait_for(state='hidden')
+                    wait_until(page,"document.activeElement.getAttribute('href')==='/meu-arquivo.html'")
+                trigger.tap() if compact else trigger.click()
+                dialog=page.locator('#as-sections')
+                dialog.wait_for()
+                assert trigger.get_attribute('aria-expanded')=='true'
+                assert dialog.evaluate("""e=>{const r=e.getBoundingClientRect();return e.scrollWidth<=e.clientWidth+1&&r.left>=-1&&r.right<=innerWidth+1&&r.top>=-1&&r.bottom<=innerHeight+1}"""),(width,path)
+                assert dialog.locator('#as-sections-title:focus' if compact else 'input:focus').count()==1
+                assert dialog.locator('.as-section-links a:visible').count()==len(PAGES)+3
+                if compact:
+                    assert not dialog.locator('.as-section-preview').is_visible()
+                    dialog.locator('.as-tabs button').nth(1).tap()
+                    assert dialog.locator('.as-section-links a:visible').count()==5
+                    dialog.locator('.as-info:visible').first.tap()
+                    assert dialog.locator('.as-section-links .as-section-preview b').inner_text()=='Dossiês'
+                    dialog.locator('.as-info:visible').first.tap()
+                    assert not dialog.locator('.as-section-preview').is_visible()
+                dialog.locator('input').fill('pericia')
+                assert dialog.locator('.as-section-links a:visible').count()==1
+                assert dialog.locator('.as-section-links a:visible').get_attribute('href')=='/pericia.html'
+                dialog.locator('input').fill('nao-existe-qa')
+                assert dialog.get_by_role('status').is_visible()
+                dialog.locator('input').fill('')
+                if path=='index.html':
+                    page.screenshot(path=OUT/f'nav-{width}-menu.png')
+                dialog.locator('form button').click()
+                dialog.wait_for(state='hidden')
+                wait_until(page,"document.querySelector('.as-section-bar button').getAttribute('aria-expanded')==='false'")
+                wait_until(page,"document.activeElement.matches('.as-section-bar button')")
+                if compact:
+                    page.evaluate("""() => {
+                      document.activeElement.blur();
+                      const filler=document.createElement('div');filler.id='nav-qa-height';filler.style.height='200vh';document.body.append(filler);
+                      document.documentElement.style.scrollBehavior='auto';scrollTo(0,900)
+                    }""")
+                    wait_until(page,"document.querySelector('.as-section-bar').classList.contains('is-floating')")
+                    page.wait_for_timeout(3200 if path=='index.html' and width==320 else 100)
+                    assert bar.locator('a[href="/pesquisa.html"]').is_visible()
+                    assert account.is_visible()
+                    assert bar.locator('a[href="#top"]').is_visible()
+                    assert_geometry()
+                    if path=='index.html':
+                        page.screenshot(path=OUT/f'nav-{width}-floating.png')
+                    bar.locator('a[href="#top"]').tap()
+                    wait_until(page,'scrollY===0')
+                    wait_until(page,"!document.querySelector('.as-section-bar').classList.contains('is-floating')")
+                if path=='index.html':
+                    page.screenshot(path=OUT/f'nav-{width}-home.png')
+                    if width==390:
+                        # Same auth nodes survive orientation/desktop resizing.
+                        page.set_viewport_size(dict(width=1024,height=768))
+                        wait_until(page,"!!document.querySelector('.community-access #forum-btn-login')")
+                        assert page.locator('#forum-btn-login').is_visible()
+                        page.set_viewport_size(dict(width=390,height=844))
+                        wait_until(page,"!!document.querySelector('#as-sections #forum-btn-login')")
+                        assert page.locator('#forum-btn-login').count()==1
+                print('NAVIGATION OK',width,height,path,flush=True)
+            except Exception:
+                page.screenshot(path=OUT/f'nav-{width}-{path.replace("/","-")}-failure.png')
+                raise
+            finally:
+                page.close()
+        context.close()
+
+
+
 with http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Server, directory=str(ROOT))) as server:
     origin = f'http://127.0.0.1:{server.server_port}/'
     threading.Thread(target=server.serve_forever, daemon=True).start()
     failures = []
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
-        check_responsive_foundation(browser, origin)
-        for width, height in [(1440, 900), (390, 844), (360, 800)]:
+        # Independent viewport jobs run concurrently in CI; the default still
+        # runs every test locally for maintainers.
+        mode = os.environ.get('AS_QA_MODE','all')
+        assert mode in ('all','responsive','desktop','mobile390','mobile360'), mode
+        if mode in ('all','responsive'):
+            check_responsive_navigation(browser, origin)
+            check_responsive_foundation(browser, origin)
+        viewports = {'desktop':[(1440,900)],'mobile390':[(390,844)],'mobile360':[(360,800)],
+                     'responsive':[],'all':[(1440,900),(390,844),(360,800)]}
+        for width, height in viewports[mode]:
             mobile = width < 600
             context = browser.new_context(viewport=dict(width=width, height=height), is_mobile=mobile,
                                           has_touch=mobile, reduced_motion='reduce' if mobile else 'no-preference',

@@ -7,6 +7,51 @@
   const input = dialog.querySelector('input');
   const links = [...dialog.querySelectorAll('a')];
   const empty = dialog.querySelector('[role=status]');
+  // A width breakpoint is independent of input type (including narrow desktop windows).
+  const compact = matchMedia('(max-width:767px)');
+  const titleHeading = dialog.querySelector('#as-sections-title');
+  titleHeading.tabIndex = -1;
+  const displayOptions = dialog.querySelector('.as-display');
+  const originalOptionsPosition = document.createComment('Preferências do acervo');
+  displayOptions.before(originalOptionsPosition);
+  const options = document.createElement('details');
+  options.className = 'as-menu-options';
+  options.hidden = true;
+  const summary = document.createElement('summary');
+  summary.textContent = 'Conta e preferências';
+  options.append(summary);
+  const accountArea = document.getElementById('forum-auth-area');
+  const accountShell = accountArea?.closest('.community-access');
+  const originalAccountPosition = document.createComment('Identificação da comunidade');
+  accountArea?.before(originalAccountPosition);
+  input.after(options);
+  // Retain the original nodes, IDs, session state and authentication listeners.
+  function syncCompact() {
+    if (compact.matches) {
+      options.hidden = false;
+      options.append(displayOptions);
+      if (accountArea && accountShell) {
+        options.insertBefore(accountArea, displayOptions);
+        accountShell.classList.add('as-account-relocated');
+      }
+    } else {
+      originalOptionsPosition.after(displayOptions);
+      if (accountArea && accountShell) {
+        originalAccountPosition.after(accountArea);
+        accountShell.classList.remove('as-account-relocated');
+      }
+      options.open = false;
+      options.hidden = true;
+    }
+  }
+  // Native login/signup dialogs must be above the picker, not behind its top layer.
+  let restoreFocus = true;
+  accountArea?.addEventListener('click', e => {
+    if (dialog.open && e.target.closest('#forum-btn-login,#forum-btn-signup,#forum-btn-logout,#forum-btn-delete-account')) {
+      restoreFocus = false;
+      dialog.close();
+    }
+  }, true);
   const normalize = s => s.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const catalog = {
     '/#livros': [2, 'Consulte as leituras selecionadas sobre investigação, ciência e folclore.'],
@@ -37,21 +82,31 @@
   strip.setAttribute('aria-label','Grupos de seções');
   const preview = document.createElement('aside');
   preview.className = 'as-section-preview';
+  preview.id = 'as-section-info';
   preview.setAttribute('aria-live','polite');
   list.before(strip, preview);
   list.id = 'as-destinations';
   list.setAttribute('role','tabpanel');
   let displayedPreview;
-  function showPreview(link) {
-    if (displayedPreview === link) return;
+  function showPreview(link, explicit = false) {
+    if (compact.matches && !explicit) return;
+    if (displayedPreview === link && !(compact.matches && explicit)) return;
+    if (compact.matches && explicit && displayedPreview === link) link = undefined;
     displayedPreview = link;
+    for (const candidate of links) {
+      candidate.parentElement.querySelector('.as-info')?.setAttribute('aria-expanded',String(candidate === link));
+    }
     if (!link) {
       preview.replaceChildren();
+      // Move back outside the scrolling list when there is no preview.
+      list.before(preview);
       return;
     }
     const title = document.createElement('b');
     title.textContent = link.textContent;
     preview.replaceChildren(title, catalog[link.pathname + link.hash]?.[1] || '');
+    if (compact.matches) link.parentElement.append(preview);
+    else list.before(preview);
   }
   for (const link of links) {
     if (link.hash && link.pathname === location.pathname) {
@@ -65,6 +120,8 @@
     info.className = 'as-info';
     info.textContent = 'ⓘ';
     info.setAttribute('aria-label','Prévia de ' + link.textContent);
+    info.setAttribute('aria-controls',preview.id);
+    info.setAttribute('aria-expanded','false');
     link.before(row);
     row.append(link, info);
     // A tab switch can move a link under a stationary mouse. Keep keyboard focus authoritative.
@@ -72,7 +129,7 @@
       if (e.pointerType !== 'touch') showPreview(link);
     });
     link.addEventListener('focus', () => showPreview(link));
-    info.addEventListener('click', () => showPreview(link));
+    info.addEventListener('click', () => showPreview(link, true));
   }
   const tabs = ['Tudo','Casos','Leituras','Mais'].map((label, i) => {
     const tab = document.createElement('button');
@@ -112,15 +169,42 @@
     }
     const first = links.find(link => !link.hidden);
     empty.hidden = !!first;
-    showPreview(links.find(a => !a.hidden && a.hasAttribute('aria-current')) || first);
+    if (compact.matches) showPreview(undefined, true);
+    else showPreview(links.find(a => !a.hidden && a.hasAttribute('aria-current')) || first);
     list.scrollTop = 0;
   }
-  function openSections() {
+  let opener = trigger;
+  function openSections(account = false, source = trigger) {
+    if (dialog.open) return;
+    opener = source;
+    restoreFocus = true;
     input.value = '';
+    options.open = compact.matches && account;
     filter();
     dialog.showModal();
-    input.focus();
+    trigger.setAttribute('aria-expanded','true');
+    // On touch-sized screens do not summon the virtual keyboard until requested.
+    if (compact.matches) (account ? summary : titleHeading).focus({preventScroll:true});
+    else input.focus();
+    dialog.scrollTop = 0;
   }
+  dialog.addEventListener('close', () => {
+    trigger.setAttribute('aria-expanded','false');
+    // Desktop keeps the native modal's original focus target (including Ctrl+K
+    // from the reading area). Only touch-sized navigation needs explicit return
+    // to the tapped opener, since touch browsers need not focus a tapped link.
+    if (compact.matches && restoreFocus && opener?.isConnected && opener.getClientRects().length) opener.focus({preventScroll:true});
+  });
+  compact.addEventListener('change', () => {
+    syncCompact();
+    displayedPreview = undefined;
+    preview.replaceChildren();
+    list.before(preview);
+    if (dialog.open) {
+      filter();
+      (compact.matches ? titleHeading : input).focus({preventScroll:true});
+    }
+  });
   // Keep navigation in the visible login panel while the personal area is locked.
   const wall = document.getElementById('arquivo-auth-wall');
   const panel = wall?.querySelector('.arquivo-auth-document');
@@ -136,7 +220,7 @@
   }
   trigger.hidden = false;
   if (/Mac|iPhone|iPad/.test(navigator.platform)) trigger.querySelector('kbd').textContent = '⌘ K';
-  trigger.addEventListener('click', openSections);
+  trigger.addEventListener('click', () => openSections());
   input.addEventListener('input', () => filter());
   input.addEventListener('keydown', event => {
     if (event.isComposing) return;
@@ -161,13 +245,14 @@
     openSections();
   });
 
-  // Reuse the section picker. Only float it when the visitor scrolls back up.
+  // Reuse the picker: keep it available on compact screens; desktop reveals it on upward scroll.
   const island = bar.querySelector(':scope > div');
   const label = island.querySelector('span');
   const original = label.textContent;
   for (const [href, name, path] of [
     ['/', 'Início', 'M3 10L12 3L21 10V21H15V14H9V21H3Z'],
     ['/pesquisa.html','Pesquisar','M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10M16 16L22 22'],
+    ['/meu-arquivo.html','Minha conta','M20 21v-3a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v3M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8'],
     ['#top','Voltar ao topo','M12 21V4M4 12L12 4L20 12']
   ]) {
     const action = document.createElement('a');
@@ -176,6 +261,20 @@
     action.setAttribute('aria-label',name);
     action.dataset.tooltip = name;
     action.innerHTML = '<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="' + path + '"/></svg>';
+    if (href === '/meu-arquivo.html' && accountArea && accountShell) {
+      const guest = accountArea.querySelector('#forum-guest-area');
+      function syncAccountAction() {
+        if (guest && !guest.hidden) action.setAttribute('aria-haspopup','dialog');
+        else action.removeAttribute('aria-haspopup');
+      }
+      syncAccountAction();
+      if (guest) new MutationObserver(syncAccountAction).observe(guest, {attributes:true,attributeFilter:['hidden']});
+      action.addEventListener('click', e => {
+        if (!compact.matches || !guest || guest.hidden || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        openSections(true, action);
+      });
+    }
     if (href === '#top') action.addEventListener('click', e => {
       e.preventDefault();
       trigger.focus({preventScroll:true});
@@ -185,6 +284,7 @@
   }
   // Keep legacy navigation usable if the picker cannot initialize.
   document.body.classList.add('as-single-nav');
+  syncCompact();
   // Track editorial blocks, ignoring invisible or empty sections.
   let topics = [];
   const main = document.querySelector('main');
@@ -233,7 +333,7 @@
   const hoverCapable = matchMedia('(hover:hover) and (pointer:fine)');
   function queueCollapse() {
     clearTimeout(collapseTimer);
-    if (!floating) return;
+    if (!floating || compact.matches) return;
     collapseTimer = setTimeout(() => {
       if (island.querySelector(':focus-visible') || (hoverCapable.matches && island.matches(':hover'))) return;
       floating = false;
@@ -253,14 +353,16 @@
     const progress = active ? Math.min(1, y / travel) : 0;
     const headerBottom = header && ['sticky', 'fixed'].includes(getComputedStyle(header).position)
       ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
-    const away = active && bar.getBoundingClientRect().bottom < headerBottom - 48;
+    const barBounds = bar.getBoundingClientRect();
+    const away = active && (compact.matches ? barBounds.top < headerBottom : barBounds.bottom < headerBottom - 48);
     const focused = island.querySelector(':focus-visible');
-    if (!away || (!focused && y > lastY + 5)) floating = false;
+    if (compact.matches) floating = away;
+    else if (!away || (!focused && y > lastY + 5)) floating = false;
     else if (focused || y < lastY - 5) floating = true;
     if (Math.abs(y - lastY) > 5 || !away) lastY = y;
     trackTopic(headerBottom + Math.min(160, innerHeight * .25));
     if (floating) {
-      const top = Math.ceil(headerBottom + 8) + 'px';
+      const top = compact.matches ? 'max(' + Math.ceil(headerBottom + 5) + 'px, env(safe-area-inset-top, 0px))' : Math.ceil(headerBottom + 8) + 'px';
       if (island.style.top !== top) island.style.top = top;
     } else {
       island.style.removeProperty('top');
@@ -284,6 +386,7 @@
   }
   addEventListener('scroll', schedulePosition, { passive: true });
   addEventListener('resize', schedulePosition);
+  compact.addEventListener('change', schedulePosition);
   addEventListener('pageshow', schedulePosition);
   trigger.addEventListener('focus', schedulePosition);
   trigger.addEventListener('blur', schedulePosition);
