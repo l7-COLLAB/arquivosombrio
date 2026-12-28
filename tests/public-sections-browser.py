@@ -841,7 +841,7 @@ def check_responsive_navigation(browser, origin):
                     page.screenshot(path=OUT/f'nav-{width}-menu.png')
                 dialog.locator('form button').click()
                 dialog.wait_for(state='hidden')
-                assert trigger.get_attribute('aria-expanded')=='false'
+                wait_until(page,"document.querySelector('.as-section-bar button').getAttribute('aria-expanded')==='false'")
                 wait_until(page,"document.activeElement.matches('.as-section-bar button')")
                 if compact:
                     page.evaluate("""() => {
