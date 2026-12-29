@@ -50,6 +50,24 @@ class PublicListings(TestCase):
                 self.assertTrue(all(link.startswith('/arquivo/') for link in parsed.links))
                 self.assertTrue(all('alt' in img and 'width' in img and 'height' in img for img in parsed.images))
             self.assertEqual(json.loads(html[listing.ElementSpan(html, 'as-public-listings').spans[0][0]:listing.ElementSpan(html, 'as-public-listings').spans[0][1]])['pericias'][0]['__static_url'], '/arquivo/pericia-12.html')
+    def test_reviewed_card_titles_keep_original_title_and_route(self):
+        hook = json.loads((ROOT/'data/ganchos-vitrine.json').read_text())['Casos']['9']
+        row9 = row(9)
+        row9['titulo'] = hook['original']
+        self.data['Casos'] = [row9]
+        html = listing.prepare(ROOT, self.data)['dossies.html']
+        a, b = listing.ElementSpan(html, 'grid-casos').spans[0]
+        self.assertIn(hook['gancho'], html[a:b])
+        self.assertIn('/arquivo/caso-9.html', html[a:b])
+        a, b = listing.ElementSpan(html, 'as-public-listings').spans[0]
+        item = json.loads(html[a:b])['Casos'][0]
+        self.assertEqual(item['titulo'], hook['original'])
+        self.assertEqual(item['__card_title'], hook['gancho'])
+        row9['titulo'] = 'Título editorial atualizado'
+        html = listing.prepare(ROOT, self.data)['dossies.html']
+        self.assertNotIn(hook['gancho'], html)
+        self.assertIn('Título editorial atualizado', html)
+
     def test_hidden_collections_are_not_downloaded(self):
         edits = listing.prepare(ROOT, self.data)
         for page, tables in [('dossies.html', {'Casos'}), ('pericia.html', {'pericias'}), ('forum.html', set())]:

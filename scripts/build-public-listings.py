@@ -46,12 +46,15 @@ def collection_rows(table, rows):
         return stamp, int(row['id'])
     return sorted(result, key=order, reverse=True)
 
-def metadata(table, rows):
+def metadata(table, rows, hooks=None):
     output = []
     for row in collection_rows(table, rows):
         if row.get('status_publicacao') != 'publicado' or not str(row['id']).isascii() or not str(row['id']).isdecimal():
             raise ValueError('Registro inválido na listagem')
         item = {key: row[key] for key in BASE_FIELDS + LIST_FIELDS[table] if key in row}
+        hook = (hooks or {}).get(str(row['id']), {})
+        if hook.get('original') == row['titulo'] and hook.get('gancho'):
+            item['__card_title'] = hook['gancho']
         item['__static_url'] = '/arquivo/' + ROUTES[table] + '-' + str(row['id']) + '.html'
         output.append(item)
     return output
@@ -69,7 +72,7 @@ def image_url(value):
     return value
 
 def card(table, row):
-    url, title, summary = e(row['__static_url']), e(row['titulo']), e(row.get('resumo'))
+    url, title, summary = e(row['__static_url']), e(row.get('__card_title') or row['titulo']), e(row.get('resumo'))
     source = row.get('imagem') if table in ('Casos', 'pericias') else row.get('imagem_capa')
     image = e(image_url(row.get('__thumb') or source))
     if table == 'Casos':
@@ -120,7 +123,9 @@ def render_listing(html, table, rows, ident):
 
 def prepare(site, datasets):
     """Return all edits first, so missing templates abort before any file is written."""
-    catalog = {table: metadata(table, datasets[table]) for table in ROUTES}
+    hooks_path = site / 'data/ganchos-vitrine.json'
+    hooks = json.loads(hooks_path.read_text(encoding='utf-8')) if hooks_path.is_file() else {}
+    catalog = {table: metadata(table, datasets[table], hooks.get(table)) for table in ROUTES}
     # Stable, local WebP previews only for the exact original URL. Articles keep full sources.
     for rows in catalog.values():
         for item in rows:
@@ -155,7 +160,7 @@ def prepare(site, datasets):
                 html = replace_contents(html, 'contador-casos', str(len(rows)))
                 html = replace_contents(html, 'contador-texto', 'dossiê encontrado' if len(rows) == 1 else 'dossiês encontrados')
         payload = json.dumps(snapshot, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026')
-        head = '<script type="application/json" id="as-public-listings">' + payload + '</script>\n<script src="/js/public-listings.js?v=1" defer></script>\n'
+        head = '<script type="application/json" id="as-public-listings">' + payload + '</script>\n<script src="/js/public-listings.js?v=2" defer></script>\n'
         head += '<noscript><style>.archive-search-panel,.archive-literary-search,.archive-quick-filters,.archive-results-bar .active-filter-indicator{display:none!important}</style></noscript>\n'
         if html.count('</head>') != 1:
             raise ValueError('Cabeçalho inválido: ' + filename)

@@ -3875,7 +3875,12 @@ function obterTodosCasos() {
    RENDERIZAÇÃO DOS CASOS
    ========================================================================== */
 
+function tituloVitrine(table, caso) {
+    return window.ArquivoListagens?.cardTitle?.(table, caso) || caso.titulo;
+}
+
 function criarCardCaso(caso) {
+    const tituloCard = tituloVitrine('Casos', caso) || 'Dossiê';
 
     return `
         <article
@@ -3900,7 +3905,7 @@ function criarCardCaso(caso) {
             <a
                 href="${obterURLPublicaDossie(caso)}"
                 class="case-card-link"
-                aria-label="Abrir dossiê: ${escaparHTML(caso.titulo)}"
+                aria-label="Abrir dossiê: ${escaparHTML(tituloCard)}"
             >
 
                 <div class="card-image">
@@ -3931,7 +3936,7 @@ function criarCardCaso(caso) {
                     </span>
 
                     <h3>
-                        ${escaparHTML(caso.titulo)}
+                        ${escaparHTML(tituloCard)}
                     </h3>
 
                     <div class="card-meta">
@@ -12543,7 +12548,7 @@ function criarPreviaCasoDiario(caso) {
             <div>
                 ${window.ArquivoTracking?.badge(caso)||""}
                 <small>${escaparHTML(caso.categoria || "GARIMPO SOMBRIO")}</small>
-                <strong>${escaparHTML(caso.titulo || "Registro sem título")}</strong>
+                <strong>${escaparHTML(tituloVitrine("casos_diarios", caso) || "Registro sem título")}</strong>
                 <p>${escaparHTML(caso.resumo || "Abrir registro do arquivo.")}</p>
             </div>
         </a>`;
@@ -13193,7 +13198,7 @@ async function carregarPainelEditorialHome() {
             const img = document.getElementById("hero-editorial-dossie-image");
             if (img && dossie.imagem) img.src = imagemVitrine(dossie.imagem);
             const titulo = document.getElementById("hero-editorial-dossie-title");
-            if (titulo) titulo.textContent = dossie.titulo || "Abrir dossiê";
+            if (titulo) titulo.textContent = tituloVitrine("Casos", dossie) || "Abrir dossiê";
             const meta = document.getElementById("hero-editorial-dossie-meta");
             if (meta) meta.textContent = [dossie.acompanhamento_status==="ativo"?"EM ACOMPANHAMENTO":"",dossie.categoria || "Dossiê", dossie.local || "", dossie.ano || ""].filter(Boolean).join(" · ");
         }
@@ -13203,7 +13208,7 @@ async function carregarPainelEditorialHome() {
             const link = document.getElementById("hero-editorial-garimpo");
             if (link) {link.href = "garimpo.html?id=" + encodeURIComponent(garimpo.id);if(garimpo.acompanhamento_status==="ativo")link.insertAdjacentHTML("beforeend",window.ArquivoTracking.badge(garimpo));}
             const titulo = document.getElementById("hero-editorial-garimpo-title");
-            if (titulo) titulo.textContent = garimpo.titulo || "Abrir registro diário";
+            if (titulo) titulo.textContent = tituloVitrine("casos_diarios", garimpo) || "Abrir registro diário";
         }
 
         const pericia = periciaResp.data;
@@ -13245,10 +13250,10 @@ function instalarFiltrosAcompanhamentoGarimpo(grade,casos){
   const rows=casos.filter(r=>{
    if(tracking&&r.acompanhamento_status!==tracking)return false;
    if(category&&String(r.categoria||"").trim()!==category)return false;
-   const searchable=normalize([r.titulo,r.categoria,r.local,r.resumo,r.data_caso,r.status_caso].join(" "));
+   const searchable=normalize([r.titulo,tituloVitrine("casos_diarios",r),r.categoria,r.local,r.resumo,r.data_caso,r.status_caso].join(" "));
    return terms.every(term=>searchable.includes(term));
   });
-  rows.sort((a,b)=>order==='recent'?Date.parse(b.publicado_em||b.created_at||0)-Date.parse(a.publicado_em||a.created_at||0):String(a.titulo||"").localeCompare(String(b.titulo||""),'pt-BR')*(order==='za'?-1:1));
+  rows.sort((a,b)=>order==='recent'?Date.parse(b.publicado_em||b.created_at||0)-Date.parse(a.publicado_em||a.created_at||0):String(tituloVitrine("casos_diarios",a)||"").localeCompare(String(tituloVitrine("casos_diarios",b)||""),'pt-BR')*(order==='za'?-1:1));
   grade.innerHTML=rows.map(criarPreviaCasoDiario).join('')||'<p class="as-discovery-empty">Nenhum arquivo corresponde aos filtros. Experimente outro termo ou limpe a seleção.</p>';
   count.textContent=rows.length+" de "+casos.length+" registros";
  };

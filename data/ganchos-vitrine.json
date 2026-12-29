@@ -1,0 +1,590 @@
+{
+  "Casos": {
+    "2": {
+      "original": "Caso Isabella Nardoni",
+      "gancho": "Isabella Nardoni: os vestígios que desmontaram a versão da queda"
+    },
+    "4": {
+      "original": "Lizzie Borden: quem matou Andrew e Abby Borden?",
+      "gancho": "Lizzie Borden: dois assassinatos dentro de casa e uma absolvição"
+    },
+    "5": {
+      "original": "Caso Dana Chandler",
+      "gancho": "Dana Chandler: uma condenação anulada e uma investigação que voltou ao tribunal"
+    },
+    "6": {
+      "original": "Unabomber: os atentados de Ted Kaczynski e a verdade por trás do filme da Netflix",
+      "gancho": "Unabomber: o caso que mobilizou uma investigação de anos"
+    },
+    "7": {
+      "original": "Caso JonBenét Ramsey: a carta de resgate, o corpo no porão e 30 anos sem respostas",
+      "gancho": "JonBenét Ramsey: o bilhete de resgate estava na casa, assim como o corpo"
+    },
+    "8": {
+      "original": "Os gêmeos Reimer e John Money: a experiência que não aconteceu como a ciência anunciou",
+      "gancho": "Gêmeos Reimer: a experiência que contrariou o que a ciência anunciava"
+    },
+    "9": {
+      "original": "Caso Madeleine McCann: o desaparecimento, as falhas e o suspeito nunca acusado",
+      "gancho": "Madeleine McCann: desapareceu durante as férias e nunca foi localizada"
+    },
+    "10": {
+      "original": "Barbara Mackle: 83 horas enterrada viva e o sequestro que virou uma caçada nacional",
+      "gancho": "Barbara Mackle: 83 horas enterrada viva até ser resgatada"
+    },
+    "11": {
+      "original": "Caso Watts: o desaparecimento da família e a confissão que mudou tudo",
+      "gancho": "Família Watts: o desaparecimento terminou com uma confissão"
+    },
+    "13": {
+      "original": "Irmãos Menendez: os disparos em Beverly Hills e o julgamento que nunca acabou",
+      "gancho": "Irmãos Menendez: a condenação que voltou a dividir a Justiça"
+    },
+    "15": {
+      "original": "Joseph DeAngelo: a caçada ao Golden State Killer",
+      "gancho": "Golden State Killer: décadas de investigação até chegar a Joseph DeAngelo"
+    },
+    "16": {
+      "original": "Dennis Rader: a identidade por trás do BTK",
+      "gancho": "BTK: um disquete revelou a identidade procurada havia décadas"
+    },
+    "17": {
+      "original": "A família Turpin: a ligação que revelou anos de cativeiro",
+      "gancho": "Família Turpin: uma ligação revelou anos de cativeiro"
+    },
+    "18": {
+      "original": "Marc Dutroux: as falhas policiais e a marcha que abalou a Bélgica",
+      "gancho": "Marc Dutroux: as falhas policiais que levaram a Bélgica às ruas"
+    },
+    "19": {
+      "original": "Robert Pickton: as mulheres esquecidas e as falhas que permitiram novos crimes",
+      "gancho": "Robert Pickton: as mulheres desaparecidas que a investigação deixou para trás"
+    },
+    "21": {
+      "original": "Christa Pike: o assassinato de Colleen Slemmer e a execução que falhou",
+      "gancho": "Christa Pike: o assassinato de Colleen Slemmer e a execução interrompida"
+    },
+    "25": {
+      "original": "Denise Huskins: o sequestro real que a polícia chamou de fraude",
+      "gancho": "Denise Huskins: o sequestro real que a polícia chamou de fraude"
+    },
+    "26": {
+      "original": "Cari Farver: a vítima que foi transformada em perseguidora",
+      "gancho": "Cari Farver: ela desapareceu, mas mensagens em seu nome continuaram chegando"
+    },
+    "27": {
+      "original": "Brian Wells: a bomba no pescoço e a conspiração por trás do assalto",
+      "gancho": "Brian Wells: o assalto que revelou uma conspiração"
+    },
+    "28": {
+      "original": "Escola Base: a acusação infundada que destruiu vidas",
+      "gancho": "Escola Base: uma acusação sem provas destruiu vidas"
+    },
+    "29": {
+      "original": "Ted Bundy: a investigação, os julgamentos e as vítimas por trás do mito",
+      "gancho": "Ted Bundy: o que os julgamentos revelaram além do mito"
+    },
+    "30": {
+      "original": "Jeffrey Dahmer: as vítimas, as falhas policiais e o julgamento de 1992",
+      "gancho": "Jeffrey Dahmer: os alertas ignorados e as falhas na proteção das vítimas"
+    },
+    "31": {
+      "original": "John Wayne Gacy: 33 assassinatos e as vítimas que ainda procuram um nome",
+      "gancho": "John Wayne Gacy: as vítimas que ainda esperam por um nome"
+    },
+    "32": {
+      "original": "Aileen Wuornos: sete mortes, alegações de defesa e os julgamentos da Flórida",
+      "gancho": "Aileen Wuornos: os julgamentos e as alegações de legítima defesa"
+    },
+    "33": {
+      "original": "Richard Ramirez: os sobreviventes, as vítimas e a investigação do Night Stalker",
+      "gancho": "Night Stalker: os vestígios que sustentaram a investigação de Richard Ramirez"
+    },
+    "100": {
+      "original": "Jennifer Pan: a trama familiar e os recursos na Justiça canadense",
+      "gancho": "Jennifer Pan: o crime familiar cuja condenação voltou ao tribunal"
+    },
+    "101": {
+      "original": "Susan Powell: o desaparecimento e a investigação que não encontrou respostas finais",
+      "gancho": "Susan Powell: desapareceu de casa e as buscas não trouxeram uma resposta final"
+    },
+    "102": {
+      "original": "Natascha Kampusch: os oito anos de cativeiro e as pistas que a investigação deixou para trás",
+      "gancho": "Natascha Kampusch: oito anos de cativeiro e perguntas que ficaram abertas"
+    },
+    "103": {
+      "original": "Jaycee Dugard: dezoito anos de cativeiro e a investigação das falhas de vigilância",
+      "gancho": "Jaycee Dugard: dezoito anos de cativeiro e alertas que não a libertaram"
+    },
+    "104": {
+      "original": "Edmund Kemper: o assassino que se escondia à vista de todos",
+      "gancho": "Edmund Kemper: a libertação que antecedeu novos crimes"
+    },
+    "105": {
+      "original": "O Estripador de Indiana: três sobreviventes, 48 anos de silêncio e a investigação resolvida pelo DNA",
+      "gancho": "Estripador de Indiana: três sobreviventes e 48 anos até a resposta do DNA"
+    },
+    "106": {
+      "original": "Nancy Anderson: a jovem de Waikiki e o vestígio que atravessou cinquenta anos",
+      "gancho": "Nancy Anderson: um vestígio guardado por cinquenta anos mudou o caso"
+    },
+    "107": {
+      "original": "Kristin Smart: uma condenação e a busca que não terminou",
+      "gancho": "Kristin Smart: houve uma condenação, mas a busca não terminou"
+    },
+    "108": {
+      "original": "Christy Mirack: o perfil genético que esperou 26 anos por um nome",
+      "gancho": "Christy Mirack: o DNA esperou 26 anos por um nome"
+    },
+    "109": {
+      "original": "Sherri Malarik: a investigação que chegou duas vezes ao júri",
+      "gancho": "Sherri Malarik: duas décadas de investigação e dois julgamentos"
+    },
+    "110": {
+      "original": "Devonia Inman: a prova que sobreviveu a 23 anos de injustiça",
+      "gancho": "Devonia Inman: a prova que sobreviveu a 23 anos de injustiça"
+    },
+    "111": {
+      "original": "Robert Hansen: doze covas no vale do Knik e a vítima que seguiu sem nome",
+      "gancho": "Robert Hansen: a busca pela identidade das vítimas continuou por décadas"
+    },
+    "112": {
+      "original": "A treinadora, a orca e o processo: o que ficou provado sobre 24 de fevereiro de 2010",
+      "gancho": "Dawn Brancheau: a prova decisiva estava nos próprios arquivos do SeaWorld"
+    },
+    "113": {
+      "original": "Araguari, 1938: a confissão que ocupou o lugar da prova",
+      "gancho": "Irmãos Naves: foram condenados pela morte de um homem que voltou vivo"
+    }
+  },
+  "casos_diarios": {
+    "2": {
+      "original": "Tracey Simmons: o menino que saía do porão para ir à escola",
+      "gancho": "Tracey Simmons: ia à escola e voltava para um cativeiro no porão"
+    },
+    "3": {
+      "original": "Kittrina Bowden: o desaparecimento antes de uma mudança planejada",
+      "gancho": "Kittrina Bowden: desapareceu antes de uma mudança planejada"
+    },
+    "4": {
+      "original": "Una Crown: uma prova preservada doze anos antes da condenação",
+      "gancho": "Una Crown: uma amostra guardada por doze anos levou à condenação"
+    },
+    "5": {
+      "original": "Cindy Marcell Blizzard: a adolescente que permaneceu sem identificação por quase 49 anos",
+      "gancho": "Cindy Marcell Blizzard: ficou quase 49 anos sem identificação"
+    },
+    "6": {
+      "original": "Relisha Rudd: a menina que desapareceu diante de todos",
+      "gancho": "Relisha Rudd: os sinais de seu desaparecimento passaram despercebidos"
+    },
+    "8": {
+      "original": "Zahra Baker: a menina que sobreviveu ao câncer e desapareceu dentro da própria casa",
+      "gancho": "Zahra Baker: sobreviveu ao câncer, mas desapareceu de casa"
+    },
+    "9": {
+      "original": "Marcus Fiesel: o menino que deveria estar protegido pelo sistema",
+      "gancho": "Marcus Fiesel: o menino que o sistema de acolhimento não protegeu"
+    },
+    "10": {
+      "original": "Erica Parsons: a menina que desapareceu por quase dois anos antes que alguém procurasse a polícia",
+      "gancho": "Erica Parsons: passaram-se quase dois anos antes da denúncia de desaparecimento"
+    },
+    "11": {
+      "original": "Jennifer Schuett: dezenove anos até um nome",
+      "gancho": "Jennifer Schuett: suas roupas guardadas por 19 anos ajudaram a identificar o agressor"
+    },
+    "12": {
+      "original": "Hana Williams: a adolescente adotada que morreu após um longo período de abusos e privação",
+      "gancho": "Hana Williams: a adolescente cuja morte revelou maus-tratos na família adotiva"
+    },
+    "13": {
+      "original": "Sylvia Likens: a violência que envolveu uma vizinhança",
+      "gancho": "Sylvia Likens: a violência que envolveu uma vizinhança"
+    },
+    "14": {
+      "original": "Dean Corll: os meninos esquecidos de Houston",
+      "gancho": "Dean Corll: os desaparecimentos de Houston que revelaram uma série de crimes"
+    },
+    "15": {
+      "original": "Jonestown: as vozes por trás da tragédia do Templo dos Povos",
+      "gancho": "Jonestown: os registros que documentam a tragédia do Templo dos Povos"
+    },
+    "16": {
+      "original": "Uvalde: os 77 minutos e a resposta que falhou",
+      "gancho": "Uvalde: o que os relatórios revelaram sobre a resposta policial"
+    },
+    "17": {
+      "original": "Gabriel Fernandez: os avisos antes da morte",
+      "gancho": "Gabriel Fernandez: os alertas que não impediram sua morte"
+    },
+    "18": {
+      "original": "Fred e Rose West: os nomes encontrados em Cromwell Street",
+      "gancho": "Fred e Rose West: o desaparecimento de Heather revelou outras vítimas"
+    },
+    "19": {
+      "original": "Roch Thériault: isolamento e violência no Ant Hill Kids",
+      "gancho": "Ant Hill Kids: os abusos ocultos por trás de uma comunidade isolada"
+    },
+    "20": {
+      "original": "Sandy Hook: as famílias depois de 14 de dezembro",
+      "gancho": "Sandy Hook: a luta das famílias por respostas e prevenção"
+    },
+    "21": {
+      "original": "Shanda Sharer: quatro adolescentes e uma noite de violência",
+      "gancho": "Shanda Sharer: o julgamento que expôs responsabilidades distintas"
+    },
+    "22": {
+      "original": "Bruce McArthur: os desaparecidos da comunidade de Toronto",
+      "gancho": "Bruce McArthur: os desaparecidos de Toronto que a investigação conectou"
+    },
+    "23": {
+      "original": "Ordem do Templo Solar: os mortos em três países",
+      "gancho": "Ordem do Templo Solar: uma tragédia que atravessou três países"
+    },
+    "24": {
+      "original": "Beslan: três dias de cerco a uma escola",
+      "gancho": "Beslan: a tragédia escolar e as perguntas que ficaram abertas"
+    },
+    "25": {
+      "original": "Victoria Climbié: os encontros que não impediram a morte",
+      "gancho": "Victoria Climbié: os contatos com serviços de proteção que não a salvaram"
+    },
+    "26": {
+      "original": "Robert Berdella: a fuga que revelou seis assassinatos",
+      "gancho": "Robert Berdella: um sobrevivente revelou crimes até então desconhecidos"
+    },
+    "27": {
+      "original": "Corpos ensacados em São Paulo: investigações e conexões não confirmadas",
+      "gancho": "Corpos ensacados em São Paulo: casos com conexões ainda não comprovadas"
+    },
+    "28": {
+      "original": "Ronald Cotton: a certeza que condenou o homem errado",
+      "gancho": "Ronald Cotton: um reconhecimento equivocado o condenou, o DNA o inocentou"
+    },
+    "29": {
+      "original": "Sherri Papini: os 22 dias que viraram uma fraude",
+      "gancho": "Sherri Papini: voltou após 22 dias, mas a história de sequestro era falsa"
+    },
+    "30": {
+      "original": "Dorothea Puente: o que havia sob o jardim",
+      "gancho": "Dorothea Puente: a busca por um desaparecido revelou os corpos no jardim"
+    },
+    "31": {
+      "original": "Nicholas Barclay: o menino que voltou era um impostor",
+      "gancho": "Nicholas Barclay: desapareceu aos 13 anos e o rapaz que voltou era um impostor"
+    },
+    "32": {
+      "original": "Terry Jo Duperrault: a menina que desmentiu o capitão",
+      "gancho": "Terry Jo Duperrault: a sobrevivente que desmentiu a história do naufrágio"
+    },
+    "33": {
+      "original": "D. B. Cooper: o homem desapareceu, o dinheiro voltou",
+      "gancho": "D. B. Cooper: o homem desapareceu, parte do dinheiro reapareceu"
+    },
+    "34": {
+      "original": "Amy Allwine: a ameaça que estava dentro de casa",
+      "gancho": "Amy Allwine: recebeu um alerta de ameaça meses antes de ser assassinada"
+    },
+    "35": {
+      "original": "John List: cinco mortes e uma segunda vida",
+      "gancho": "John List: o criminoso que viveu anos sob outra identidade"
+    },
+    "36": {
+      "original": "Dee Dee e Gypsy Rose Blanchard: o abuso por trás da aparência",
+      "gancho": "Gypsy Rose Blanchard: o homicídio que revelou anos de abuso"
+    },
+    "38": {
+      "original": "A Mulher de Isdal: identidades falsas e uma morte sem nome",
+      "gancho": "Mulher de Isdal: usava identidades falsas e morreu sem ser identificada"
+    },
+    "39": {
+      "original": "Os assassinatos de Setagaya: quatro vidas e as pistas deixadas na casa",
+      "gancho": "Assassinatos de Setagaya: havia vestígios na casa, mas falta uma identidade"
+    },
+    "40": {
+      "original": "Pamela Hupp e Betsy Faria: a condenação de um inocente",
+      "gancho": "Betsy Faria: a investigação que levou seu marido a uma condenação injusta"
+    },
+    "41": {
+      "original": "O Fantasma de Heilbronn: o DNA que perseguiu uma pessoa inexistente",
+      "gancho": "Fantasma de Heilbronn: o DNA que apontava para uma pessoa que não existia"
+    },
+    "42": {
+      "original": "Lars Mittank: o desaparecimento após a fuga do aeroporto",
+      "gancho": "Lars Mittank: as câmeras do aeroporto registraram seus últimos momentos conhecidos"
+    },
+    "43": {
+      "original": "Elisa Lam: o que o vídeo não pôde revelar",
+      "gancho": "Elisa Lam: o vídeo que gerou perguntas que o laudo não podia responder"
+    },
+    "44": {
+      "original": "Os assassinatos de Keddie: a noite de violência na cabana 28",
+      "gancho": "Assassinatos de Keddie: novas pistas, mas nenhuma condenação confirmada"
+    },
+    "45": {
+      "original": "Hinterkaifeck: quatro dias sem resposta numa fazenda da Baviera",
+      "gancho": "Hinterkaifeck: as provas perdidas de um crime sem resposta"
+    },
+    "46": {
+      "original": "Brandon Swanson: o telefonema interrompido numa estrada",
+      "gancho": "Brandon Swanson: desapareceu enquanto falava com os pais ao telefone"
+    },
+    "47": {
+      "original": "Missy Bevers: a figura filmada antes do assassinato",
+      "gancho": "Missy Bevers: uma figura desconhecida foi filmada antes do assassinato"
+    },
+    "48": {
+      "original": "Rachel Nickell: a investigação que acusou Colin Stagg",
+      "gancho": "Rachel Nickell: a investigação que acusou o homem errado"
+    },
+    "49": {
+      "original": "Sherri Rasmussen: a evidência preservada que reabriu o caso",
+      "gancho": "Sherri Rasmussen: um vestígio preservado desfez a hipótese inicial"
+    },
+    "50": {
+      "original": "Yara Gambirasio: o DNA, a condenação e as novas disputas judiciais",
+      "gancho": "Yara Gambirasio: um perfil de DNA tornou-se o centro de uma disputa judicial"
+    },
+    "51": {
+      "original": "Os assassinatos de Annecy: quatro vítimas numa estrada alpina",
+      "gancho": "Assassinatos de Annecy: a investigação que ainda não esclareceu a autoria"
+    },
+    "52": {
+      "original": "Rebecca Zahau: a morte que permaneceu sob disputa",
+      "gancho": "Rebecca Zahau: a conclusão oficial que sua família ainda contesta"
+    },
+    "53": {
+      "original": "Halloween de 1974: a origem dos doces que ninguém conseguia explicar",
+      "gancho": "Caso Timothy O’Bryan: a origem dos doces de Halloween mudou a investigação"
+    },
+    "55": {
+      "original": "Sophie Lancaster: a violência contra quem parecia diferente",
+      "gancho": "Sophie Lancaster: a violência motivada pela intolerância"
+    },
+    "56": {
+      "original": "Sarah Everard: o crime de um policial e as falhas que vieram à tona",
+      "gancho": "Sarah Everard: o crime que expôs falhas dentro da polícia"
+    },
+    "57": {
+      "original": "Helle Crafts: a perícia que revelou um homicídio sem corpo inteiro",
+      "gancho": "Helle Crafts: a perícia demonstrou um homicídio sem recuperar o corpo inteiro"
+    },
+    "58": {
+      "original": "Kitty Genovese: a verdade por trás das 38 testemunhas",
+      "gancho": "Kitty Genovese: a história das 38 testemunhas não era o que parecia"
+    },
+    "59": {
+      "original": "Joseph Augustus Zarelli: o menino que recuperou seu nome após 65 anos",
+      "gancho": "Joseph Augustus Zarelli: 65 anos sem nome e uma morte sem resposta"
+    },
+    "61": {
+      "original": "Chelsea Bruck: a fantasia que levou ao assassino",
+      "gancho": "Chelsea Bruck: sua fantasia de Halloween tornou-se uma prova decisiva"
+    },
+    "62": {
+      "original": "Shauna Howe: a menina que não voltou da festa de Halloween",
+      "gancho": "Shauna Howe: não voltou da festa de Halloween e a resposta levou anos"
+    },
+    "64": {
+      "original": "Duplo homicídio de Napa: a pista deixada nos cigarros",
+      "gancho": "Duplo homicídio de Napa: vestígios em cigarros ajudaram a solucionar o caso"
+    },
+    "65": {
+      "original": "Assassinatos de Pasadena: a emboscada no caminho de casa",
+      "gancho": "Assassinatos de Pasadena: a investigação de uma tragédia no Halloween"
+    },
+    "66": {
+      "original": "Luis Andrés Colmenares: a madrugada que permaneceu em disputa",
+      "gancho": "Luis Andrés Colmenares: uma morte após uma festa e laudos em disputa"
+    },
+    "67": {
+      "original": "Lisa McVey: o relato que abriu uma nova frente de investigação",
+      "gancho": "Lisa McVey: seu relato levou a polícia a identificar um suspeito"
+    },
+    "68": {
+      "original": "Michelle Martinko: da amostra preservada à prova em tribunal",
+      "gancho": "Michelle Martinko: uma amostra de DNA reabriu um crime de décadas"
+    },
+    "69": {
+      "original": "Mary Vincent: o que seu testemunho documentou em dois processos",
+      "gancho": "Mary Vincent: sobreviveu e voltou a depor duas décadas depois"
+    },
+    "70": {
+      "original": "Angie Dodge: o vestígio que levou à revisão de uma condenação",
+      "gancho": "Angie Dodge: o DNA não correspondia ao homem condenado"
+    },
+    "71": {
+      "original": "Kara Robinson: da fuga à investigação de outros desaparecimentos",
+      "gancho": "Kara Robinson: seu relato de sobrevivente ajudou a investigar outros crimes"
+    },
+    "72": {
+      "original": "Kelsey Smith: o dado de localização que mudou a busca",
+      "gancho": "Kelsey Smith: os dados de localização que mudaram a busca"
+    },
+    "73": {
+      "original": "Abby Hernandez: a busca que continuou até seu retorno",
+      "gancho": "Abby Hernandez: uma carta chegou à família enquanto ela estava desaparecida"
+    },
+    "74": {
+      "original": "Máscaras de Chumbo: o que se pode estabelecer sobre as mortes no Vintém",
+      "gancho": "Máscaras de Chumbo: as pistas não esclareceram o que matou os dois técnicos"
+    },
+    "75": {
+      "original": "Elizabeth Shoaf: a mensagem que deu uma direção à busca",
+      "gancho": "Elizabeth Shoaf: uma mensagem ajudou a localizar a adolescente desaparecida"
+    },
+    "76": {
+      "original": "Katie Beers: da versão do desaparecimento ao resgate",
+      "gancho": "Katie Beers: a versão inicial do desaparecimento ocultava um cativeiro"
+    },
+    "77": {
+      "original": "Colleen Stan: como uma ameaça sustentou anos de cativeiro",
+      "gancho": "Colleen Stan: uma ameaça inventada sustentou anos de cativeiro"
+    },
+    "78": {
+      "original": "Rachael Runyan: a investigação que permanece aberta em Utah",
+      "gancho": "Rachael Runyan: a investigação segue aberta décadas depois"
+    },
+    "79": {
+      "original": "Irmãos Naves: a condenação pela morte de um homem que voltou vivo",
+      "gancho": "Irmãos Naves: foram condenados pela morte de um homem que voltou vivo"
+    },
+    "80": {
+      "original": "Jayme Closs: da busca em Barron ao pedido de ajuda em Gordon",
+      "gancho": "Jayme Closs: a adolescente que conseguiu pedir ajuda após desaparecer"
+    },
+    "81": {
+      "original": "Suzanne Capper: o que os diferentes vereditos estabeleceram",
+      "gancho": "Suzanne Capper: os diferentes vereditos explicaram quem foi responsabilizado"
+    },
+    "82": {
+      "original": "Shasta e Dylan Groene: a busca entre Idaho e Montana",
+      "gancho": "Shasta e Dylan Groene: uma busca em dois estados e a descoberta de Shasta"
+    },
+    "83": {
+      "original": "Alicia Kozakiewicz: como uma pista digital chegou ao FBI",
+      "gancho": "Alicia Kozakiewicz: uma pista na internet chegou ao FBI"
+    },
+    "84": {
+      "original": "Tammie Liles: dois exames, uma identificação confirmada décadas depois",
+      "gancho": "Tammie Liles: duas investigações periciais devolveram o mesmo nome"
+    },
+    "85": {
+      "original": "Chowchilla: as pistas do sequestro de 26 crianças em um ônibus escolar",
+      "gancho": "Chowchilla: o ônibus escolar estava vazio, mas todos sobreviveram"
+    },
+    "86": {
+      "original": "Bear Brook: a quarta vítima identificada e o desaparecimento que permanece aberto",
+      "gancho": "Bear Brook: a última vítima ganhou um nome, mas um desaparecimento segue aberto"
+    },
+    "87": {
+      "original": "Tylenol, 1982: sete mortes, uma embalagem alterada e a investigação ainda aberta",
+      "gancho": "Caso Tylenol: mortes ligadas a medicamentos mudaram as regras de segurança"
+    },
+    "88": {
+      "original": "Triangle Shirtwaist: 146 mortes e as portas que mudaram a segurança do trabalho",
+      "gancho": "Triangle Shirtwaist: o incêndio que transformou a segurança do trabalho"
+    },
+    "89": {
+      "original": "The Station: como um incêndio de 90 segundos revelou falhas na evacuação",
+      "gancho": "The Station: a investigação revelou por que a evacuação falhou"
+    },
+    "90": {
+      "original": "Boate Kiss: a espuma no teto, a porta única e um processo de doze anos",
+      "gancho": "Boate Kiss: a tragédia que levou anos de disputa judicial"
+    },
+    "91": {
+      "original": "April Tinsley: os bilhetes de 2004 e o DNA que esperou trinta anos por um nome",
+      "gancho": "April Tinsley: um perfil de DNA levou trinta anos para encontrar um nome"
+    },
+    "92": {
+      "original": "Irmãs Lyon: o depoimento de 1975 que esperou 38 anos para ser relido",
+      "gancho": "Irmãs Lyon: um depoimento foi reavaliado 38 anos depois"
+    },
+    "93": {
+      "original": "Buckskin Girl: o poncho, o pólen e a amostra de sangue que esperou 37 anos",
+      "gancho": "Buckskin Girl: foram necessários 37 anos para devolver o nome de Marcia King"
+    },
+    "94": {
+      "original": "Tara Calico: a estrada 47, uma fotografia da Flórida e 38 anos sem resposta",
+      "gancho": "Tara Calico: uma fotografia levantou suspeitas, mas não resolveu o desaparecimento"
+    },
+    "95": {
+      "original": "Leanne Tiernan: barbante, abraçadeiras e fibras de carpete num caso sem testemunhas",
+      "gancho": "Leanne Tiernan: vestígios aparentemente comuns ajudaram a solucionar o crime"
+    },
+    "96": {
+      "original": "Grenfell Tower: o revestimento, o inquérito público e as acusações que ainda não vieram",
+      "gancho": "Grenfell Tower: o inquérito que expôs falhas na segurança do edifício"
+    },
+    "97": {
+      "original": "Caso Evandro: Guaratuba, 1992, e as fitas que o processo não ouviu",
+      "gancho": "Caso Evandro: as gravações que mudaram a leitura das confissões"
+    },
+    "98": {
+      "original": "Homem de Somerton: o pedaço de papel, a mala na estação e o DNA preso num molde de gesso",
+      "gancho": "Homem de Somerton: o DNA extraído de um molde mudou a busca por sua identidade"
+    },
+    "99": {
+      "original": "Jill Dando: um tiro em Fulham e a partícula de um milésimo de milímetro que sustentou um processo",
+      "gancho": "Jill Dando: uma partícula minúscula sustentou uma acusação"
+    },
+    "100": {
+      "original": "Bebê Lindbergh: a escada de madeira, as notas de ouro e a tábua que faltava num sótão",
+      "gancho": "Bebê Lindbergh: os vestígios que transformaram a investigação"
+    },
+    "101": {
+      "original": "Narborough: duas adolescentes, uma confissão e o primeiro exame de DNA da história policial",
+      "gancho": "Caso Narborough: o primeiro exame de DNA a mudar uma investigação criminal"
+    },
+    "102": {
+      "original": "Olof Palme: dois tiros na Sveavägen e uma arma que nunca apareceu",
+      "gancho": "Olof Palme: o assassinato cuja arma nunca foi encontrada"
+    },
+    "103": {
+      "original": "Lockerbie: um fragmento de circuito, uma loja em Malta e um julgamento que ainda vai começar",
+      "gancho": "Lockerbie: o atentado que deixou décadas de disputas judiciais"
+    },
+    "104": {
+      "original": "O corpo que nunca foi encontrado: o desaparecimento de Eliza Samudio",
+      "gancho": "Eliza Samudio: pediu proteção à polícia e seu corpo nunca foi encontrado"
+    },
+    "105": {
+      "original": "Golden State Killer: quatro décadas atrás de um nome",
+      "gancho": "Golden State Killer: a identidade que a investigação levou quatro décadas para descobrir"
+    },
+    "106": {
+      "original": "Toormore, dezembro de 1996: o crime que a Irlanda nunca levou a julgamento",
+      "gancho": "Sophie Toscan du Plantier: o assassinato que não chegou a julgamento na Irlanda"
+    },
+    "107": {
+      "original": "Hae Min Lee: a estudante de Baltimore e o caso que um podcast reabriu",
+      "gancho": "Hae Min Lee: o caso que um podcast colocou novamente sob os holofotes"
+    },
+    "108": {
+      "original": "Véspera de Natal, 1945: a casa que queimou e as cinco crianças que não foram encontradas",
+      "gancho": "Crianças Sodder: a casa pegou fogo, mas as cinco crianças nunca foram encontradas"
+    },
+    "109": {
+      "original": "Liverpool, 1931: um telefonema para um endereço que não existia",
+      "gancho": "Julia Wallace: um telefonema levou seu marido a um endereço que não existia"
+    },
+    "110": {
+      "original": "Boulder, 26 de dezembro de 1996: um bilhete de resgate e um DNA sem nome",
+      "gancho": "JonBenét Ramsey: o bilhete de resgate e o DNA que ainda não explicaram o crime"
+    },
+    "111": {
+      "original": "Serra da Cantareira, 1996: a investigação de um voo que não gravou nada",
+      "gancho": "Mamonas Assassinas: a investigação de um avião sem gravador de voz"
+    },
+    "112": {
+      "original": "Medellín, 1994: seis tiros num estacionamento e um motivo que os autos nunca fixaram",
+      "gancho": "Andrés Escobar: o motivo repetido no mundo que os autos não comprovaram"
+    },
+    "113": {
+      "original": "Indian Dunes, 1982: um acidente filmado quadro a quadro e três respostas oficiais que não coincidem",
+      "gancho": "Twilight Zone: o acidente filmado e as conclusões oficiais divergentes"
+    }
+  }
+}

@@ -44,3 +44,11 @@ test('literary cards reuse previews without changing original artwork in the rea
  assert.equal(record.imagem_capa,source);
  assert.ok(ctx.card({...record,imagem_capa:source+'?new'}).includes('src="'+source+'?new"'));
 });
+
+test('card hook is scoped by collection and falls back when original title changes',()=>{
+ const {ctx}=context({Casos:[{id:9,titulo:'Título original',__card_title:'Nome: gancho factual'}],casos_diarios:[{id:9,titulo:'Outro caso',__card_title:'Outro: outro gancho'}]});
+ assert.equal(vm.runInContext('window.ArquivoListagens.cardTitle("Casos",{id:9,titulo:"Título original"})',ctx),'Nome: gancho factual');
+ assert.equal(vm.runInContext('window.ArquivoListagens.cardTitle("casos_diarios",{id:9,titulo:"Outro caso"})',ctx),'Outro: outro gancho');
+ assert.equal(vm.runInContext('window.ArquivoListagens.cardTitle("Casos",{id:9,titulo:"Revisado"})',ctx),'Revisado');
+ assert.equal(vm.runInContext('window.ArquivoListagens.cardTitle("pericias",{id:9,titulo:"Perícia"})',ctx),'Perícia');
+});
