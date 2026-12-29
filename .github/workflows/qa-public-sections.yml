@@ -25,6 +25,7 @@ on:
       - 'css/public-buttons.css'
       - 'css/public-glass.css'
       - 'css/public-cards.css'
+      - 'css/responsive-cards-vitrines.css'
       - 'js/public-cards.js'
       - 'tests/public-sections-browser.py'
       - '.github/workflows/qa-public-sections.yml'
