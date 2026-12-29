@@ -201,7 +201,7 @@
   </url>
   <url>
     <loc>https://arquivosombrio.net.br/caso.html?id=4</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://arquivosombrio.net.br/caso.html?id=5</loc>
@@ -860,5 +860,9 @@
   <url>
     <loc>https://arquivosombrio.net.br/garimpo.html?id=112</loc>
     <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://arquivosombrio.net.br/garimpo.html?id=113</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
 </urlset>
