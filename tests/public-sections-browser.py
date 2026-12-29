@@ -4,6 +4,9 @@ import os
 import http.server
 import runpy
 import threading
+import ssl
+import subprocess
+import tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -800,7 +803,7 @@ def check_responsive_navigation(browser, origin):
     for width,height in sizes:
         compact = width <= 767
         context = browser.new_context(viewport=dict(width=width,height=height),
-           is_mobile=compact,has_touch=compact,reduced_motion='reduce',service_workers='block')
+           is_mobile=compact,has_touch=compact,reduced_motion='reduce',service_workers='block',ignore_https_errors=origin.startswith('https:'))
         context.route('**/*',lambda route: route.continue_() if route.request.url.startswith(origin) else route.abort())
         targets = core if width in (320,390,768,1440) else ('index.html',)
         for path in targets:
@@ -927,8 +930,11 @@ def check_loaded_home_shelves(browser, origin):
         page = context.new_page()
         try:
             page.goto(origin+'index.html',wait_until='load',timeout=25000)
-            page.wait_for_function("""() => typeof criarPreviaCasoDiario === 'function' &&
+            wait_until(page, """() => typeof criarPreviaCasoDiario === 'function' &&
                 typeof criarCardCaso === 'function' && typeof criarCardPericia === 'function'""")
+            consent = page.get_by_role('button', name='Recusar', exact=True)
+            if consent.count() and consent.first.is_visible():
+                consent.first.click()
             page.wait_for_timeout(350)
             selectors = page.evaluate("""() => {
               const rows = Array.from({length:6}, (_, i) => ({
@@ -981,7 +987,8 @@ def check_loaded_home_shelves(browser, origin):
                     if mobile:
                         assert box['imageW']>=box['w']-4 and box['titleW']>=box['w']-45, (width,selector,box)
                 rail.evaluate("""e=>{e.scrollLeft=e.children[1].offsetLeft-e.children[0].offsetLeft;}""")
-                page.wait_for_function("""s=>document.querySelector(s).scrollLeft>50""",arg=selector)
+                page.wait_for_timeout(120)
+                assert rail.evaluate("e=>e.scrollLeft>50"), (width,selector,'horizontal scroll')
                 rail.evaluate("e=>{e.scrollLeft=0}")
                 if selector=='#home-daily-feed' and width in (320,390,414,667,1440):
                     page.wait_for_timeout(150)
@@ -996,7 +1003,23 @@ def check_loaded_home_shelves(browser, origin):
 
 
 with http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Server, directory=str(ROOT))) as server:
-    origin = f'http://127.0.0.1:{server.server_port}/'
+    # WebKit honors upgrade-insecure-requests for loopback subresources.
+    # Serve the real hardened page over HTTPS instead of weakening its CSP.
+    mode = os.environ.get('AS_QA_MODE','all')
+    tls_tmp = None
+    scheme = 'http'
+    if mode == 'shelves-webkit':
+        tls_tmp = tempfile.TemporaryDirectory()
+        cert, key = (str(Path(tls_tmp.name)/name) for name in ('cert.pem','key.pem'))
+        subprocess.run(['openssl','req','-x509','-newkey','rsa:2048','-nodes',
+                        '-keyout',key,'-out',cert,'-days','1','-subj','/CN=127.0.0.1',
+                        '-addext','subjectAltName=IP:127.0.0.1'],
+                       check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        tls = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        tls.load_cert_chain(cert,key)
+        server.socket = tls.wrap_socket(server.socket,server_side=True)
+        scheme = 'https'
+    origin = f'{scheme}://127.0.0.1:{server.server_port}/'
     threading.Thread(target=server.serve_forever, daemon=True).start()
     failures = []
     with sync_playwright() as playwright:
@@ -1057,4 +1080,6 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Server,
             context.close()
         browser.close()
     server.shutdown()
+    if tls_tmp is not None:
+        tls_tmp.cleanup()
     assert not failures, failures
