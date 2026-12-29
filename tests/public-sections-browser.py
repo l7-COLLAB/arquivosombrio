@@ -713,6 +713,11 @@ def check_responsive_foundation(browser, origin):
                     const link = document.querySelector('link[data-as-responsive-foundation]');
                     return !!link.sheet && link.sheet.cssRules.length >= 4;
                 }"""), (width, path, 'stylesheet')
+                assert page.locator('link[data-as-responsive-cards]').count() == 1
+                assert page.evaluate("""() => {
+                    const link = document.querySelector('link[data-as-responsive-cards]');
+                    return !!link.sheet && link.sheet.cssRules.length >= 4;
+                }"""), (width, path, 'card stylesheet')
                 dimensions = page.evaluate("""() => ({
                     viewport: document.documentElement.clientWidth,
                     scroll: document.documentElement.scrollWidth,
@@ -720,6 +725,31 @@ def check_responsive_foundation(browser, origin):
                 })""")
                 assert dimensions['viewport'] == width, (width, path, dimensions)
                 assert dimensions['scroll'] <= width + 1, (width, path, dimensions)
+                if width <= 480 and path in ('dossies.html', 'pericia.html'):
+                    grid_selector = '#grid-casos' if path == 'dossies.html' else '#grid-forense'
+                    card = page.locator(grid_selector + ' .case-card-link').first
+                    if card.count():
+                        card_geometry = card.evaluate("""e => {
+                            const columns = getComputedStyle(e).gridTemplateColumns.trim().split(/\\s+/);
+                            const image = e.querySelector('.card-image').getBoundingClientRect();
+                            return {columns: columns.length, ratio: image.width / image.height};
+                        }""")
+                        assert card_geometry['columns'] == 1, (width, path, card_geometry)
+                        assert 1.65 <= card_geometry['ratio'] <= 1.9, (width, path, card_geometry)
+                if width <= 480 and path in ('lendas.html', 'creepypastas.html'):
+                    card = page.locator('#literary-list-section .archive-literary-card').first
+                    if card.count():
+                        card_geometry = card.evaluate("""e => {
+                            const columns = getComputedStyle(e).gridTemplateColumns.trim().split(/\\s+/);
+                            const image = e.querySelector('.archive-literary-card-media').getBoundingClientRect();
+                            return {columns: columns.length, ratio: image.width / image.height};
+                        }""")
+                        assert card_geometry['columns'] == 1, (width, path, card_geometry)
+                        assert 1.65 <= card_geometry['ratio'] <= 1.9, (width, path, card_geometry)
+                if width >= 1180 and path in ('dossies.html', 'pericia.html'):
+                    grid_selector = '#grid-casos' if path == 'dossies.html' else '#grid-forense'
+                    track_count = page.locator(grid_selector).evaluate("e => getComputedStyle(e).gridTemplateColumns.trim().split(/\\s+/).length")
+                    assert track_count == 2, (width, path, 'expected two readable desktop columns', track_count)
                 if path == 'index.html':
                     title = page.locator('#hero-rotating-title')
                     assert title.is_visible()
