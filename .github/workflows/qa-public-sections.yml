@@ -38,7 +38,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: [responsive, desktop, mobile390, mobile360]
+        mode: [responsive, desktop, mobile390, mobile360, shelves-chromium, shelves-webkit]
     env:
       AS_QA_MODE: ${{ matrix.mode }}
     steps:
@@ -53,7 +53,7 @@ jobs:
           python tests/test_static_security.py
           npm install --prefix "$RUNNER_TEMP/as-audit" --ignore-scripts --no-audit --no-fund axe-core@4.10.3
           python -m pip install playwright==1.56.0
-          python -m playwright install --with-deps chromium
+          python -m playwright install --with-deps ${{ matrix.mode == 'shelves-webkit' && 'webkit' || 'chromium' }}
       - run: python -u tests/public-sections-browser.py
       - uses: actions/upload-artifact@v4
         if: always()

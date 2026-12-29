@@ -4,6 +4,9 @@ import os
 import http.server
 import runpy
 import threading
+import ssl
+import subprocess
+import tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -800,7 +803,7 @@ def check_responsive_navigation(browser, origin):
     for width,height in sizes:
         compact = width <= 767
         context = browser.new_context(viewport=dict(width=width,height=height),
-           is_mobile=compact,has_touch=compact,reduced_motion='reduce',service_workers='block')
+           is_mobile=compact,has_touch=compact,reduced_motion='reduce',service_workers='block',ignore_https_errors=origin.startswith('https:'))
         context.route('**/*',lambda route: route.continue_() if route.request.url.startswith(origin) else route.abort())
         targets = core if width in (320,390,768,1440) else ('index.html',)
         for path in targets:
@@ -910,21 +913,129 @@ def check_responsive_navigation(browser, origin):
 
 
 
+
+def check_loaded_home_shelves(browser, origin):
+    """Exercise populated rails, including six cards at the reported iPhone width.
+
+    Page overflow alone is insufficient: a grid can silently shrink six tracks
+    into the viewport. Use the actual Garimpo, Dossiê and Perícia builders.
+    """
+    for width, height in [(320,568),(360,800),(390,844),(414,896),(430,932),
+                          (540,960),(667,375),(768,1024),(1024,768),(1440,900)]:
+        mobile = width < 768
+        context = browser.new_context(viewport=dict(width=width,height=height),
+                                      is_mobile=mobile,has_touch=mobile,
+                                      reduced_motion='reduce',service_workers='block',
+                                      ignore_https_errors=origin.startswith('https:'))
+        context.route('**/*', lambda route: route.continue_() if route.request.url.startswith(origin) else route.abort())
+        page = context.new_page()
+        try:
+            page.goto(origin+'index.html',wait_until='load',timeout=25000)
+            wait_until(page, """() => typeof criarPreviaCasoDiario === 'function' &&
+                typeof criarCardCaso === 'function' && typeof criarCardPericia === 'function'""")
+            consent = page.get_by_role('button', name='Recusar', exact=True)
+            if consent.count() and consent.first.is_visible():
+                consent.first.click()
+            page.wait_for_timeout(350)
+            selectors = page.evaluate("""() => {
+              const rows = Array.from({length:6}, (_, i) => ({
+                id:'qa-shelf-'+i, titulo:'Registro '+(i+1)+' — Uma investigação que permaneceu em aberto durante décadas',
+                resumo:'Texto editorial de teste para verificar leitura e distribuição de espaço. A investigação é apresentada com contexto, clareza e distinção entre relatos e informações confirmadas. '.repeat(3),
+                categoria:'ARQUIVO', imagem:'/imagem-compartilhamento.jpg',
+                imagem_capa:'/imagem-compartilhamento.jpg', __static_url:'/garimpo.html'
+              }));
+              const rails = [['#home-daily-feed', criarPreviaCasoDiario],
+                             ['#grid-casos', criarCardCaso],
+                             ['#grid-forense', criarCardPericia]];
+              for (const el of document.querySelectorAll('[data-home-literary]')) {
+                rails.push(['[data-home-literary="'+el.dataset.homeLiterary+'"]', (x) =>
+                  '<a class="home-daily-card" href="/lendas.html">'+
+                  (x.id.endsWith('0')?'<span class="home-literary-placeholder"></span>':
+                    '<img src="/imagem-compartilhamento.jpg" alt="">')+
+                  '<div><small>LENDA</small><h3>'+x.titulo+'</h3><p>'+x.resumo+'</p></div></a>']);
+              }
+              for (const [selector,builder] of rails) {
+                const rail = document.querySelector(selector);
+                if (!rail) throw Error('Missing home rail '+selector);
+                rail.innerHTML = rows.map(builder).join('');
+              }
+              return rails.map(x=>x[0]);
+            }""")
+            for selector in selectors:
+                rail = page.locator(selector)
+                rail.scroll_into_view_if_needed()
+                metrics = rail.evaluate("""e => {
+                  const cards = [...e.children].filter(x=>x.matches('.home-daily-card,.case-card'));
+                  const boxes = cards.map(c=>{
+                    const r=c.getBoundingClientRect();
+                    const image=c.querySelector('img,.home-literary-placeholder').getBoundingClientRect();
+                    const title=c.querySelector('strong,h3').getBoundingClientRect();
+                    return {w:r.width,h:r.height,imageW:image.width,titleW:title.width,
+                            imageInside:image.left>=r.left-1 && image.right<=r.right+1,
+                            titleInside:title.left>=r.left-1 && title.right<=r.right+1};
+                  });
+                  return {display:getComputedStyle(e).display,width:e.clientWidth,
+                          scroll:e.scrollWidth,boxes,overflow:document.documentElement.scrollWidth};
+                }""")
+                assert metrics['display']=='flex' and len(metrics['boxes'])==6, (width,selector,metrics)
+                assert metrics['scroll']>metrics['width']+20, (width,selector,metrics)
+                assert metrics['overflow']<=width+1, (width,selector,metrics)
+                for box in metrics['boxes']:
+                    minimum = min(360,metrics['width']*.84)-2 if mobile else min(245,metrics['width'])-2
+                    assert box['w']>=minimum and box['w']<=metrics['width']+1, (width,selector,box,minimum)
+                    assert box['imageInside'] and box['titleInside'] and box['titleW']>100, (width,selector,box)
+                    assert box['h']<560, (width,selector,box)
+                    if mobile:
+                        assert box['imageW']>=box['w']-4 and box['titleW']>=box['w']-45, (width,selector,box)
+                rail.evaluate("""e=>{e.scrollLeft=e.children[1].offsetLeft-e.children[0].offsetLeft;}""")
+                page.wait_for_timeout(120)
+                assert rail.evaluate("e=>e.scrollLeft>50"), (width,selector,'horizontal scroll')
+                rail.evaluate("e=>{e.scrollLeft=0}")
+                if selector=='#home-daily-feed' and width in (320,390,414,667,1440):
+                    page.wait_for_timeout(150)
+                    rail.screenshot(path=OUT/f'loaded-home-garimpo-{width}.png')
+                print('LOADED SHELF OK',width,height,selector,metrics['width'],
+                      [round(x['w']) for x in metrics['boxes']],flush=True)
+        except Exception:
+            page.screenshot(path=OUT/f'loaded-home-{width}-failure.png')
+            raise
+        finally:
+            context.close()
+
+
 with http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Server, directory=str(ROOT))) as server:
-    origin = f'http://127.0.0.1:{server.server_port}/'
+    # WebKit honors upgrade-insecure-requests for loopback subresources.
+    # Serve the real hardened page over HTTPS instead of weakening its CSP.
+    mode = os.environ.get('AS_QA_MODE','all')
+    tls_tmp = None
+    scheme = 'http'
+    if mode == 'shelves-webkit':
+        tls_tmp = tempfile.TemporaryDirectory()
+        cert, key = (str(Path(tls_tmp.name)/name) for name in ('cert.pem','key.pem'))
+        subprocess.run(['openssl','req','-x509','-newkey','rsa:2048','-nodes',
+                        '-keyout',key,'-out',cert,'-days','1','-subj','/CN=127.0.0.1',
+                        '-addext','subjectAltName=IP:127.0.0.1'],
+                       check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        tls = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        tls.load_cert_chain(cert,key)
+        server.socket = tls.wrap_socket(server.socket,server_side=True)
+        scheme = 'https'
+    origin = f'{scheme}://127.0.0.1:{server.server_port}/'
     threading.Thread(target=server.serve_forever, daemon=True).start()
     failures = []
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch()
         # Independent viewport jobs run concurrently in CI; the default still
         # runs every test locally for maintainers.
         mode = os.environ.get('AS_QA_MODE','all')
-        assert mode in ('all','responsive','desktop','mobile390','mobile360'), mode
+        assert mode in ('all','responsive','desktop','mobile390','mobile360','shelves-webkit','shelves-chromium'), mode
+        browser = playwright.webkit.launch() if mode=='shelves-webkit' else playwright.chromium.launch()
+        if mode in ('all','responsive','shelves-webkit','shelves-chromium'):
+            check_loaded_home_shelves(browser, origin)
         if mode in ('all','responsive'):
             check_responsive_navigation(browser, origin)
             check_responsive_foundation(browser, origin)
         viewports = {'desktop':[(1440,900)],'mobile390':[(390,844)],'mobile360':[(360,800)],
-                     'responsive':[],'all':[(1440,900),(390,844),(360,800)]}
+                     'responsive':[],'shelves-webkit':[],'shelves-chromium':[],'all':[(1440,900),(390,844),(360,800)]}
         for width, height in viewports[mode]:
             mobile = width < 600
             context = browser.new_context(viewport=dict(width=width, height=height), is_mobile=mobile,
@@ -970,4 +1081,6 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Server,
             context.close()
         browser.close()
     server.shutdown()
+    if tls_tmp is not None:
+        tls_tmp.cleanup()
     assert not failures, failures
