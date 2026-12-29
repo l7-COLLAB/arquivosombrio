@@ -925,7 +925,8 @@ def check_loaded_home_shelves(browser, origin):
         mobile = width < 768
         context = browser.new_context(viewport=dict(width=width,height=height),
                                       is_mobile=mobile,has_touch=mobile,
-                                      reduced_motion='reduce',service_workers='block')
+                                      reduced_motion='reduce',service_workers='block',
+                                      ignore_https_errors=origin.startswith('https:'))
         context.route('**/*', lambda route: route.continue_() if route.request.url.startswith(origin) else route.abort())
         page = context.new_page()
         try:
