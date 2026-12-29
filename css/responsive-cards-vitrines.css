@@ -81,9 +81,46 @@
   }
 }
 
+/* Hotfix: trilhos de navegação da home não podem repartir a largura entre
+   todos os registros. Uma base de flex não redutível dá a cada cartão a
+   largura reservada, com rolagem nativa e snap também no WebKit/iOS. */
+.home-page :is(#grid-casos, #grid-forense, .home-daily-feed) {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+  overflow-y: hidden;
+  gap: .65rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+.home-page :is(#grid-casos, #grid-forense, .home-daily-feed) > :is(.case-card, .home-daily-card) {
+  flex: 0 0 auto;
+  width: 31%;
+  min-width: min(245px, 100%);
+  max-width: 100%;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+}
+.home-page :is(#grid-casos, #grid-forense, .home-daily-feed) > :is(.empty-state, .loading-state, .home-preview-loading, [data-as-state]) {
+  flex: 0 0 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+  .home-page :is(#grid-casos, #grid-forense, .home-daily-feed) > :is(.case-card, .home-daily-card) {
+    width: 45%;
+  }
+}
+
 /* A home permanece com sua seleção editorial atual; apenas os cartões
    passam a usar capa horizontal e texto em largura total em celulares. */
-@media screen and (max-width: 430px) {
+@media screen and (max-width: 767px) {
   .home-page #grid-casos .case-card-link,
   .home-page #grid-forense .case-card-link {
     grid-template-columns: minmax(0, 1fr);
@@ -133,9 +170,63 @@
     min-height: 44px;
   }
 
-  .home-page .home-daily-feed {
-    grid-auto-columns: minmax(0, 92%);
-    scroll-padding-inline: 2px;
+  .home-page :is(#grid-casos, #grid-forense, .home-daily-feed) > :is(.case-card, .home-daily-card) {
+    width: 86%;
+    min-width: 0;
+    max-width: 360px;
+  }
+
+  .home-page .home-daily-feed > .home-daily-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-content: start;
+    align-items: start;
+    min-height: 0;
+    padding: 0;
+    gap: 0;
+    overflow: hidden;
+  }
+
+  .home-page .home-daily-feed > .home-daily-card > :is(img, .home-literary-placeholder) {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .home-page .home-daily-feed > .home-daily-card > .home-literary-placeholder {
+    display: grid;
+    place-items: center;
+  }
+
+  .home-page .home-daily-feed > .home-daily-card > div {
+    padding: 14px;
+    min-width: 0;
+  }
+
+  .home-page .home-daily-feed > .home-daily-card :is(strong, h3) {
+    display: block;
+    margin: .4rem 0 .45rem;
+    font-size: clamp(1rem, 4.5vw, 1.2rem);
+    line-height: 1.32;
+    overflow-wrap: anywhere;
+    overflow: visible;
+    -webkit-line-clamp: unset;
+  }
+
+  .home-page .home-daily-feed > .home-daily-card p {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    font-size: .88rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
   }
 }
 
