@@ -1,0 +1,182 @@
+/* Arquivo Sombrio | Etapa 03 — cards e vitrines responsivas.
+   Ajusta somente composição e densidade dos cartões públicos. Mantém os
+   componentes, conteúdos, destinos, estados e efeitos já existentes. */
+
+/* Em telas largas, usar o espaço de leitura em duas colunas. Cada card
+   conserva uma imagem lateral e texto com largura suficiente para leitura. */
+@media screen and (min-width: 1180px) {
+  .archive-page #grid-casos,
+  .forensic-page #grid-forense {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: clamp(14px, 1.5vw, 20px);
+  }
+
+  .archive-page .case-card-link,
+  .forensic-page .case-card-link {
+    grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+    min-height: 216px;
+  }
+
+  .archive-page .case-card .card-image,
+  .forensic-page .case-card .card-image {
+    min-height: 216px;
+  }
+
+  .archive-page .case-card .card-content,
+  .forensic-page .case-card .card-content {
+    padding: clamp(16px, 1.7vw, 24px);
+  }
+}
+
+/* No telefone, a capa ganha a largura do cartão e a leitura deixa de caber
+   numa faixa estreita ao lado da imagem. O resumo fica curto e previsível. */
+@media screen and (max-width: 640px) {
+  .archive-page #grid-casos .case-card-link,
+  .forensic-page #grid-forense .case-card-link {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    min-height: 0;
+  }
+
+  .archive-page #grid-casos .case-card .card-image,
+  .forensic-page #grid-forense .case-card .card-image {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  .archive-page #grid-casos .case-card .card-image img,
+  .forensic-page #grid-forense .case-card .card-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .archive-page #grid-casos .case-card .card-content,
+  .forensic-page #grid-forense .case-card .card-content {
+    min-width: 0;
+    padding: clamp(14px, 4vw, 20px);
+  }
+
+  .archive-page #grid-casos .case-card .card-content h3,
+  .forensic-page #grid-forense .case-card .card-content h3 {
+    font-size: clamp(1rem, 4.8vw, 1.25rem);
+    line-height: 1.32;
+    overflow-wrap: anywhere;
+  }
+
+  .archive-page #grid-casos .case-card .card-summary,
+  .forensic-page #grid-forense .case-card .card-summary {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    font-size: .86rem;
+    line-height: 1.6;
+  }
+}
+
+/* A home permanece com sua seleção editorial atual; apenas os cartões
+   passam a usar capa horizontal e texto em largura total em celulares. */
+@media screen and (max-width: 430px) {
+  .home-page #grid-casos .case-card-link,
+  .home-page #grid-forense .case-card-link {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    min-height: 0;
+  }
+
+  .home-page #grid-casos .case-card .card-image,
+  .home-page #grid-forense .case-card .card-image {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  .home-page #grid-casos .case-card .card-image img,
+  .home-page #grid-forense .case-card .card-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .home-page #grid-casos .case-card .card-content,
+  .home-page #grid-forense .case-card .card-content {
+    min-width: 0;
+    padding: 14px;
+  }
+
+  .home-page #grid-casos .case-card .card-content h3,
+  .home-page #grid-forense .case-card .card-content h3 {
+    font-size: clamp(1rem, 5vw, 1.2rem);
+    line-height: 1.32;
+  }
+
+  .home-page #grid-casos .case-card .card-summary,
+  .home-page #grid-forense .case-card .card-summary {
+    font-size: .82rem;
+    line-height: 1.55;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  .home-page #grid-casos .case-card > .as-expand,
+  .home-page #grid-forense .case-card > .as-expand {
+    min-height: 44px;
+  }
+
+  .home-page .home-daily-feed {
+    grid-auto-columns: minmax(0, 92%);
+    scroll-padding-inline: 2px;
+  }
+}
+
+/* Nas vitrines literárias, empilhar capa e texto abaixo de 480 px mantém
+   os títulos e sinopses legíveis sem encurtar a informação editorial. */
+@media screen and (max-width: 480px) {
+  #literary-list-section .archive-literary-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  #literary-list-section .archive-literary-card-media {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+
+  #literary-list-section .archive-literary-card h2 {
+    font-size: clamp(1.08rem, 5vw, 1.3rem);
+    line-height: 1.32;
+  }
+
+  #literary-list-section .archive-literary-card p {
+    margin-bottom: .65rem;
+    font-size: .9rem;
+    line-height: 1.6;
+  }
+
+  #literary-list-section .archive-literary-card :is(a, button) {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .archive-page #grid-casos .case-card,
+  .forensic-page #grid-forense .case-card,
+  .home-page #grid-casos .case-card,
+  .home-page #grid-forense .case-card,
+  #literary-list-section .archive-literary-card {
+    transition: none !important;
+    animation: none !important;
+  }
+}
