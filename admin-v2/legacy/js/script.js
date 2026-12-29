@@ -8484,6 +8484,7 @@ const livro =
                         >
 
                     </label>
+                    <label>Título de vitrine <small>Nome do caso: gancho factual. Até 120 caracteres.</small><input id="admin-showcase-title" type="text" maxlength="120" value="${escaparHTML(dados?.titulo_vitrine || "")}" placeholder="Madeleine McCann: desapareceu durante as férias"></label>
 
 
                     <label>
@@ -9682,6 +9683,11 @@ function normalizarSlugDossie(
 /* ==========================================================================
    SALVAR CASO ADMIN — SUPABASE
    ========================================================================== */
+function tituloVitrineValido(value) {
+    const v = String(value ?? "");
+    return Array.from(v).length <= 120 && v === v.trim() && !/[\r\n—–]/u.test(v) && /^[^:]{2,60}: [^\s].{9,}$/u.test(v);
+}
+
 async function salvarCasoAdmin(
     evento,
     casoExistente = null
@@ -9735,6 +9741,7 @@ async function salvarCasoAdmin(
 
 
         const caso = {
+            titulo_vitrine: document.getElementById("admin-showcase-title")?.value.trim() || null,
             acompanhamento_status: formulario.querySelector("[data-tracking-status]")?.value || casoExistente?.acompanhamento_status || "normal",
 
             titulo:
@@ -9946,6 +9953,7 @@ conteudo_blocos:
         }
 
 
+        if (["publicado", "agendado"].includes(caso.status_publicacao) && (casoExistente?.status_publicacao !== caso.status_publicacao || (casoExistente?.titulo_vitrine || null) !== caso.titulo_vitrine) && !tituloVitrineValido(caso.titulo_vitrine)) throw new Error("Informe o título de vitrine no formato Nome do caso: gancho factual (até 120 caracteres).");
         if (!caso.titulo) {
 
             throw new Error(
@@ -12587,6 +12595,7 @@ function abrirFormularioCasoDiario(dados = null) {
             <form id="daily-case-form">
                 <div class="daily-admin-grid">
                     <label>Título<input id="daily-title" type="text" maxlength="180" required value="${escaparHTML(dados?.titulo || "")}"></label>
+                    <label>Título de vitrine <small>Nome do caso: gancho factual. Até 120 caracteres.</small><input id="daily-showcase-title" type="text" maxlength="120" value="${escaparHTML(dados?.titulo_vitrine || "")}"></label>
                     <label>Categoria
                         <select id="daily-category">
                             ${categorias.map(item => `<option value="${escaparHTML(item)}" ${dados?.categoria === item ? "selected" : ""}>${escaparHTML(item)}</option>`).join("")}
@@ -12894,6 +12903,7 @@ async function salvarCasoDiario(evento, existente = null) {
         const sessao = await obterSessaoAdmin();
         if (!sessao) throw new Error("Sua sessão administrativa expirou.");
         const titulo = document.getElementById("daily-title").value.trim();
+        const tituloVitrineEditor = document.getElementById("daily-showcase-title")?.value.trim() || null;
         const resumo = document.getElementById("daily-summary").value.trim();
         const conteudo = document.getElementById("daily-content").value.trim();
         const imagemCapa = document.getElementById("daily-cover").value.trim();
@@ -12911,6 +12921,7 @@ async function salvarCasoDiario(evento, existente = null) {
             }
         }
 
+        if (["publicado","agendado"].includes(statusPublicacao) && (existente?.status_publicacao !== statusPublicacao || (existente?.titulo_vitrine || null) !== tituloVitrineEditor) && !tituloVitrineValido(tituloVitrineEditor)) throw new Error("Informe o título de vitrine no formato Nome do caso: gancho factual (até 120 caracteres).");
         if (titulo.length < 3) throw new Error("Informe o título do caso.");
         if (resumo.length < 20) throw new Error("O resumo precisa ter pelo menos 20 caracteres.");
         if (conteudo.length < 50) throw new Error("O relato precisa ter pelo menos 50 caracteres.");
@@ -12926,6 +12937,7 @@ async function salvarCasoDiario(evento, existente = null) {
 
         const agora = new Date().toISOString();
         const registro = {
+            titulo_vitrine: tituloVitrineEditor,
             acompanhamento_status: formulario.querySelector("[data-tracking-status]")?.value || existente?.acompanhamento_status || "normal",
             titulo,
             slug: existente?.slug || `${slugCasoDiario(titulo)}-${Date.now().toString(36)}`,

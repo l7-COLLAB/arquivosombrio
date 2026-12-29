@@ -21,6 +21,7 @@
     }
     window.ArquivoListagens = {
         cardTitle: (table, row) => {
+            if (row.titulo_vitrine) return row.titulo_vitrine;
             const entry = cardTitles.get(`${table}:${row.id}`);
             return entry && entry.titulo === row.titulo ? entry.__card_title : row.titulo;
         },

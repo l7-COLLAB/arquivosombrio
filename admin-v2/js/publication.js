@@ -1,3 +1,4 @@
+import{tituloVitrineValido,TITULO_VITRINE_ERRO}from"./showcase-title.js";
 const PUBLIC_BLOCK_TYPES=new Set(["subtitulo","paragrafo","imagem","documento","video","cronologia","evidencias","hipoteses","situacao_oficial","fontes"]);
 const txt=v=>String(v??"").trim();
 export function compileDossierForPublic(draft){
@@ -15,13 +16,14 @@ export function compileDossierForPublic(draft){
   compiled.push(out)
  });
  const row={
-  titulo:txt(d.titulo),categoria:txt(d.categoria),local:txt(d.local),ano:txt(d.ano),status:txt(d.status),
+  titulo:txt(d.titulo),titulo_vitrine:txt(d.titulo_vitrine)||null,categoria:txt(d.categoria),local:txt(d.local),ano:txt(d.ano),status:txt(d.status),
   imagem:txt(d.imagem),resumo:txt(d.resumo),historia:txt(d.historia),
   evidencias:Array.isArray(d.evidencias)?d.evidencias:[],teorias:Array.isArray(d.teorias)?d.teorias:[],
   documentos:Array.isArray(d.documentos)?d.documentos:[],conteudo_blocos:compiled,
   slug:txt(d.slug),editor_version:Number(d.editor_version)||2,status_publicacao:"publicado"
  };
+ if(!tituloVitrineValido(row.titulo_vitrine))errors.push(TITULO_VITRINE_ERRO);
  ["titulo","resumo","slug"].forEach(k=>{if(!row[k])errors.push("Campo público obrigatório ausente: "+k+".")});
  return{row,errors,warnings,compatible:errors.length===0}
 }
-export function publicDiff(current,next){const keys=["titulo","categoria","local","ano","status","imagem","resumo","historia","evidencias","teorias","documentos","conteudo_blocos","slug","status_publicacao"];return keys.filter(k=>JSON.stringify(current?.[k]??null)!==JSON.stringify(next?.[k]??null)).map(k=>({field:k,before:current?.[k]??null,after:next?.[k]??null}))}
+export function publicDiff(current,next){const keys=["titulo","titulo_vitrine","categoria","local","ano","status","imagem","resumo","historia","evidencias","teorias","documentos","conteudo_blocos","slug","status_publicacao"];return keys.filter(k=>JSON.stringify(current?.[k]??null)!==JSON.stringify(next?.[k]??null)).map(k=>({field:k,before:current?.[k]??null,after:next?.[k]??null}))}

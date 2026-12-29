@@ -8,8 +8,8 @@ import unicodedata
 from urllib.parse import urlsplit
 
 LIST_FIELDS = {
-    'Casos': ['imagem', 'local', 'ano', 'status', 'published_at', 'acompanhamento_status'],
-    'casos_diarios': ['imagem_capa', 'local', 'data_caso', 'status_caso', 'acompanhamento_status'],
+    'Casos': ['titulo_vitrine', 'imagem', 'local', 'ano', 'status', 'published_at', 'acompanhamento_status'],
+    'casos_diarios': ['titulo_vitrine', 'imagem_capa', 'local', 'data_caso', 'status_caso', 'acompanhamento_status'],
     'lendas': ['imagem_capa', 'origem', 'periodo', 'pais'],
     'creepypastas': ['imagem_capa', 'origem', 'periodo_origem'],
     'pericias': ['imagem'],
@@ -53,7 +53,9 @@ def metadata(table, rows, hooks=None):
             raise ValueError('Registro inválido na listagem')
         item = {key: row[key] for key in BASE_FIELDS + LIST_FIELDS[table] if key in row}
         hook = (hooks or {}).get(str(row['id']), {})
-        if hook.get('original') == row['titulo'] and hook.get('gancho'):
+        if row.get('titulo_vitrine'):
+            item['__card_title'] = row['titulo_vitrine']
+        elif hook.get('original') == row['titulo'] and hook.get('gancho'):
             item['__card_title'] = hook['gancho']
         item['__static_url'] = '/arquivo/' + ROUTES[table] + '-' + str(row['id']) + '.html'
         output.append(item)
@@ -160,7 +162,7 @@ def prepare(site, datasets):
                 html = replace_contents(html, 'contador-casos', str(len(rows)))
                 html = replace_contents(html, 'contador-texto', 'dossiê encontrado' if len(rows) == 1 else 'dossiês encontrados')
         payload = json.dumps(snapshot, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026')
-        head = '<script type="application/json" id="as-public-listings">' + payload + '</script>\n<script src="/js/public-listings.js?v=2" defer></script>\n'
+        head = '<script type="application/json" id="as-public-listings">' + payload + '</script>\n<script src="/js/public-listings.js?v=3" defer></script>\n'
         head += '<noscript><style>.archive-search-panel,.archive-literary-search,.archive-quick-filters,.archive-results-bar .active-filter-indicator{display:none!important}</style></noscript>\n'
         if html.count('</head>') != 1:
             raise ValueError('Cabeçalho inválido: ' + filename)

@@ -13,3 +13,8 @@ O arquivo acima é a **referência canônica**. A mera inclusão desta regra nã
 Ao criar, editar ou preparar publicação de **Dossiês, Garimpo Sombrio, Lendas baseadas em fatos, casos em acompanhamento e peças de divulgação sobre pessoas reais**, aplicar `docs/CONTROLE_JURIDICO_EDITORIAL.md` junto ao prompt raiz da editoria. A revisão deve documentar a procedência de fatos, o status de cada alegação, direitos de imagem, conteúdo envolvendo menores, autoria de obras e eventual atualização judicial. Se faltar prova documental ou licença necessária, manter como rascunho ou retirar o material problemático.
 
 Não usar IA ou checagens estáticas como parecer jurídico definitivo. Esta orientação **não garante** uma barreira técnica no Admin V2; a criação desse bloqueio exige implementação backend, compatibilidade com agendamento, testes e aprovação específicos.
+
+
+## Regra obrigatória de título de vitrine (Dossiês e Garimpo)
+
+Para novos casos reais, seguir `docs/PADRAO_GANCHOS_VITRINE.md`. Preencher `titulo_vitrine` com **Nome reconhecível do caso: gancho factual e atrativo** antes de preparar, agendar ou publicar, sem substituir o título documental ou o slug. A verificação factual é editorial e continua obrigatória. A publicação e o agendamento rejeitam título de vitrine estruturalmente inválido.

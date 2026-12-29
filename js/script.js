@@ -3730,7 +3730,7 @@ async function carregarCasosSupabase(listagem = false) {
 
         const tabela = supabaseClient.from("Casos");
         const consulta = listagem
-            ? tabela.select("id,titulo,categoria,resumo,imagem,local,ano,status,status_publicacao,acompanhamento_status,published_at,created_at")
+            ? tabela.select("id,titulo,titulo_vitrine,categoria,resumo,imagem,local,ano,status,status_publicacao,acompanhamento_status,published_at,created_at")
                 .eq("status_publicacao", "publicado")
             : tabela.select("*");
         const {data, error} = await consulta.order("created_at", {ascending:false});
@@ -3876,7 +3876,7 @@ function obterTodosCasos() {
    ========================================================================== */
 
 function tituloVitrine(table, caso) {
-    return window.ArquivoListagens?.cardTitle?.(table, caso) || caso.titulo;
+    return caso.titulo_vitrine || window.ArquivoListagens?.cardTitle?.(table, caso) || caso.titulo;
 }
 
 function criarCardCaso(caso) {
@@ -8388,6 +8388,7 @@ const livro =
                         >
 
                     </label>
+                    <label>Título de vitrine <small>Nome do caso: gancho factual. Até 120 caracteres.</small><input id="admin-showcase-title" type="text" maxlength="120" value="${escaparHTML(dados?.titulo_vitrine || "")}" placeholder="Madeleine McCann: desapareceu durante as férias"></label>
 
 
                     <label>
@@ -9564,6 +9565,11 @@ function normalizarSlugDossie(
 /* ==========================================================================
    SALVAR CASO ADMIN — SUPABASE
    ========================================================================== */
+function tituloVitrineValido(value) {
+    const v = String(value ?? "");
+    return Array.from(v).length <= 120 && v === v.trim() && !/[\r\n—–]/u.test(v) && /^[^:]{2,60}: [^\s].{9,}$/u.test(v);
+}
+
 async function salvarCasoAdmin(
     evento,
     casoExistente = null
@@ -9617,6 +9623,7 @@ async function salvarCasoAdmin(
 
 
         const caso = {
+            titulo_vitrine: document.getElementById("admin-showcase-title")?.value.trim() || null,
 
             titulo:
                 document
@@ -9825,6 +9832,7 @@ conteudo_blocos:
         }
 
 
+        if (["publicado", "agendado"].includes(caso.status_publicacao) && (casoExistente?.status_publicacao !== caso.status_publicacao || (casoExistente?.titulo_vitrine || null) !== caso.titulo_vitrine) && !tituloVitrineValido(caso.titulo_vitrine)) throw new Error("Informe o título de vitrine no formato Nome do caso: gancho factual (até 120 caracteres).");
         if (!caso.titulo) {
 
             throw new Error(
@@ -12247,6 +12255,7 @@ function abrirFormularioCasoDiario(dados = null) {
             <form id="daily-case-form">
                 <div class="daily-admin-grid">
                     <label>Título<input id="daily-title" type="text" maxlength="180" required value="${escaparHTML(dados?.titulo || "")}"></label>
+                    <label>Título de vitrine <small>Nome do caso: gancho factual. Até 120 caracteres.</small><input id="daily-showcase-title" type="text" maxlength="120" value="${escaparHTML(dados?.titulo_vitrine || "")}"></label>
                     <label>Categoria
                         <select id="daily-category">
                             ${["GARIMPO SOMBRIO", "CRIME REAL", "DESAPARECIMENTO", "MISTÉRIO", "CASO FAMILIAR", "SOBREVIVÊNCIA", "FALHA INVESTIGATIVA"].map(item => `<option value="${item}" ${dados?.categoria === item ? "selected" : ""}>${item}</option>`).join("")}
@@ -12442,6 +12451,7 @@ async function salvarCasoDiario(evento, existente = null) {
         const sessao = await obterSessaoAdmin();
         if (!sessao) throw new Error("Sua sessão administrativa expirou.");
         const titulo = document.getElementById("daily-title").value.trim();
+        const tituloVitrineEditor = document.getElementById("daily-showcase-title")?.value.trim() || null;
         const resumo = document.getElementById("daily-summary").value.trim();
         const conteudo = document.getElementById("daily-content").value.trim();
         const imagemCapa = document.getElementById("daily-cover").value.trim();
@@ -12459,6 +12469,7 @@ async function salvarCasoDiario(evento, existente = null) {
             }
         }
 
+        if (["publicado","agendado"].includes(statusPublicacao) && (existente?.status_publicacao !== statusPublicacao || (existente?.titulo_vitrine || null) !== tituloVitrineEditor) && !tituloVitrineValido(tituloVitrineEditor)) throw new Error("Informe o título de vitrine no formato Nome do caso: gancho factual (até 120 caracteres).");
         if (titulo.length < 3) throw new Error("Informe o título do caso.");
         if (resumo.length < 20) throw new Error("O resumo precisa ter pelo menos 20 caracteres.");
         if (conteudo.length < 50) throw new Error("O relato precisa ter pelo menos 50 caracteres.");
@@ -12469,6 +12480,7 @@ async function salvarCasoDiario(evento, existente = null) {
 
         const agora = new Date().toISOString();
         const registro = {
+            titulo_vitrine: tituloVitrineEditor,
             titulo,
             slug: existente?.slug || `${slugCasoDiario(titulo)}-${Date.now().toString(36)}`,
             categoria: document.getElementById("daily-category").value,
@@ -12568,7 +12580,7 @@ async function carregarGarimpoPublico() {
         let consulta = cliente
             .from("casos_diarios")
             // A vitrine usa somente metadados; o texto integral e anexos são buscados apenas na leitura.
-            .select(id ? "*" : "id,titulo,resumo,imagem_capa,categoria,local,data_caso,status_caso,acompanhamento_status,publicado_em,created_at")
+            .select(id ? "*" : "id,titulo,titulo_vitrine,resumo,imagem_capa,categoria,local,data_caso,status_caso,acompanhamento_status,publicado_em,created_at")
             .eq("status_publicacao", "publicado");
 
         if (id) {
@@ -13153,7 +13165,7 @@ async function carregarPainelEditorialHome() {
                 .eq("id", 1)
                 .maybeSingle(),
             cliente.from("casos_diarios")
-                .select("id,titulo,categoria,imagem_capa,publicado_em,status_publicacao,acompanhamento_status")
+                .select("id,titulo,titulo_vitrine,categoria,imagem_capa,publicado_em,status_publicacao,acompanhamento_status")
                 .eq("status_publicacao", "publicado")
                 .order("publicado_em", { ascending: false })
                 .limit(1)
@@ -13177,7 +13189,7 @@ async function carregarPainelEditorialHome() {
         let dossieResp;
         if (manualActive) {
             dossieResp = await cliente.from("Casos")
-                .select("id,titulo,categoria,imagem,local,ano,status_publicacao,published_at,updated_at,acompanhamento_status")
+                .select("id,titulo,titulo_vitrine,categoria,imagem,local,ano,status_publicacao,published_at,updated_at,acompanhamento_status")
                 .eq("id", config.dossier_id)
                 .eq("status_publicacao", "publicado")
                 .maybeSingle();
@@ -13185,7 +13197,7 @@ async function carregarPainelEditorialHome() {
 
         if (!dossieResp?.data) {
             dossieResp = await cliente.from("Casos")
-                .select("id,titulo,categoria,imagem,local,ano,status_publicacao,published_at,updated_at,acompanhamento_status")
+                .select("id,titulo,titulo_vitrine,categoria,imagem,local,ano,status_publicacao,published_at,updated_at,acompanhamento_status")
                 .eq("status_publicacao", "publicado")
                 .order("published_at", { ascending: false, nullsFirst: false })
                 .limit(1)

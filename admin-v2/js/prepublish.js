@@ -1,8 +1,10 @@
+import{tituloVitrineValido,TITULO_VITRINE_ERRO}from"./showcase-title.js";
 export function validateDossier(d){
  const x=d||{},e=x.editor_v2||{},sources=e.fontes_estruturadas||[],blocks=x.conteudo_blocos||[],docs=x.documentos||[];
  const out=[];const add=(level,label,detail,tab)=>out.push({level,label,detail,tab});
  const req=(ok,label,detail,tab)=>add(ok?"ok":"error",label,detail,tab);
  req((x.titulo||"").trim().length>=10,"Título","Use um título informativo com pelo menos 10 caracteres.","geral");
+ req(tituloVitrineValido(x.titulo_vitrine),"Título de vitrine",TITULO_VITRINE_ERRO,"geral");
  req((x.resumo||"").trim().length>=80,"Resumo","O resumo deve contextualizar o caso antes da leitura.","geral");
  req((x.local||"").trim(),"Localização","Informe o local principal associado ao caso.","geral");
  req((x.ano||"").trim(),"Período","Informe ano ou período associado ao caso.","geral");

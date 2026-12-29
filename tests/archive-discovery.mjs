@@ -26,7 +26,7 @@ test('Garimpo busca apenas metadados na lista e preserva dados completos no deta
  const end=main.indexOf('async function carregarRelacionadosGarimpo(',start);
  assert.ok(start>=0&&end>start);
  const fn=main.slice(start,end);
- assert.match(fn,/\.select\(id \? "\*" : "id,titulo,resumo,imagem_capa,categoria,local,data_caso,status_caso,acompanhamento_status,publicado_em,created_at"\)/);
+ assert.match(fn,/\.select\(id \? "\*" : "id,titulo,titulo_vitrine,resumo,imagem_capa,categoria,local,data_caso,status_caso,acompanhamento_status,publicado_em,created_at"\)/);
  assert.match(fn,/if \(id\) \{/);
  assert.match(fn,/consulta = consulta\.eq\("id", id\)\.limit\(1\)/);
  assert.match(fn,/instalarFiltrosAcompanhamentoGarimpo\(grade, casos\)/);
