@@ -4,7 +4,7 @@
 if(location.pathname.indexOf("/admin")>=0)return;
 var endpoint="https://iuhotznurbyujzbyhizf.supabase.co/functions/v1/reader-analytics";
 var key="sb_publishable_bpAZ5EhYLIuVoE4Q97s_-A_XQwwRxUj";
-var consentKey="arquivo_analytics_consent_v1",sessionKey="arquivo_analytics_session_v1";
+var consentKey="arquivo_analytics_consent_v1",sessionKey="arquivo_analytics_session_v1",hookConsentKey="arquivo_hook_analytics_consent_v1";
 function id(){if(crypto.randomUUID)return crypto.randomUUID();var b=new Uint8Array(16);crypto.getRandomValues(b);b[6]=b[6]&15|64;b[8]=b[8]&63|128;var v=Array.prototype.map.call(b,function(x){return("0"+x.toString(16)).slice(-2)}).join("");return v.slice(0,8)+"-"+v.slice(8,12)+"-"+v.slice(12,16)+"-"+v.slice(16,20)+"-"+v.slice(20);}
 function get(store,k){try{return store.getItem(k)}catch(e){return null}}
 function set(store,k,v){try{store.setItem(k,v)}catch(e){}}
@@ -68,13 +68,13 @@ addEventListener("pagehide",function(){measure(true)});
 document.addEventListener("visibilitychange",function(){if(document.hidden)measure(true);else touch()});
 function banner(){
  var b=document.createElement("div");b.id="arquivo-analytics-consent";b.style.cssText="position:fixed;z-index:2147483000;bottom:12px;left:12px;right:12px;max-width:540px;margin:auto;padding:15px;background:#171512;color:#e5d9c4;border:1px solid #8b785d;border-radius:8px;box-shadow:0 6px 28px #0009;font:14px/1.5 Arial,sans-serif";
- b.innerHTML='<strong style="display:block;color:#e9d6b6">Privacidade do Arquivo</strong><p style="margin:6px 0">Podemos medir quais arquivos são lidos e o tempo aproximado de leitura sem identificar você? A escolha é opcional. <a href="/privacidade.html" style="color:#e9d6b6">Saiba mais</a>.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-opt="yes" style="padding:8px 12px;background:#d6c3a5;color:#171512;border:0;border-radius:4px">Permitir métricas</button><button type="button" data-opt="no" style="padding:8px 12px;background:transparent;color:#e5d9c4;border:1px solid #887b69;border-radius:4px">Recusar</button></div>';
- b.onclick=function(e){var v=e.target.getAttribute("data-opt");if(!v)return;choice=v;set(localStorage,consentKey,v);b.remove();if(v==="yes")start()};
+ b.innerHTML='<strong style="display:block;color:#e9d6b6">Privacidade do Arquivo</strong><p style="margin:6px 0">Podemos medir quais títulos de casos você visualiza e abre, quais arquivos são lidos e o tempo aproximado de leitura, sem pedir sua identificação? A escolha é opcional. <a href="/privacidade.html" style="color:#e9d6b6">Saiba mais</a>.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-opt="yes" style="padding:8px 12px;background:#d6c3a5;color:#171512;border:0;border-radius:4px">Permitir métricas</button><button type="button" data-opt="no" style="padding:8px 12px;background:transparent;color:#e5d9c4;border:1px solid #887b69;border-radius:4px">Recusar</button></div>';
+ b.onclick=function(e){var v=e.target.getAttribute("data-opt");if(!v)return;choice=v;set(localStorage,consentKey,v);set(localStorage,hookConsentKey,v);b.remove();if(v==="yes")start();else running=false;window.dispatchEvent(new Event("arquivo:analytics-preference"))};
  document.body.appendChild(b);
 }
-if(choice==="yes")start();else if(choice!=="no"){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",banner);else banner()}
+if(choice==="yes")start();if(choice!=="no"&&(choice!=="yes"||get(localStorage,hookConsentKey)!=="yes")){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",banner);else banner()}
 window.ArquivoMetricas={
- alterarPreferencia:function(){try{localStorage.removeItem(consentKey);sessionStorage.removeItem(sessionKey);sessionStorage.removeItem(attributionKey)}catch(e){}location.reload()},
+ alterarPreferencia:function(){try{localStorage.removeItem(consentKey);localStorage.removeItem(hookConsentKey);sessionStorage.removeItem(sessionKey);sessionStorage.removeItem(attributionKey)}catch(e){}location.reload()},
  registrarInteresse:function(){
    if(choice!=="yes")return;
    var data=info();

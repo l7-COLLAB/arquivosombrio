@@ -1,0 +1,30 @@
+begin;
+do $test$
+declare cid bigint; test_hook text:='Teste de validação: impressão e clique'; v uuid:='af313f9b-a57d-4d83-b4cb-c366b9677777'; payload jsonb; n int; cnt bigint; click_count bigint; ratio numeric;
+begin
+  select id into cid from public."Casos" where status_publicacao='publicado' and (published_at is null or published_at<=now()) limit 1;
+  if cid is null then raise exception 'no published record'; end if;
+  payload=jsonb_build_array(jsonb_build_object('view_id',v,'editoria','dossies','case_id',cid,'surface','dossies','hook',test_hook,'clicked',false));
+  n=public.ingest_hook_exposures(payload);
+  if n<>1 then raise exception 'impression not inserted';end if;
+  n=public.ingest_hook_exposures(payload);
+  if n<>0 then raise exception 'duplicate impression inserted';end if;
+  n=public.ingest_hook_exposures(jsonb_set(payload,'{0,clicked}','true'));
+  if n<>1 then raise exception 'click not updated';end if;
+  n=public.ingest_hook_exposures(payload);
+  if n<>0 then raise exception 'impression overwrote click';end if;
+  if not exists(select 1 from public.hook_exposures e where e.view_id=v and e.clicked) then raise exception 'click lost';end if;
+  n=public.ingest_hook_exposures(jsonb_set(payload,'{0,case_id}','999999999999999'));
+  if n<>0 then raise exception 'invalid record accepted';end if;
+  if has_table_privilege('anon','public.hook_exposures','select') or has_table_privilege('anon','public.hook_exposures','insert') or has_function_privilege('anon','public.ingest_hook_exposures(jsonb)','execute') or has_function_privilege('authenticated','public.ingest_hook_exposures(jsonb)','execute') then raise exception 'public grants unsafe';end if;
+  perform set_config('request.jwt.claims','{"app_metadata":{"role":"admin"}}',true);
+  execute 'set local role authenticated';
+  select r.impressions,r.clicks,r.ctr into cnt,click_count,ratio from public.admin_hook_ctr(7,'dossies','dossies') r where r.case_id=cid and r.hook=test_hook;
+  if cnt is distinct from 1 or click_count is distinct from 1 or ratio is distinct from 100 then raise exception 'aggregate incorrect';end if;
+  perform set_config('request.jwt.claims','{"app_metadata":{"role":"reader"}}',true);
+  if exists(select 1 from public.hook_exposures) then raise exception 'reader can read metrics';end if;
+  begin perform public.admin_hook_ctr(7,null,null); raise exception 'reader can call admin RPC'; exception when insufficient_privilege then null;end;
+  execute 'reset role';
+end $test$;
+rollback;
+select 'ok: rollback validation, deduplication, monotonic click, permissions' as validation, count(*) as live_count from public.hook_exposures;

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Desempenho dos ganchos | Arquivo Sombrio</title>
+<link rel="stylesheet" href="./css/hook-analytics.css?v=1">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0" defer></script>
+<script src="./legacy/js/admin-auth.js?v=security-1" defer></script>
+<script src="./js/hook-analytics.js?v=1" defer></script>
+</head>
+<body>
+<header class="hook-top"><a href="./index.html">← Central administrativa</a><span>ARQUIVO SOMBRIO</span></header>
+<main>
+  <h1>Desempenho dos ganchos</h1>
+  <p class="intro">Compare a taxa de abertura dos casos nas vitrines. A exposição é contabilizada quando pelo menos metade do título fica visível por 1 segundo, ou quando o leitor abre o caso.</p>
+  <p id="hook-status" role="status" aria-live="polite">Verificando a sessão administrativa...</p>
+  <div id="hook-report" hidden>
+    <form id="hook-filters" class="hook-filters">
+      <label>Período<select id="hook-days"><option value="7">Últimos 7 dias</option><option value="30" selected>Últimos 30 dias</option><option value="90">Últimos 90 dias</option></select></label>
+      <label>Editoria<select id="hook-editoria"><option value="">Todas</option><option value="dossies">Dossiês</option><option value="garimpo">Garimpo Sombrio</option></select></label>
+      <label>Vitrine<select id="hook-surface"><option value="">Todas</option><option value="home_destaque">Home · destaques</option><option value="home_dossies">Home · Dossiês</option><option value="home_garimpo">Home · Garimpo</option><option value="dossies">Página de Dossiês</option><option value="garimpo">Página do Garimpo</option></select></label>
+      <button type="submit">Atualizar</button>
+    </form>
+    <div class="hook-kpis">
+      <section><span>Exposições</span><strong id="hook-impressions">—</strong></section>
+      <section><span>Aberturas</span><strong id="hook-clicks">—</strong></section>
+      <section><span>CTR geral</span><strong id="hook-ctr">—</strong></section>
+      <section><span>Versões com amostra suficiente</span><strong id="hook-qualified">—</strong></section>
+    </div>
+    <section class="hook-panel" aria-labelledby="hook-heading">
+      <div class="hook-panel-header"><h2 id="hook-heading">Ganchos por desempenho</h2><p>CTR = aberturas ÷ exposições × 100. Abaixo de 30 exposições, a amostra é inicial e não deve orientar decisões isoladamente.</p></div>
+      <div class="hook-local-filters">
+        <label>Buscar caso ou gancho<input id="hook-search" type="search" placeholder="Ex.: Madeleine McCann" autocomplete="off"></label>
+        <label>Ordenar<select id="hook-sort"><option value="ctr">CTR (amostra suficiente primeiro)</option><option value="clicks">Mais aberturas</option><option value="impressions">Mais exposições</option><option value="title">Título (A–Z)</option></select></label>
+        <label class="hook-check"><input type="checkbox" id="hook-ready"> Só amostras de 30 ou mais</label>
+      </div>
+      <div class="hook-table-wrap" role="region" aria-label="Resultados dos ganchos" tabindex="0">
+        <table><thead><tr><th scope="col">Gancho exibido</th><th scope="col">Editoria</th><th scope="col">Exposições</th><th scope="col">Aberturas</th><th scope="col">CTR</th><th scope="col">Amostra</th></tr></thead><tbody id="hook-rows"></tbody></table>
+      </div>
+      <p id="hook-count" class="hook-count" aria-live="polite"></p>
+    </section>
+    <p class="hook-note">O relatório inclui somente visitantes que aceitaram as métricas, sem identificação pessoal no relatório. Uma versão alterada do título inicia sua própria série; os resultados não são retroativos. A capa, posição e popularidade do caso também influenciam o CTR. Os dados ficam disponíveis por até 90 dias.</p>
+  </div>
+</main>
+</body>
+</html>

@@ -118,7 +118,7 @@ if(hub){
    var extras=document.createElement("div");
    extras.className="admin-v2-extra-nav";
    extras.setAttribute("aria-label","Ferramentas editoriais");
-   extras.innerHTML='<a href="./editorial/"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Estúdio de livros</span></a><a href="./campanhas.html"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>Campanhas temáticas</span></a><a href="./atlas.html"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i><span>Atlas Criminal</span></a>';
+   extras.innerHTML='<a href="./editorial/"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Estúdio de livros</span></a><a href="./campanhas.html"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>Campanhas temáticas</span></a><a href="./atlas.html"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i><span>Atlas Criminal</span></a><a href="./ganchos.html"><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span>Desempenho dos ganchos</span></a>';
    nav.appendChild(extras);
  }
  // Entradas experimentais permanecem fora do menu até a liberação editorial.
@@ -135,6 +135,20 @@ if(hub){
  try {
    await load("o visual administrativo","./js/admin-visual.js?v=20261218-3",12000);
    window.ArquivoAdminVisual?.init(hub,metrics);
+   var hookOverview=hub.querySelector('[data-admin-hub-panel="overview"]');
+   if(hookOverview){
+     function mountHookLink(){
+       if(hookOverview.querySelector("#hook-report-link"))return;
+       var shortcut=document.createElement("a");
+       shortcut.id="hook-report-link";shortcut.href="./ganchos.html";
+       shortcut.className="admin-hub-card";
+       shortcut.style.cssText="display:block;color:var(--admin-ice,#a1cbd6);text-decoration:none;margin:12px 0;padding:16px";
+       shortcut.innerHTML='<strong>Desempenho dos ganchos</strong><span style="display:block;margin-top:6px;color:inherit;font-size:.9em">Exposições, aberturas e taxa de cliques por caso →</span>';
+       hookOverview.prepend(shortcut);
+     }
+     mountHookLink();new MutationObserver(mountHookLink).observe(hookOverview,{childList:true});
+   }
+
  } catch (visualError) {
    console.warn("Visual administrativo indisponível; painel original preservado.",visualError);
  }
